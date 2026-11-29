@@ -2,6 +2,13 @@ function scope_reserva(t,r,y,u,prefixo,nomeY,nomeU)
 % Compara referencia e saida e mostra separadamente a entrada da planta.
 if nargin < 6, nomeY = 'y(t)'; end
 if nargin < 7, nomeU = 'u(t)'; end
+t = t(:);
+r = r(:);
+y = y(:);
+u = u(:);
+if isscalar(r), r = repmat(r,size(t)); end
+if isscalar(u), u = repmat(u,size(t)); end
+assert(isequal(size(t),size(r),size(y),size(u)), 'Os sinais devem usar o mesmo vetor de tempo.');
 f1 = figure('Visible','off','Name','Scope 1: r(t) e y(t)','Color','w');
 ax = axes(f1);
 hr = plot(ax,t,r,'--','Color',[0 0.45 0.74],'LineWidth',1.5);

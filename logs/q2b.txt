@@ -1,0 +1,85 @@
+>> format short g
+>> pa
+
+pa =
+
+       10.329
+
+>> npol
+
+npol =
+
+          1.2
+
+>> x1eq = [0.25 0.90]*H1
+
+x1eq =
+
+      0.38864       1.3991
+
+>> pg_eq = h1+x1eq-H2
+
+pg_eq =
+
+      0.14064       1.1511
+
+>> x2eq = arrayfun(@(p) fzero(@(h) Pg(h)-p,[0 0.99*H2]),pg_eq)
+
+x2eq =
+
+     0.045368       0.3412
+
+>> xe_explicito = H2*(1-(1+pg_eq/pa).^(-1/npol))
+
+xe_explicito =
+
+     0.045368       0.3412
+
+>> delta = x2eq-xe_explicito
+
+delta =
+
+  -1.5959e-16   5.5511e-17
+
+>> volumes_L = 1000*A2*x2eq
+
+volumes_L =
+
+       1.1673       8.7792
+
+>> p_este = Pn(x2eq+pg_eq,0,1)
+
+p_este =
+
+      0.01906      0.15291
+
+>> x1_faixa = [min(out.y.Data) max(out.y.Data)]
+
+x1_faixa =
+
+      0.31092       1.3991
+
+>> x2_faixa = [min(out.x2.Data) max(out.x2.Data)]
+
+x2_faixa =
+
+            0      0.30836
+
+>> pressao_ch_max = max(out.p_ch_teste.Data)
+
+pressao_ch_max =
+
+      0.13715
+
+>> pg_max = Pg(max(out.x2.Data))
+
+pg_max =
+
+       1.0303
+
+>> vazoes_max_Lmin = 60000*[max(out.q12.Data) max(out.qt.Data) max(out.qc.Data) max(out.u.Data)]
+
+vazoes_max_Lmin =
+
+      0.12959      0.72294            0           43
+
