@@ -1,0 +1,52 @@
+>> format long g
+>> limiares = [0.25 0.90]*H1
+
+limiares =
+
+         0.388644896289845          1.39912162664344
+
+>> zoom = sim(mdl,'StopTime','2000');
+>> t_zoom = zoom.u.Time;
+>> boia_zoom = zoom.u.Data>0;
+>> desliga_zoom_s = t_zoom(find(diff(boia_zoom)<0,1)+1)
+
+desliga_zoom_s =
+
+          978.490752388456
+
+>> ciclo = sim(mdl,'StopTime','691200');
+>> t_boia = ciclo.u.Time;
+>> boia = ciclo.u.Data>0;
+>> t_desliga_s = t_boia(find(diff(boia)<0,1)+1)
+
+t_desliga_s =
+
+          978.490752388456
+
+>> t_religa_s = t_boia(find(diff(boia)>0,1)+1)
+
+t_religa_s =
+
+          642981.650057312
+
+>> lambda = 1/(A1*R1h); hzero = H2-h1;
+>> t_abastecimento_s = -log((Qb*R1h-0.90*H1+hzero)/(Qb*R1h-0.20*H1+hzero))/lambda;
+>> t_liga_seguinte = t_abastecimento_s-log((0.25*H1-hzero)/(0.9*H1-hzero))/lambda
+
+t_liga_seguinte =
+
+          642981.649263412
+
+>> diferenca_percentual = 100*(t_religa_s-t_liga_seguinte)/t_liga_seguinte
+
+diferenca_percentual =
+
+      1.23471658775075e-07
+
+>> nivel_nas_comutacoes = ciclo.y.Data([find(diff(boia)<0,1) find(diff(boia)>0,1)]+1)
+
+nivel_nas_comutacoes =
+
+          1.39912162664344
+         0.388644896289844
+

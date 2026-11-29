@@ -986,9 +986,9 @@ vazoes_max_Lmin =
 
 ![Níveis, vazões e pressão de teste do chuveiro para as caixas abertas.](figs/q2a_niveis_vazoes.png){width=95%}
 
-![Scope do nível da caixa 1 e limiar superior da boia, em metros. Tempo em segundos.](figs/q2a_scope_real_ry.png){width=85%}
+![Scope do nível da caixa 1 e limiar superior da boia, em metros. Janela de 2.000 s.](figs/q2a_scope_real_ry.png){width=85%}
 
-![Scope da vazão injetada pela bomba do poço, em m³/s. Tempo em segundos.](figs/q2a_scope_real_u.png){width=85%}
+![Scope da vazão injetada pela bomba do poço, em m³/s. Janela de 2.000 s.](figs/q2a_scope_real_u.png){width=85%}
 
 ### Conferência independente de 24 h
 
@@ -1241,11 +1241,219 @@ vazoes_max_Lmin =
 
 ![Níveis, vazões e pressão de teste para a caixa 2 hermética sob a mesma carga.](figs/q2b_niveis_vazoes.png){width=95%}
 
-![Scope do nível da caixa 1 e limiar superior da boia, em metros. Tempo em segundos.](figs/q2b_scope_real_ry.png){width=85%}
+![Scope do nível da caixa 1 e limiar superior da boia, em metros. Janela de 2.000 s.](figs/q2b_scope_real_ry.png){width=85%}
 
-![Scope da vazão injetada pela bomba do poço, em m³/s. Tempo em segundos.](figs/q2b_scope_real_u.png){width=85%}
+![Scope da vazão injetada pela bomba do poço, em m³/s. Janela de 2.000 s.](figs/q2b_scope_real_u.png){width=85%}
 
 Com os mesmos pulsos da Q2a, a caixa 2 partiu vazia e atingiu $0{,}3084\ \mathrm m$. A pressão máxima de teste foi $0{,}1372\ \mathrm{mca}$. A compressão do ar limita o enchimento por gravidade, de modo que a vazão de pico na torneira caiu de $2{,}186$ para $0{,}723\ \mathrm{L/min}$. O chuveiro permaneceu sem vazão nos dois casos.
+
+### Desligamento e religação da boia
+
+No início dos ensaios, a bomba de poço enche a caixa 1 até o limiar de 90% (1,39912 m). Na caixa aberta, a vazão no cano 1 varia de 0,0178 a 0,1455 L/min entre os limiares de 25% e 90%. A esta vazão, a diferença de volume de 650 L leva dias para ser drenada. Na caixa hermética, o ar comprimido opõe-se à entrada de água e prolonga o intervalo de drenagem.
+
+| Configuração | Desligamento a 90% (s) | Religação prevista (s) | Religação simulada (s) | Religação simulada (dias) |
+|---|---:|---:|---:|---:|
+| Caixas abertas | 978,491 | 642.981,649 | 642.981,650 | 7,442 |
+| Caixa 2 hermética | 978,370 | 2.243.756,213 | 2.243.737,953 | 25,969 |
+
+Na configuração aberta, a religação simulada ocorreu a 0,388645 m e ficou a 0,001 s da solução analítica. Na configuração hermética, integrou-se o balanço em cada trecho do comando da torneira para prever a passagem pelo limiar de 25%. O Simulink obteve a religação 18,26 s antes dessa estimativa.
+
+~~~text
+>> format long g
+~~~
+
+~~~text
+>> limiares = [0.25 0.90]*H1
+
+limiares =
+
+         0.388644896289845          1.39912162664344
+~~~
+
+~~~text
+>> zoom = sim(mdl,'StopTime','2000');
+~~~
+
+~~~text
+>> t_zoom = zoom.u.Time;
+~~~
+
+~~~text
+>> boia_zoom = zoom.u.Data>0;
+~~~
+
+~~~text
+>> desliga_zoom_s = t_zoom(find(diff(boia_zoom)<0,1)+1)
+
+desliga_zoom_s =
+
+          978.490752388456
+~~~
+
+~~~text
+>> ciclo = sim(mdl,'StopTime','691200');
+~~~
+
+~~~text
+>> t_boia = ciclo.u.Time;
+~~~
+
+~~~text
+>> boia = ciclo.u.Data>0;
+~~~
+
+~~~text
+>> t_desliga_s = t_boia(find(diff(boia)<0,1)+1)
+
+t_desliga_s =
+
+          978.490752388456
+~~~
+
+~~~text
+>> t_religa_s = t_boia(find(diff(boia)>0,1)+1)
+
+t_religa_s =
+
+          642981.650057312
+~~~
+
+~~~text
+>> lambda = 1/(A1*R1h); hzero = H2-h1;
+~~~
+
+~~~text
+>> t_abastecimento_s = -log((Qb*R1h-0.90*H1+hzero)/(Qb*R1h-0.20*H1+hzero))/lambda;
+~~~
+
+~~~text
+>> t_liga_seguinte = t_abastecimento_s-log((0.25*H1-hzero)/(0.9*H1-hzero))/lambda
+
+t_liga_seguinte =
+
+          642981.649263412
+~~~
+
+~~~text
+>> diferenca_percentual = 100*(t_religa_s-t_liga_seguinte)/t_liga_seguinte
+
+diferenca_percentual =
+
+      1.23471658775075e-07
+~~~
+
+~~~text
+>> nivel_nas_comutacoes = ciclo.y.Data([find(diff(boia)<0,1) find(diff(boia)>0,1)]+1)
+
+nivel_nas_comutacoes =
+
+          1.39912162664344
+         0.388644896289844
+~~~
+
+![Níveis e comando da boia nos primeiros 2.000 s com caixas abertas.](figs/q2a_boia_zoom.png){width=94%}
+
+![Oito dias com caixas abertas, do primeiro desligamento à religação em 7,442 dias.](figs/q2a_boia_ciclo.png){width=94%}
+
+~~~text
+>> format long g
+~~~
+
+~~~text
+>> limiares = [0.25 0.90]*H1
+
+limiares =
+
+         0.388644896289845          1.39912162664344
+~~~
+
+~~~text
+>> zoom = sim(mdl,'StopTime','2000');
+~~~
+
+~~~text
+>> t_zoom = zoom.u.Time;
+~~~
+
+~~~text
+>> boia_zoom = zoom.u.Data>0;
+~~~
+
+~~~text
+>> desliga_zoom_s = t_zoom(find(diff(boia_zoom)<0,1)+1)
+
+desliga_zoom_s =
+
+          978.370124167912
+~~~
+
+~~~text
+>> estado = [zoom.y.Data(end);zoom.x2.Data(end)]; t_atual=t_zoom(end);
+~~~
+
+~~~text
+>> retencao = @(v) max(0,h1+v(1)-H2-Pg(v(2)))/R1h;
+~~~
+
+~~~text
+>> balanco = @(v,ut) [-retencao(v)/A1; (retencao(v)-ut*Pn(v(2)+Pg(v(2)),ut,0)/Rt)/A2];
+~~~
+
+~~~text
+>> opcoes = odeset('RelTol',1e-8,'AbsTol',1e-10);
+~~~
+
+~~~text
+>> while estado(1)>limiares(1) && t_atual<365*86400, inicio=7200*floor(t_atual/7200); ut=mod(t_atual,7200)<600; fim=inicio+600*ut+7200*(1-ut); sol=ode45(@(t,x) balanco(x,ut),[t_atual fim],estado,opcoes); estado=sol.y(:,end); if estado(1)<=limiares(1), t_atual=fzero(@(t) deval(sol,t,1)-limiares(1),[t_atual fim]); estado=deval(sol,t_atual); else, t_atual=fim; end; end
+~~~
+
+~~~text
+>> estimativa_religa_s = t_atual
+
+estimativa_religa_s =
+
+          2243756.21320236
+~~~
+
+~~~text
+>> estimativa_religa_dias = t_atual/86400
+
+estimativa_religa_dias =
+
+           25.969400615768
+~~~
+
+~~~text
+>> nivel_estimado_religa = estado(1)
+
+nivel_estimado_religa =
+
+         0.388644896289845
+~~~
+
+~~~text
+>> segunda = sim(mdl,'StopTime','2288632');
+~~~
+
+~~~text
+>> t_segunda = segunda.u.Time;
+~~~
+
+~~~text
+>> boia_segunda = segunda.u.Data>0;
+~~~
+
+~~~text
+>> t_religa_fechada_s = t_segunda(find(diff(boia_segunda)>0,1)+1)
+
+t_religa_fechada_s =
+
+           2243737.9529958
+~~~
+
+![Níveis e comando da boia nos primeiros 2.000 s com a caixa 2 hermética.](figs/q2b_boia_zoom.png){width=94%}
+
+![Ciclo da boia com caixa 2 hermética, incluindo a religação em 25,969 dias.](figs/q2b_boia_ciclo.png){width=94%}
 
 ## c) Bomba pressurizadora e PIs em cascata
 

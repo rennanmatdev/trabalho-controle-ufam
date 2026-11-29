@@ -1,0 +1,48 @@
+>> format long g
+>> limiares = [0.25 0.90]*H1
+
+limiares =
+
+         0.388644896289845          1.39912162664344
+
+>> zoom = sim(mdl,'StopTime','2000');
+>> t_zoom = zoom.u.Time;
+>> boia_zoom = zoom.u.Data>0;
+>> desliga_zoom_s = t_zoom(find(diff(boia_zoom)<0,1)+1)
+
+desliga_zoom_s =
+
+          978.370124167912
+
+>> estado = [zoom.y.Data(end);zoom.x2.Data(end)]; t_atual=t_zoom(end);
+>> retencao = @(v) max(0,h1+v(1)-H2-Pg(v(2)))/R1h;
+>> balanco = @(v,ut) [-retencao(v)/A1; (retencao(v)-ut*Pn(v(2)+Pg(v(2)),ut,0)/Rt)/A2];
+>> opcoes = odeset('RelTol',1e-8,'AbsTol',1e-10);
+>> while estado(1)>limiares(1) && t_atual<365*86400, inicio=7200*floor(t_atual/7200); ut=mod(t_atual,7200)<600; fim=inicio+600*ut+7200*(1-ut); sol=ode45(@(t,x) balanco(x,ut),[t_atual fim],estado,opcoes); estado=sol.y(:,end); if estado(1)<=limiares(1), t_atual=fzero(@(t) deval(sol,t,1)-limiares(1),[t_atual fim]); estado=deval(sol,t_atual); else, t_atual=fim; end; end
+>> estimativa_religa_s = t_atual
+
+estimativa_religa_s =
+
+          2243756.21320236
+
+>> estimativa_religa_dias = t_atual/86400
+
+estimativa_religa_dias =
+
+           25.969400615768
+
+>> nivel_estimado_religa = estado(1)
+
+nivel_estimado_religa =
+
+         0.388644896289845
+
+>> segunda = sim(mdl,'StopTime','2288632');
+>> t_segunda = segunda.u.Time;
+>> boia_segunda = segunda.u.Data>0;
+>> t_religa_fechada_s = t_segunda(find(diff(boia_segunda)>0,1)+1)
+
+t_religa_fechada_s =
+
+           2243737.9529958
+
