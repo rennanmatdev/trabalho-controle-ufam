@@ -1,0 +1,46 @@
+>> F = z/(s+z);
+>> TF = minreal(F*T);
+>> zero(T)
+
+ans =
+
+       -24.09
+
+>> zero(TF)
+
+ans =
+
+  0x1 empty double column vector
+
+>> med_sem = stepinfo(T,'SettlingTimeThreshold',0.02)
+
+med_sem = 
+
+  struct with fields:
+
+         RiseTime: 0.028265
+    TransientTime: 0.15161
+     SettlingTime: 0.15161
+      SettlingMin: 0.90054
+      SettlingMax: 1.2102
+        Overshoot: 21.023
+       Undershoot: 0
+             Peak: 1.2102
+         PeakTime: 0.075199
+
+>> med_com = stepinfo(TF,'SettlingTimeThreshold',0.02)
+
+med_com = 
+
+  struct with fields:
+
+         RiseTime: 0.063902
+    TransientTime: 0.18174
+     SettlingTime: 0.18174
+      SettlingMin: 0.90046
+      SettlingMax: 1.0414
+        Overshoot: 4.1427
+       Undershoot: 0
+             Peak: 1.0414
+         PeakTime: 0.13973
+

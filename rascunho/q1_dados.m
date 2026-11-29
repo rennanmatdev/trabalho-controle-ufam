@@ -1,0 +1,16 @@
+Rs = 1.2;
+Lq = 8.4e-3;
+Kb = 0.05;
+KT = 1.89;
+Bm = 0.02;
+J = 0.008 + 1681/897760;
+Kin = 13;
+Tin = 0.004;
+s = tf('s');
+D0 = (Rs+s*Lq)*(Bm+s*J)*(1+s*Tin) + Kb*KT*(1+s*Tin);
+P0 = KT*Kin / D0;
+Pkc = Kin*(Bm+s*J)/D0;
+G1 = 1/(Rs+s*Lq);
+G2 = 1/(Bm+s*J);
+G3 = Kin/(1+s*Tin);
+Lcorr = G3*feedback(G1,Kb*KT*G2);

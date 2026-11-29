@@ -18,12 +18,12 @@
 - [ ] Avaliação de desempenho × especificações em cada questão
 
 ## Q1 — PMSM
-- [ ] Modelo e FT da malha interna deduzidos (com G1 = 1/(Rs+sLq), J = Jm + J_L)
-- [ ] a) LGR de Kc + equação + rlocfind + justificativa
-- [ ] b) C(s) com e_ss = 0 ao degrau e ζ = 0.707 (LGR + equação + rlocfind)
-- [ ] c) Pré-filtro para reduzir o overshoot do zero (comparação com e sem)
-- [ ] d) Avaliação de desempenho
-- [ ] Simulink + scopes
+- [x] Modelo e FT da malha interna deduzidos (com G1 = 1/(Rs+sLq), J = Jm + J_L)
+- [x] a) LGR de Kc + equação + rlocfind + justificativa
+- [x] b) C(s) com e_ss = 0 ao degrau e ζ = 0.707 (LGR + equação + rlocfind)
+- [x] c) Pré-filtro para reduzir o overshoot do zero (comparação com e sem)
+- [x] d) Avaliação de desempenho
+- [x] Simulink + scopes
 
 ## Q2 — Hidráulica
 - [ ] Tabela de parâmetros (R1, h1, Qb, R2, H2, bitolas, ℓ, N, resistências totais) em SI

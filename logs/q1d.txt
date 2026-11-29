@@ -1,0 +1,72 @@
+>> sim_com = stepinfo(com.y.Data,com.y.Time,1,'SettlingTimeThreshold',0.02)
+
+sim_com = 
+
+  struct with fields:
+
+         RiseTime: 0.063903
+    TransientTime: 0.18174
+     SettlingTime: 0.18174
+      SettlingMin: 0.90188
+      SettlingMax: 1.0414
+        Overshoot: 4.1427
+       Undershoot: 1.565e-60
+             Peak: 1.0414
+         PeakTime: 0.1397
+
+>> sim_sem = stepinfo(sem.y.Data,sem.y.Time,1,'SettlingTimeThreshold',0.02)
+
+sim_sem = 
+
+  struct with fields:
+
+         RiseTime: 0.028267
+    TransientTime: 0.15161
+     SettlingTime: 0.15161
+      SettlingMin: 0.9066
+      SettlingMax: 1.2102
+        Overshoot: 21.023
+       Undershoot: 0
+             Peak: 1.2102
+         PeakTime: 0.075164
+
+>> sim_sem_kc = stepinfo(sem_kc.y.Data,sem_kc.y.Time,1,'SettlingTimeThreshold',0.02)
+
+sim_sem_kc = 
+
+  struct with fields:
+
+         RiseTime: 0.057634
+    TransientTime: 0.10381
+     SettlingTime: 0.10381
+      SettlingMin: 0.90228
+      SettlingMax: 1
+        Overshoot: 0
+       Undershoot: 1.5707e-60
+             Peak: 1
+         PeakTime: 0.55
+
+>> pico_u = [max(abs(com.u.Data)) max(abs(sem.u.Data)) max(abs(sem_kc.u.Data))]
+
+pico_u =
+
+       0.0119     0.023933     0.010746
+
+>> pico_iq = [max(abs(com.iq.Data)) max(abs(sem.iq.Data)) max(abs(sem_kc.iq.Data))]
+
+pico_iq =
+
+     0.084099      0.17404     0.097234
+
+>> pico_vq = [max(abs(com.vq.Data)) max(abs(sem.vq.Data)) max(abs(sem_kc.vq.Data))]
+
+pico_vq =
+
+      0.12124      0.25274      0.13817
+
+>> erro_ao_fim = abs(1-[com.y.Data(end) sem.y.Data(end) sem_kc.y.Data(end)])
+
+erro_ao_fim =
+
+   2.2767e-06   6.2085e-08   3.7492e-09
+

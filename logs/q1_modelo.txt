@@ -1,0 +1,69 @@
+>> format long g
+>> [~,den0] = tfdata(P0,'v')
+
+den0 =
+
+      3.31713919087507e-07      0.000130988182498663        0.0124889256816967                    0.1185
+
+>> polos_abertos = sort(pole(P0))
+
+polos_abertos =
+
+                      -250
+         -134.238156430832
+         -10.6448284586519
+
+>> z_kc = zero(Pkc)
+
+z_kc =
+
+          -2.0258420323409
+
+>> ref_den = [3.31713919e-7 1.30988182e-4 1.24889257e-2 0.1185]
+
+ref_den =
+
+            3.31713919e-07            0.000130988182              0.0124889257                    0.1185
+
+>> dif_den = den0-ref_den
+
+dif_den =
+
+      8.75066561434865e-17       4.9866333935375e-13     -1.83033328077231e-11                         0
+
+>> dif_polos = polos_abertos-[-250;-134.238;-10.645]
+
+dif_polos =
+
+      4.54747350886464e-13
+     -0.000156430831992793
+      0.000171541348088056
+
+>> dif_zero = z_kc-(-2.02584)
+
+dif_zero =
+
+     -2.03234090179194e-06
+
+>> Kteste = 0.1;
+>> Hd = minreal(KT*G2*feedback(Lcorr,Kteste));
+>> Ha = KT*Kin/(D0+Kteste*Kin*(Bm+s*J));
+>> wteste = [0 1 10 100 1000];
+>> err_freq = max(abs(freqresp(Hd,wteste)-freqresp(Ha,wteste)),[],'all')
+
+err_freq =
+
+        7.105427357601e-13
+
+>> erro_rel_lgr = max(abs(freqresp(Lcorr,wteste)./freqresp(Pkc,wteste)-1),[],'all')
+
+erro_rel_lgr =
+
+     0
+
+>> qual_simbolico = which('syms')
+
+qual_simbolico =
+
+  0x0 empty char array
+

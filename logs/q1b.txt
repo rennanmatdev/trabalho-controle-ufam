@@ -1,0 +1,83 @@
+>> zeta = 0.707
+
+zeta =
+
+        0.707
+
+>> wn = 35
+
+wn =
+
+    35
+
+>> pd = wn*(-zeta+1i*sqrt(1-zeta^2))
+
+pd =
+
+      -24.745 +     24.752i
+
+>> q = -pd/evalfr(Gint,pd)
+
+q =
+
+    -0.013947 +    0.52695i
+
+>> Kp_alvo = imag(q)/imag(pd)
+
+Kp_alvo =
+
+     0.021289
+
+>> Ki_alvo = real(q)-Kp_alvo*real(pd)
+
+Ki_alvo =
+
+      0.51285
+
+>> z = Ki_alvo/Kp_alvo
+
+z =
+
+        24.09
+
+>> Ppi = ((s+z)/s)*Gint;
+>> fase_pi = rad2deg(angle(evalfr(Ppi,pd)))
+
+fase_pi =
+
+  -180
+
+>> [Kp,polos_PI] = rlocfind(Ppi,pd)
+
+Kp =
+
+     0.021289
+
+
+polos_PI =
+
+       -172.7 +     34.429i
+       -172.7 -     34.429i
+      -24.745 +     24.752i
+      -24.745 -     24.752i
+
+>> min(abs(polos_PI-pd))
+
+ans =
+
+   6.7408e-14
+
+>> Ki = Kp*z
+
+Ki =
+
+      0.51285
+
+>> C1 = Kp*(s+z)/s;
+>> T = feedback(C1*Gint,1);
+>> erro_analitico = abs(1-dcgain(T))
+
+erro_analitico =
+
+     0
+
