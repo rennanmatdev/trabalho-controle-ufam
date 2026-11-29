@@ -36,10 +36,10 @@
 ## Q3
 - [x] G(s) com p1..p4 (valores conferidos)
 - [x] a) Compensador, ζ = 0.5, e_ss ≤ 4% (conta do ângulo, LGR, rlocfind, verificação de Kp)
-- [ ] b) Espaço de estados, controlabilidade e observabilidade
-- [ ] b) Realimentação de estados com e_ss = 0 e ζ = 0.707
-- [ ] b) Observador; simulação com estado real E com estado estimado (condições iniciais diferentes)
-- [ ] Simulink + scopes + avaliação
+- [x] b) Espaço de estados, controlabilidade e observabilidade
+- [x] b) Realimentação de estados com e_ss = 0 e ζ = 0.707
+- [x] b) Observador; simulação com estado real E com estado estimado (condições iniciais diferentes)
+- [x] Simulink + scopes + avaliação
 
 ## Q4 — Portão (opção 2: pivotante robô)
 - [ ] Cálculo da opção: 1 + mod(181,5) = 2

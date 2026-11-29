@@ -1,0 +1,218 @@
+>> format short g
+>> [A,B,Cm,Dm] = tf2ss(num,den)
+
+A =
+
+      -2.1022     -0.17673   -0.0019311
+            1            0            0
+            0            1            0
+
+
+B =
+
+     1
+     0
+     0
+
+
+Cm =
+
+            0           50       7.4898
+
+
+Dm =
+
+     0
+
+>> nctr = rank(ctrb(A,B))
+
+nctr =
+
+     3
+
+>> nobs = rank(obsv(A,Cm))
+
+nobs =
+
+     3
+
+>> Aa = [A zeros(3,1); -Cm 0]
+
+Aa =
+
+      -2.1022     -0.17673   -0.0019311            0
+            1            0            0            0
+            0            1            0            0
+            0          -50      -7.4898            0
+
+>> Ba = [B;0]
+
+Ba =
+
+     1
+     0
+     0
+     0
+
+>> nctr_a = rank(ctrb(Aa,Ba))
+
+nctr_a =
+
+     4
+
+>> zeta = 0.707
+
+zeta =
+
+        0.707
+
+>> wn = 0.15
+
+wn =
+
+         0.15
+
+>> pd = wn*(-zeta+1i*sqrt(1-zeta^2))
+
+pd =
+
+     -0.10605 +    0.10608i
+
+>> p_desejados = [pd conj(pd) -0.33 -0.42]
+
+p_desejados =
+
+     -0.10605 +    0.10608i     -0.10605 -    0.10608i        -0.33 +          0i        -0.42 +          0i
+
+>> K = place(Aa,Ba,p_desejados)
+
+K =
+
+      -1.1401      0.14345     0.023523  -0.00041637
+
+>> Kx = K(1:3)
+
+Kx =
+
+      -1.1401      0.14345     0.023523
+
+>> Ki = -K(4)
+
+Ki =
+
+   0.00041637
+
+>> Acl = Aa-Ba*K;
+>> polos_controlador = eig(Acl)
+
+polos_controlador =
+
+        -0.42 +          0i
+        -0.33 +          0i
+     -0.10605 +    0.10608i
+     -0.10605 -    0.10608i
+
+>> T = ss(Acl,[0;0;0;1],[Cm 0],0);
+>> ess = abs(1-dcgain(T))
+
+ess =
+
+     0
+
+>> p_obs = [-0.45 -0.49 -0.52]
+
+p_obs =
+
+        -0.45        -0.49        -0.52
+
+>> L = place(A',Cm',p_obs)'
+
+L =
+
+     0.039143
+   -0.0099601
+    -0.019249
+
+>> polos_observador = eig(A-L*Cm)
+
+polos_observador =
+
+        -0.52
+        -0.49
+        -0.45
+
+>> x0_real = zeros(3,1)
+
+x0_real =
+
+     0
+     0
+     0
+
+>> x0_planta = [0.001;0;0]
+
+x0_planta =
+
+        0.001
+            0
+            0
+
+>> x0_observador = zeros(3,1)
+
+x0_observador =
+
+     0
+     0
+     0
+
+>> medidas_real = stepinfo(y_real,t,1,'SettlingTimeThreshold',0.02)
+
+medidas_real = 
+
+  struct with fields:
+
+         RiseTime: 11.408
+    TransientTime: 39.906
+     SettlingTime: 39.906
+      SettlingMin: 0.9006
+      SettlingMax: 1.0848
+        Overshoot: 8.4777
+       Undershoot: 0
+             Peak: 1.0848
+         PeakTime: 25.681
+
+>> medidas_obs = stepinfo(y_obs,t,1,'SettlingTimeThreshold',0.02)
+
+medidas_obs = 
+
+  struct with fields:
+
+         RiseTime: 13.794
+    TransientTime: 40.809
+     SettlingTime: 40.809
+      SettlingMin: 0.90152
+      SettlingMax: 1.0777
+        Overshoot: 7.7655
+       Undershoot: 0
+             Peak: 1.0777
+         PeakTime: 27.131
+
+>> pico_u = [max(abs(u_real)) max(abs(u_obs))]
+
+pico_u =
+
+    0.0027573    0.0024715
+
+>> erro_final = abs([1-y_real(end) 1-y_obs(end)])
+
+erro_final =
+
+    5.315e-06   5.4733e-06
+
+>> norma_inicio_e_fim = norma_e([1 end])
+
+norma_inicio_e_fim =
+
+        0.001
+   2.7853e-17
+
