@@ -1,0 +1,117 @@
+>> format long g
+>> opcao = 1+mod(181,5)
+
+opcao =
+
+     2
+
+>> Mp
+
+Mp =
+
+                   40.1008
+
+>> k
+
+k =
+
+                  0.000625
+
+>> Jporta
+
+Jporta =
+
+                  120.3024
+
+>> Jref
+
+Jref =
+
+             4.6993125e-05
+
+>> Jeq
+
+Jeq =
+
+            0.025046993125
+
+>> pp = sort(pole(Gm))
+
+pp =
+
+         -7954.55409886695
+         -93.3558436164186
+
+>> g0 = dcgain(Gm)
+
+g0 =
+
+          1.93548387096774
+
+>> dif_inercias = [Jref-4.6993e-5 Jeq-0.02504699]
+
+dif_inercias =
+
+      1.24999999995192e-10      3.12499999835514e-09
+
+>> dif_polos = pp-[-7954.55;-93.356]
+
+dif_polos =
+
+      -0.00409886694706074
+      0.000156383581355612
+
+>> dif_ganho = g0-1.93548
+
+dif_ganho =
+
+       3.8709677416815e-06
+
+>> [num_g,den_g] = tfdata(Gm,'v')
+
+num_g =
+
+     0     0     9
+
+
+den_g =
+
+         6.26174828125e-06             0.05039398625                      4.65
+
+>> Gp_ss = tf(ss(Am,Bm_in,Cm,0));
+>> delta_f = max(abs(freqresp(Gp_ss,[0 1 10 1000])./freqresp(Gm,[0 1 10 1000])-1),[],'all')
+
+delta_f =
+
+      2.22044604925031e-16
+
+>> wref
+
+wref =
+
+           104.71975511966
+
+>> Vreg
+
+Vreg =
+
+          54.1052068118242
+
+>> v_ponta = a*k*wref
+
+v_ponta =
+
+         0.196349540849362
+
+>> tempo_90 = (pi/2)/(k*wref)
+
+tempo_90 =
+
+    24
+
+>> arco = a*pi/2
+
+arco =
+
+          4.71238898038469
+

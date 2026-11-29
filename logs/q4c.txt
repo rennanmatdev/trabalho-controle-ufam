@@ -1,0 +1,23 @@
+>> theta_c = no_batente.y.Data;
+>> t_c = no_batente.y.Time;
+>> extremos_nominais_graus = rad2deg([min(theta_c) max(theta_c)])
+
+extremos_nominais_graus =
+
+     -0.04064       90.041
+
+>> arco_nominal = [min(no_batente.arco_ponta.Data) max(no_batente.arco_ponta.Data)]
+
+arco_nominal =
+
+   -0.0021279       4.7145
+
+>> off = find(abs(diff(no_batente.u.Data)) > Vreg/2)+1;
+>> instantes_comutacao_nominal = t_c(off)
+
+instantes_comutacao_nominal =
+
+       24.011
+           30
+       54.022
+

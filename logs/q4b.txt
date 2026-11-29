@@ -1,0 +1,109 @@
+>> format short g
+>> rpm_coroa = 25
+
+rpm_coroa =
+
+    25
+
+>> wref
+
+wref =
+
+       104.72
+
+>> z = 10
+
+z =
+
+    10
+
+>> pd = -4
+
+pd =
+
+    -4
+
+>> P = Gm*(s+z)/s;
+>> fase = rad2deg(angle(evalfr(P,pd)))
+
+fase =
+
+   180
+
+>> [Kp,polos] = rlocfind(P,pd)
+
+Kp =
+
+      0.32952
+
+
+polos =
+
+      -7893.9
+      -149.99
+           -4
+
+>> min(abs(polos-pd))
+
+ans =
+
+   8.8818e-16
+
+>> Ki = Kp*z
+
+Ki =
+
+       3.2952
+
+>> PI = Kp*(s+z)/s;
+>> T = feedback(PI*Gm,1);
+>> ess = abs(1-dcgain(T))
+
+ess =
+
+     0
+
+>> stepinfo(wref*T,'SettlingTimeThreshold',0.02)
+
+ans = 
+
+  struct with fields:
+
+         RiseTime: 0.45279
+    TransientTime: 0.85718
+     SettlingTime: 0.85718
+      SettlingMin: 94.255
+      SettlingMax: 104.63
+        Overshoot: 0
+       Undershoot: 0
+             Peak: 104.63
+         PeakTime: 1.6327
+
+>> info_b = stepinfo(out.y.Data,out.y.Time,wref,'SettlingTimeThreshold',0.02)
+
+info_b = 
+
+  struct with fields:
+
+         RiseTime: 0.4528
+    TransientTime: 0.85719
+     SettlingTime: 0.85719
+      SettlingMin: 94.279
+      SettlingMax: 104.72
+        Overshoot: 0
+       Undershoot: 0
+             Peak: 104.72
+         PeakTime: 4
+
+>> rpm_coroa_final = out.y.Data(end)*60/(2*pi*N)
+
+rpm_coroa_final =
+
+           25
+
+>> Va_max = max(abs(out.u.Data))
+
+Va_max =
+
+       54.105
+

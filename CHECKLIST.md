@@ -42,8 +42,8 @@
 - [x] Simulink + scopes + avaliação
 
 ## Q4 — Portão (opção 2: pivotante robô)
-- [ ] Cálculo da opção: 1 + mod(181,5) = 2
-- [ ] a) Modelo (motor + redutor 1:40 + pneu + portão no pivô), Mp = 40.10 kg
-- [ ] b) Controlador de velocidade: e_ss = 0, ts ≤ 4 s, 25 rpm; resposta ao degrau
-- [ ] c) On/off com fins de curso; posição rotacional e translacional num ciclo; interpretação
-- [ ] d) Ajuste dos fins de curso (sem entreaberto, sem forçar o batente)
+- [x] Cálculo da opção: 1 + mod(181,5) = 2
+- [x] a) Modelo (motor + redutor 1:40 + pneu + portão no pivô), Mp = 40.10 kg
+- [x] b) Controlador de velocidade: e_ss = 0, ts ≤ 4 s, 25 rpm; resposta ao degrau
+- [x] c) On/off com fins de curso; posição rotacional e translacional num ciclo; interpretação
+- [x] d) Ajuste dos fins de curso (sem entreaberto, sem forçar o batente)

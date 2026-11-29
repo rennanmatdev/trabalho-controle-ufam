@@ -1,0 +1,78 @@
+>> x_reg = -(Am\(Bm_in*Vreg))
+
+x_reg =
+
+       13.963
+       104.72
+
+>> tempo_freio = (0:1e-5:0.3)';
+>> motor_freio = ss(Am,[0;0],Cm,0);
+>> wf = initial(motor_freio,x_reg,tempo_freio);
+>> delta_theta = -k*Cm*(Am\x_reg)
+
+delta_theta =
+
+   0.00070931
+
+>> delta_sim = k*trapz(tempo_freio,wf)
+
+delta_sim =
+
+   0.00070931
+
+>> delta_m = a*delta_theta
+
+delta_m =
+
+    0.0021279
+
+>> theta_abre = pi/2-delta_theta
+
+theta_abre =
+
+       1.5701
+
+>> theta_fecha = delta_theta
+
+theta_fecha =
+
+   0.00070931
+
+>> sensores_graus = rad2deg([theta_abre theta_fecha])
+
+sensores_graus =
+
+       89.959      0.04064
+
+>> theta_d = ajustado.y.Data;
+>> t_d = ajustado.y.Time;
+>> theta_pos_abertura = theta_d(find(t_d<30,1,'last'))
+
+theta_pos_abertura =
+
+       1.5708
+
+>> theta_pos_fechamento = theta_d(end)
+
+theta_pos_fechamento =
+
+  -1.0129e-12
+
+>> erros_terminais_graus = rad2deg([theta_pos_abertura-pi/2 theta_pos_fechamento])
+
+erros_terminais_graus =
+
+  -1.6552e-11  -5.8034e-11
+
+>> arco_ajustado = [min(ajustado.arco_ponta.Data) max(ajustado.arco_ponta.Data)]
+
+arco_ajustado =
+
+  -3.0387e-12       4.7124
+
+>> pico_tensao = max(abs(ajustado.u.Data))
+
+pico_tensao =
+
+       54.105
+
