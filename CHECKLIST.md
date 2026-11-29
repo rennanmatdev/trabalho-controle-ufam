@@ -60,3 +60,4 @@
 - [x] C4 — 16 capturas dos Scopes com fundo escuro, abertas e conferidas.
 - [x] C5 — quatro transcrições regeneradas com cw e diary, sem os três trechos de limpeza.
 - [x] C6 — escala já atendida na C-MAT. Degrau de 100 rad/s com picos de 45,091 A e 56,04 V no caso com pré-filtro.
+- [x] C-PREM — premissas sobre FOC, unidades, pontos de consumo e curso do portão incluídas na abertura.

@@ -59,6 +59,11 @@ Este trabalho apresenta o modelo, o projeto e a avaliação dos controladores do
 - O índice politrópico vale 1,2. Para a caixa hermética alimentada por gravidade, o estado inicial é caixa 2 vazia com ar à pressão atmosférica. O limiar do chuveiro é avaliado com a pressão que resulta da sua abertura.
 - Na Q4, os 25 rpm são medidos na coroa. O raio do pneu é 0,075 m. Consideramos redução ideal e irreversível, rolamento sem deslizamento e pivô vertical. Desprezamos a inércia do conjunto montado na ponta, o atrito do pivô e o atrito de rolamento.
 
+- **Q1.** O controle orientado a campo mantém $i_d=0$. No modelo do enunciado, o torque é proporcional a $i_q$ e a dinâmica elétrica usa a indutância de eixo em quadratura $L_q$.
+- **Unidades.** A unidade de $J_m$ é $\mathrm{kg\,m^2}$ e a de $B_m$ é $\mathrm{N\,m\,s/rad}$ na Q1 e na Q4. Na Q2, a grafia “2,0x⁶” indica o valor $2{,}0\times10^6$ da inertância por metro de cano.
+- **Pontos de consumo.** A rede da Q2 representa uma torneira e um chuveiro. Cada ponto tem pulsos de 10 min a cada 2 h, com defasagem de 1 h e aberturas em instantes distintos.
+- **Q4.** A abertura total adotada é de $90^\circ$. O ensaio parte do portão fechado, com comando de abertura em $t=0$ e fechamento em $t=30\ \mathrm{s}$. Essa sequência permite medir os dois acionamentos dos fins de curso e verificar o retorno à posição inicial.
+
 ## Verificação dos parâmetros de matrícula
 
 ~~~text
