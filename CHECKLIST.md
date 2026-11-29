@@ -8,9 +8,11 @@
 ## Geral (pág. 1 do PDF)
 - [x] Um único PDF da equipe pronto para entrega em 30/11/2026
 - [x] Nomes e matrículas na ordem usada (Diogo, João, Sofia, Rennan)
+- [x] Capa formatada com base no Lab 2
 - [x] Lista de suposições adotadas (PARAMETROS.md §6)
 - [x] Desenvolvimento analítico dos modelos das plantas
 - [x] Cálculos como **comando + resposta do MATLAB** (copy/paste), **sem scripts**
+- [x] Capturas do Command Window do MATLAB para as quatro questões no apêndice
 - [x] Equações dos LGRs num editor de equações
 - [x] LGRs com o ponto do `rlocfind` marcado + ganho e polos mostrados
 - [x] `hold on` quando houver mais de um ganho

@@ -1,28 +1,57 @@
 ---
-title: Projeto de controle no domínio do tempo
-subtitle: Sistema de Controle e Laboratório de Controle
+pagetitle: Projeto de controle no domínio do tempo
 lang: pt-BR
 ---
 
-Universidade Federal do Amazonas  
-Departamento de Eletricidade  
+::: {custom-style="Capa Brasão"}
+![](figs/brasao_ufam.png){width=2.65cm}
+:::
+
+::: {custom-style="Capa Instituição"}
+UNIVERSIDADE FEDERAL DO AMAZONAS
+:::
+
+::: {custom-style="Capa Vínculo"}
+Departamento de Eletricidade
+
+Sistema de Controle e Laboratório de Controle
+:::
+
+::: {custom-style="Capa Categoria"}
+PROJETO
+:::
+
+::: {custom-style="Title"}
+Controle no domínio do tempo
+:::
+
+::: {custom-style="Capa Equipe"}
+Integrantes
+:::
+
+::: {custom-style="Capa Nome"}
+Diogo Loreiro Campos - 22250362
+
+João Vitor Aguiar de Ribeiro - 22251336
+
+Sofia Almeida da Costa - 22252624
+
+Rennan Matheus Pereira de Jesus Teles - 22250359
+:::
+
+::: {custom-style="Capa Semestre"}
 Semestre 2026/2
+:::
 
-| Integrante | Matrícula |
-|---|---:|
-| Diogo | 22250362 |
-| João | 22251336 |
-| Sofia | 22252624 |
-| Rennan | 22250359 |
-
-Manaus  
-30 de novembro de 2026
+::: {custom-style="Capa Local"}
+Manaus - 30 de novembro de 2026
+:::
 
 # Premissas e convenções
 
 Este trabalho apresenta o modelo, o projeto e a avaliação dos controladores do PMSM, dos reservatórios hidráulicos, da planta de terceira ordem e do portão pivotante robô. As grandezas de simulação são expressas em SI. Na rede hidráulica usamos também mca para indicar carga de pressão e L/min para facilitar a comparação das vazões.
 
-- A ordem dos quatro integrantes segue a tabela da capa. A inércia de carga do PMSM usa $i=1$ na fórmula do enunciado. O bloco elétrico é identificado como $G_1$ pelo diagrama, com $L_q$ no eixo em quadratura.
+- A ordem dos quatro integrantes segue a lista da capa. A inércia de carga do PMSM usa $i=1$ na fórmula do enunciado. O bloco elétrico é identificado como $G_1$ pelo diagrama, com $L_q$ no eixo em quadratura.
 - Na Q2, lemos $\min(D_1)$ como $\min(D_i)$, o que dá 43 L/min para a bomba de poço. Adotamos o raio da caixa 1 em decímetros e o da caixa 2 em metros. Esses valores dão alturas e capacidades da ordem das dimensões descritas.
 - Lemos $N_1=\ell_1/n+3\min(D_i)$ e arredondamos $N_1,N_2$ para 78 e 25. A regra de bitola para o cano 2 usa $D_i$ conforme escrito e fornece 3/4 pol.
 - Dividimos as conexões entre os acréscimos $0{,}85R$ e $1{,}2R$. Nas 25 conexões do cano 2, a conexão excedente recebe $1{,}2R$. As perdas são lineares na vazão. Usamos $L_h=2{,}0\times10^6\ \mathrm{Pa\,s^2/m^3}$ por metro no cano 1 com a bomba.

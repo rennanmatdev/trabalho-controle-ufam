@@ -52,7 +52,7 @@ def criar_template(pandoc, path):
         section.footer_distance = Cm(0.8)
         section.different_first_page_header_footer = True
         p = section.footer.paragraphs[0]
-        p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         oxml(p._p, "fldSimple", {"instr": "PAGE"})
 
     for name in ("Normal", "Body Text", "First Paragraph", "Caption"):
@@ -62,13 +62,32 @@ def criar_template(pandoc, path):
         style.paragraph_format.space_after = Pt(6)
         style.paragraph_format.line_spacing = 1.1
 
-    doc.styles["Title"].font.color.rgb = RGBColor(0, 0, 0)
-    doc.styles["Subtitle"].font.color.rgb = RGBColor(0, 0, 0)
-    doc.styles["Title"].font.name = "Cambria"
-    doc.styles["Title"].font.size = Pt(28)
-    doc.styles["Title"].paragraph_format.space_before = Pt(28)
-    doc.styles["Title"].paragraph_format.space_after = Pt(14)
-    doc.styles["Subtitle"].paragraph_format.space_after = Pt(27)
+    # Blocos centralizados com a hierarquia e os espaços da capa do Lab 2.
+    estilos_capa = (
+        ("Capa Brasão", 11, 18, 4, False),
+        ("Capa Instituição", 19, 0, 5, True),
+        ("Capa Vínculo", 13, 0, 1, False),
+        ("Capa Categoria", 17, 49, 2, True),
+        ("Title", 24, 0, 8, True),
+        ("Capa Equipe", 12, 47, 7, True),
+        ("Capa Nome", 12, 0, 2, False),
+        ("Capa Semestre", 12, 34, 0, False),
+        ("Capa Local", 12, 190, 0, False),
+    )
+    for name, size, before, after, bold in estilos_capa:
+        style = doc.styles["Title"] if name == "Title" else doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+        if name != "Title":
+            style.base_style = doc.styles["Normal"]
+        style.font.name = "Cambria"
+        style.font.color.rgb = RGBColor(0, 0, 0)
+        style.font.size = Pt(size)
+        style.font.bold = bold
+        style.font.italic = False
+        fmt = style.paragraph_format
+        fmt.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        fmt.space_before, fmt.space_after = Pt(before), Pt(after)
+        fmt.line_spacing = 1
+        fmt.keep_with_next = False
     doc.styles["Heading 1"].paragraph_format.page_break_before = True
     for level in range(1, 5):
         style = doc.styles[f"Heading {level}"]
@@ -119,7 +138,7 @@ def main():
     parser.add_argument("pandoc", type=Path)
     args = parser.parse_args()
 
-    fontes = ("abertura", "q1", "q2", "q3", "q4")
+    fontes = ("abertura", "q1", "q2", "q3", "q4", "command_window")
     texto = "\n\n".join((REPORT / f"{fonte}.md").read_text(encoding="utf-8-sig").strip() for fonte in fontes)
     texto = LOG_TOKEN.sub(incluir_transcricao, texto)
     md = REPORT / "relatorio.md"
