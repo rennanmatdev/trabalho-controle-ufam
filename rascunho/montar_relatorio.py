@@ -111,6 +111,14 @@ def criar_template(pandoc, path):
 
 def formatar_tabelas(path):
     doc = Document(path)
+    for paragraph in doc.paragraphs:
+        texto = paragraph.text.strip()
+        if re.match(r"^Tabela [0-9]+\.", texto):
+            paragraph.paragraph_format.keep_with_next = True
+        if texto in ("Premissas e convenções", "Conclusão geral"):
+            paragraph.paragraph_format.page_break_before = False
+        if texto.startswith("Na Figura") or ("(Figura " in texto and not texto.startswith("Figura ")):
+            paragraph.paragraph_format.keep_together = True
     for table in doc.tables:
         properties = table._tbl.tblPr
         borders = oxml(properties, "tblBorders")
