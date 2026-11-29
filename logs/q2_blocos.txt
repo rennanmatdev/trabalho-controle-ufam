@@ -1,0 +1,92 @@
+>> format long g
+>> antigo
+
+antigo =
+
+    'q2a_boia'
+
+>> novo
+
+novo =
+
+    'q2a_boia_blocos'
+
+>> amostras_e_intervalo = [numel(novo_out.y.Time),novo_out.y.Time(2)-novo_out.y.Time(1),novo_out.y.Time(end)]
+
+amostras_e_intervalo =
+
+       86401           1       86400
+
+>> mesma_grade = isequal(antigo_out.y.Time,novo_out.y.Time)
+
+mesma_grade =
+
+  logical
+
+   1
+
+>> erros = [max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]
+
+erros =
+
+      1.66941183099567e-09      2.38843639976949e-07      3.51640264690113e-15      1.93876709797536e-07
+
+>> format long g
+>> antigo
+
+antigo =
+
+    'q2b_fechada'
+
+>> novo
+
+novo =
+
+    'q2b_fechada_blocos'
+
+>> amostras_e_intervalo = [numel(novo_out.y.Time),novo_out.y.Time(2)-novo_out.y.Time(1),novo_out.y.Time(end)]
+
+amostras_e_intervalo =
+
+       86401           1       86400
+
+>> mesma_grade = isequal(antigo_out.y.Time,novo_out.y.Time)
+
+mesma_grade =
+
+  logical
+
+   1
+
+>> erros = [max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]
+
+erros =
+
+      8.53005222012371e-10       9.8672142123668e-09      7.28512851020708e-14      4.40585202765575e-08
+
+>> degrau
+
+degrau =
+
+          11.9999843455566          22.3651432430686          5.80586116103134          843.859358663341
+          11.9999843455566          22.3651432428201          5.80586116080681           843.85935866332
+
+>> diario
+
+diario =
+
+        0.0340888868860797          9.14982294357416          889.827114621611          7885.80783300027
+        0.0340889275012953           9.1498268476123          889.832168597177          7954.44460986236
+
+>> dif_degrau = degrau(2,:)-degrau(1,:)
+
+dif_degrau =
+
+                         0     -2.48569165250956e-10     -2.24531504500192e-10     -2.02362571144477e-11
+
+>> dif_diario = diario(2,:)-diario(1,:)
+
+dif_diario =
+
+      4.06152156351425e-08      3.90403814165552e-06       0.00505397556537446          68.6367768620967
+

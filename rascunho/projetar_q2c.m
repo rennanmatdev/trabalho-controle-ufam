@@ -70,8 +70,7 @@ open_system([mdl '/Scope_ry']); open_system([mdl '/Scope_u']);
 local = sim(in);
 scope_print(mdl,'Scope_ry','figs/q2c_scope_real_ry.png');
 scope_print(mdl,'Scope_u','figs/q2c_scope_real_u.png');
-print_modelo(mdl,'figs/q2c_simulink.png');
-print_modelo(sub,'figs/q2c_planta.png');
+diagramas_q2(mdl,'figs/q2c');
 scope_reserva(local.y.Time,local.r.Data,local.y.Data,local.u.Data,'figs/q2c', ...
     'Pressao no chuveiro (mca)','Corrente da bomba (A)');
 diary(nome);

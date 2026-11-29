@@ -5,24 +5,16 @@ if fechada
     mdl = 'q2b_fechada';
     x20 = 0;
     limite2 = H2-1e-8;
-    formulas = sprintf(['pg = %.17g*((%.17g/(%.17g-x2))^%.17g-1);\n' ...
-        'q12 = max(0,%.17g+x1-%.17g-pg)/%.17g;\nH = max(0,x2+pg);\n'], ...
-        pa,H2,H2,npol,h1,H2,R1h);
+    tipo='fechada';
 else
     mdl = 'q2a_boia';
     x20 = H2;
     limite2 = H2;
-    formulas = sprintf(['q12 = max(0,%.17g+x1-%.17g)/%.17g;\n' ...
-        'if x2 >= %.17g, q12 = 0; end\nH = x2;\n'],h1,H2,R1h,H2);
+    tipo='aberta';
 end
 if bdIsLoaded(mdl), close_system(mdl,0); end
 new_system(mdl);
-code = sprintf(['function [q12,qt,qc,P,p_teste] = rede(x1,x2,ut,uc)\n%s' ...
-    'p_teste = H/(1+%.17g*(ut/%.17g+1/%.17g));\n' ...
-    'ch = uc*(p_teste>=3.5);\n' ...
-    'P = H/(1+%.17g*(ut/%.17g+ch/%.17g));\nqt = ut*P/%.17g;\nqc = ch*P/%.17g;\nend\n'], ...
-    formulas,R2h,Rt,Rc,R2h,Rt,Rc,Rt,Rc);
-funcao_simulink(mdl,'Rede hidraulica',code,[474 167 602 297]);
+bloco_hidraulico([mdl '/Rede hidraulica'],tipo,[474 167 602 297]);
 add_block('simulink/Sources/Pulse Generator',[mdl '/Comando torneira'], ...
     'Position',[305 235 351 267],'Period','7200','PulseWidth','100/12','PhaseDelay','0');
 add_block('simulink/Sources/Pulse Generator',[mdl '/Comando chuveiro'], ...
@@ -77,6 +69,9 @@ for k = 1:size(locais,1), set_param([mdl '/' locais{k,1}],'Position',locais{k,2}
 Simulink.BlockDiagram.routeLine(find_system(mdl,'SearchDepth',1,'FindAll','on','Type','line'));
 set_param(mdl,'StopTime','86400','Solver','ode23t','MaxStep','20','RelTol','1e-7','AbsTol','1e-9', ...
     'ReturnWorkspaceOutputs','on');
+agrupar_blocos(mdl,'Caixa 1',{'Balanco caixa 1','Inverso A1','Nivel caixa 1'});
+agrupar_blocos(mdl,'Caixa 2',{'Balanco caixa 2','Inverso A2','Nivel caixa 2'});
+Simulink.BlockDiagram.arrangeSystem(mdl);
 save_system(mdl,fullfile(pwd,'simulink',[mdl '.slx']));
 end
 

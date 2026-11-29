@@ -1,0 +1,46 @@
+>> format long g
+>> grade_igual = isequal(a.qc.Time,b.qc.Time)
+
+grade_igual =
+
+  logical
+
+   1
+
+>> amostras = numel(a.qc.Time)
+
+amostras =
+
+       86401
+
+>> max_dif_qc_m3s = max(abs(a.qc.Data-b.qc.Data))
+
+max_dif_qc_m3s =
+
+       2.1382064465357e-09
+
+>> volume_integrado_L = 1000*[a.volume.Data(end) b.volume.Data(end)]
+
+volume_integrado_L =
+
+          7964.64319537643           7964.6430352387
+
+>> volume_trapezios_L = 1000*[trapz(a.qc.Time,a.qc.Data) trapz(b.qc.Time,b.qc.Data)]
+
+volume_trapezios_L =
+
+          7966.45430801046          7966.45432749788
+
+>> met_24h = [min(a.x1.Data) min(a.p_no.Data(pulsos)) max(a.u.Data) volume_integrado_L(1); min(b.x1.Data) min(b.p_no.Data(pulsos)) max(b.u.Data) volume_integrado_L(2)]
+
+met_24h =
+
+        0.0341170615793043          9.15915838490979          889.767545244869          7964.64319537643
+        0.0341170602056779          9.15915946374966          889.769270014158           7964.6430352387
+
+>> desvios = diff(met_24h)
+
+desvios =
+
+     -1.37362644175854e-09      1.07883986188995e-06       0.00172476928867127     -0.000160137726197718
+

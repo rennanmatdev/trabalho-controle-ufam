@@ -52,3 +52,5 @@
 
 ## Correções v2
 - [x] C-MAT — referências conferidas no MATLAB, Q1 e Q3 reprojetadas e Q4 regerada. Fontes e logs validados.
+
+- [x] C-BLK — equações e PIs em blocos padrão, equivalência verificada e interiores dos subsistemas exportados.

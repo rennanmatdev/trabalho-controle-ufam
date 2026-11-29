@@ -976,6 +976,14 @@ vazoes_max_Lmin =
 
 ![Modelo Simulink das caixas abertas com boia e trens de pulsos.](figs/q2a_simulink.png){width=100%}
 
+![Balanço de vazões e nível da caixa 1 (Q2A).](figs/q2a_caixa_1.png){width=98%}
+
+![Balanço de vazões e nível da caixa 2 (Q2A).](figs/q2a_caixa_2.png){width=98%}
+
+![Cálculo da pressão no nó e repartição da vazão entre torneira e chuveiro (Q2A).](figs/q2a_rede_hidraulica.png){width=98%}
+
+![Carga disponível, retenção e vazão do cano 1 (Q2A).](figs/q2a_rede_hidraulica_cano_1.png){width=98%}
+
 ![Níveis, vazões e pressão de teste do chuveiro para as caixas abertas.](figs/q2a_niveis_vazoes.png){width=95%}
 
 ![Scope do nível da caixa 1 e limiar superior da boia, em metros. Tempo em segundos.](figs/q2a_scope_real_ry.png){width=85%}
@@ -1222,6 +1230,14 @@ vazoes_max_Lmin =
 ~~~
 
 ![Modelo de caixas por gravidade com a pressão do ar na caixa 2.](figs/q2b_simulink.png){width=100%}
+
+![Balanço de vazões e nível da caixa 1 (Q2B).](figs/q2b_caixa_1.png){width=98%}
+
+![Balanço de vazões e nível da caixa 2 (Q2B).](figs/q2b_caixa_2.png){width=98%}
+
+![Cálculo da pressão no nó e repartição da vazão entre torneira e chuveiro (Q2B).](figs/q2b_rede_hidraulica.png){width=98%}
+
+![Carga disponível, retenção e vazão do cano 1 (Q2B).](figs/q2b_rede_hidraulica_cano_1.png){width=98%}
 
 ![Níveis, vazões e pressão de teste para a caixa 2 hermética sob a mesma carga.](figs/q2b_niveis_vazoes.png){width=95%}
 
@@ -1910,6 +1926,26 @@ pico_omega =
 
 ![Detalhe da planta com quatro estados e lógica hidráulica.](figs/q2c_planta.png){width=100%}
 
+![Realimentação de pressão e estado integral do controlador (Q2C).](figs/q2c_pi_de_pressao.png){width=98%}
+
+![Ação proporcional, limite inferior e realimentação de saturação do PI de pressão (Q2C).](figs/q2c_pi_de_pressao_ganho_e_limitacao.png){width=98%}
+
+![Realimentação de velocidade e estado integral do controlador (Q2C).](figs/q2c_pi_de_velocidade.png){width=98%}
+
+![Ação proporcional, limite inferior e realimentação de saturação do PI de velocidade (Q2C).](figs/q2c_pi_de_velocidade_ganho_e_limitacao.png){width=98%}
+
+![Balanços hidráulicos e mecânicos que alimentam os quatro integradores (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba.png){width=98%}
+
+![Carga e torque hidráulico da bomba centrífuga (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba_bomba.png){width=98%}
+
+![Balanço de carga e inércia da coluna de água no cano 1 (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba_cano_1.png){width=98%}
+
+![Variação do nível da caixa 1 em função do abastecimento e da descarga (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba_caixa_1.png){width=98%}
+
+![Variação do nível da caixa 2 em função das vazões de entrada e de consumo (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba_caixa_2.png){width=98%}
+
+![Pressão do ar comprimido, pressão no nó e vazões de consumo (Q2C).](figs/q2c_planta_hidropneumatica_rede_de_consumo.png){width=98%}
+
 ![Scope do degrau de pressão do chuveiro, em mca. Tempo em segundos.](figs/q2c_scope_real_ry.png){width=85%}
 
 ![Scope da corrente da bomba pressurizadora, em ampères. Tempo em segundos.](figs/q2c_scope_real_u.png){width=85%}
@@ -1942,10 +1978,10 @@ Com as saídas fechadas, a bomba reduz a vazão e a pressão fica retida no rese
 
 | Indicador de 24 h | Caixas abertas | Caixa 2 hermética | Pressurização |
 |---|---:|---:|---:|
-| Pressão máxima de teste no trecho central dos pulsos do chuveiro (mca) | $0{,}372$ | $0{,}118$ | $12{,}953$ |
+| Pressão máxima de teste no trecho central dos pulsos do chuveiro (mca) | $0{,}372$ | $0{,}118$ | $12{,}907$ |
 | Vazão máxima do chuveiro (L/min) | $0$ | $0$ | $82{,}70$ |
 | Vazão máxima da torneira (L/min) | $2{,}186$ | $0{,}723$ | $79{,}37$ |
-| Volume entregue ao chuveiro (L) | $0$ | $0$ | $7886$ |
+| Volume entregue ao chuveiro (L) | $0$ | $0$ | $7964{,}6$ |
 
 A faixa central desconsidera o primeiro e o último segundo de cada pulso. Durante a abertura pressurizada, a menor pressão medida foi $9{,}15\ \mathrm{mca}$. Nos últimos cinco minutos de cada pulso, a pressão fica em $12{,}00\ \mathrm{mca}$ e a vazão em $66{,}67\ \mathrm{L/min}$, na precisão apresentada. A vazão máxima inclui o instante de abertura, quando o reservatório ainda está pré-carregado. Nos dois casos por gravidade, a pressão disponível não atinge o limiar funcional de 3,5 mca.
 
@@ -1958,7 +1994,7 @@ A faixa central desconsidera o primeiro e o último segundo de cada pulso. Duran
 
 p_ch_max =
 
-      0.37185       0.1181       12.953
+      0.37185       0.1181       12.907
 ~~~
 
 ~~~text
@@ -1994,11 +2030,11 @@ q_t_pico =
 ~~~
 
 ~~~text
->> vol_ch_L = 1000*[trapz(tA,a.qc.Data) trapz(tB,b.qc.Data) trapz(tC,c.qc.Data)]
+>> vol_ch_L = 1000*[trapz(tA,a.qc.Data) trapz(tB,b.qc.Data) c.volume.Data(end)]
 
 vol_ch_L =
 
-            0            0       7885.8
+            0            0       7964.6
 ~~~
 
 ~~~text
@@ -2012,6 +2048,199 @@ q_ch_faixa_regime =
 ![Comparação da pressão disponível e da vazão no primeiro pulso do chuveiro.](figs/q2d_comparacao.png){width=98%}
 
 A vazão de $66{,}67\ \mathrm{L/min}$ excede os 43 L/min da bomba de poço. O reservatório mantém a diferença durante os pulsos, e a boia repõe água nos períodos de menor consumo. O funcionamento contínuo a 12 mca exigiria mais abastecimento. Ademais, as resistências fornecidas exigem cerca de 640,5 mca na bomba pressurizadora e mais de 800 A mesmo em regime. A pressão foi atingida no modelo ideal. O esforço e a carga calculados são incompatíveis com uma instalação residencial típica.
+
+### Verificação da realização em blocos
+
+Nas configurações por gravidade foram comparados os dois níveis, a vazão entre caixas e a pressão no nó em 86.401 instantes espaçados de 1 s. A maior diferença numérica foi de $2{,}39\times10^{-7}$ m na caixa 2 aberta. No degrau pressurizado, o tempo de acomodação foi de 22,365 s nas duas realizações. Os volumes calculados por trapézios nos passos internos do solver dependiam dos instantes registrados nas bordas dos pulsos. A integração contínua da vazão nos dois modelos, com a mesma grade de leitura, produziu 7.964,643195 L e 7.964,643035 L em 24 h. O balanço de volume da simulação usa a saída desse integrador.
+
+~~~text
+>> format long g
+~~~
+
+~~~text
+>> antigo
+
+antigo =
+
+    'q2a_boia'
+~~~
+
+~~~text
+>> novo
+
+novo =
+
+    'q2a_boia_blocos'
+~~~
+
+~~~text
+>> amostras_e_intervalo = [numel(novo_out.y.Time),novo_out.y.Time(2)-novo_out.y.Time(1),novo_out.y.Time(end)]
+
+amostras_e_intervalo =
+
+       86401           1       86400
+~~~
+
+~~~text
+>> mesma_grade = isequal(antigo_out.y.Time,novo_out.y.Time)
+
+mesma_grade =
+
+  logical
+
+   1
+~~~
+
+~~~text
+>> erros = [max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]
+
+erros =
+
+      1.66941183099567e-09      2.38843639976949e-07      3.51640264690113e-15      1.93876709797536e-07
+~~~
+
+~~~text
+>> format long g
+~~~
+
+~~~text
+>> antigo
+
+antigo =
+
+    'q2b_fechada'
+~~~
+
+~~~text
+>> novo
+
+novo =
+
+    'q2b_fechada_blocos'
+~~~
+
+~~~text
+>> amostras_e_intervalo = [numel(novo_out.y.Time),novo_out.y.Time(2)-novo_out.y.Time(1),novo_out.y.Time(end)]
+
+amostras_e_intervalo =
+
+       86401           1       86400
+~~~
+
+~~~text
+>> mesma_grade = isequal(antigo_out.y.Time,novo_out.y.Time)
+
+mesma_grade =
+
+  logical
+
+   1
+~~~
+
+~~~text
+>> erros = [max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]
+
+erros =
+
+      8.53005222012371e-10       9.8672142123668e-09      7.28512851020708e-14      4.40585202765575e-08
+~~~
+
+~~~text
+>> degrau
+
+degrau =
+
+          11.9999843455566          22.3651432430686          5.80586116103134          843.859358663341
+          11.9999843455566          22.3651432428201          5.80586116080681           843.85935866332
+~~~
+
+~~~text
+>> diario
+
+diario =
+
+        0.0340888868860797          9.14982294357416          889.827114621611          7885.80783300027
+        0.0340889275012953           9.1498268476123          889.832168597177          7954.44460986236
+~~~
+
+~~~text
+>> dif_degrau = degrau(2,:)-degrau(1,:)
+
+dif_degrau =
+
+                         0     -2.48569165250956e-10     -2.24531504500192e-10     -2.02362571144477e-11
+~~~
+
+~~~text
+>> dif_diario = diario(2,:)-diario(1,:)
+
+dif_diario =
+
+      4.06152156351425e-08      3.90403814165552e-06       0.00505397556537446          68.6367768620967
+~~~
+
+~~~text
+>> format long g
+~~~
+
+~~~text
+>> grade_igual = isequal(a.qc.Time,b.qc.Time)
+
+grade_igual =
+
+  logical
+
+   1
+~~~
+
+~~~text
+>> amostras = numel(a.qc.Time)
+
+amostras =
+
+       86401
+~~~
+
+~~~text
+>> max_dif_qc_m3s = max(abs(a.qc.Data-b.qc.Data))
+
+max_dif_qc_m3s =
+
+       2.1382064465357e-09
+~~~
+
+~~~text
+>> volume_integrado_L = 1000*[a.volume.Data(end) b.volume.Data(end)]
+
+volume_integrado_L =
+
+          7964.64319537643           7964.6430352387
+~~~
+
+~~~text
+>> volume_trapezios_L = 1000*[trapz(a.qc.Time,a.qc.Data) trapz(b.qc.Time,b.qc.Data)]
+
+volume_trapezios_L =
+
+          7966.45430801046          7966.45432749788
+~~~
+
+~~~text
+>> met_24h = [min(a.x1.Data) min(a.p_no.Data(pulsos)) max(a.u.Data) volume_integrado_L(1); min(b.x1.Data) min(b.p_no.Data(pulsos)) max(b.u.Data) volume_integrado_L(2)]
+
+met_24h =
+
+        0.0341170615793043          9.15915838490979          889.767545244869          7964.64319537643
+        0.0341170602056779          9.15915946374966          889.769270014158           7964.6430352387
+~~~
+
+~~~text
+>> desvios = diff(met_24h)
+
+desvios =
+
+     -1.37362644175854e-09      1.07883986188995e-06       0.00172476928867127     -0.000160137726197718
+~~~
 
 # Questão 3 — Compensação e realimentação de estados
 

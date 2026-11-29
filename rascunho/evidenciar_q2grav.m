@@ -3,7 +3,7 @@ q2_dados;
 p = ['figs/' item];
 scope_print(mdl,'Scope_ry',[p '_scope_real_ry.png']);
 scope_print(mdl,'Scope_u',[p '_scope_real_u.png']);
-print_modelo(mdl,[p '_simulink.png']);
+diagramas_q2(mdl,p);
 scope_reserva(out.y.Time,out.r.Data,out.y.Data,60000*out.u.Data,p, ...
     'Nivel da caixa 1 (m)','Vazao da bomba do poco (L/min)');
 
