@@ -1,0 +1,43 @@
+>> format short g
+>> p_ch_max = [max(a.p_ch_teste.Data(teste_a)) max(b.p_ch_teste.Data(teste_b)) max(c.y.Data(teste_c))]
+
+p_ch_max =
+
+      0.37185       0.1181       12.953
+
+>> p_ch_min_c = min(c.y.Data(teste_c))
+
+p_ch_min_c =
+
+       9.1498
+
+>> p_ch_faixa_regime = [min(c.y.Data(estavel_c)) max(c.y.Data(estavel_c))]
+
+p_ch_faixa_regime =
+
+           12           12
+
+>> q_ch_pico = 60000*[max(a.qc.Data) max(b.qc.Data) max(c.qc.Data)]
+
+q_ch_pico =
+
+            0            0       82.695
+
+>> q_t_pico = 60000*[max(a.qt.Data) max(b.qt.Data) max(c.qt.Data)]
+
+q_t_pico =
+
+       2.1861      0.72294       79.369
+
+>> vol_ch_L = 1000*[trapz(tA,a.qc.Data) trapz(tB,b.qc.Data) trapz(tC,c.qc.Data)]
+
+vol_ch_L =
+
+            0            0       7885.8
+
+>> q_ch_faixa_regime = 60000*[min(c.qc.Data(estavel_c)) max(c.qc.Data(estavel_c))]
+
+q_ch_faixa_regime =
+
+       66.667       66.667
+
