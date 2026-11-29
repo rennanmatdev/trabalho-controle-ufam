@@ -12,6 +12,7 @@ set(f,'Position',pos);
 drawnow;
 pasta = fileparts(arquivo);
 if ~isempty(pasta) && ~exist(pasta,'dir'), mkdir(pasta); end
+set(f,'InvertHardcopy','off');
 print(f,arquivo,'-dpng','-r150');
 d = dir(arquivo);
 assert(~isempty(d) && d.bytes > 5000,'PNG do Scope nao salvo: %s',arquivo);

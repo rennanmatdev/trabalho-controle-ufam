@@ -57,3 +57,4 @@
 - [x] C2 — proteção em 0,15546/0,38865 m, 11 bloqueios conferidos em 24 h, degrau local revalidado.
 - [x] C3 — zoom de 2.000 s e dois ciclos Simulink, com religação aos 7,442 e 25,969 dias.
 - [x] C-CMD — 23 transcrições com 578 comandos. Extração das linhas `>>` e reexecução em MATLAB limpo passaram na Q1, Q2, Q3 e Q4.
+- [x] C4 — 16 capturas dos Scopes com fundo escuro, abertas e conferidas.
