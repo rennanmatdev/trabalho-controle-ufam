@@ -62,3 +62,4 @@
 - [x] C6 — escala já atendida na C-MAT. Degrau de 100 rad/s com picos de 45,091 A e 56,04 V no caso com pré-filtro.
 - [x] C-PREM — premissas sobre FOC, unidades, pontos de consumo e curso do portão incluídas na abertura.
 - [x] C-TXT — introdução geral, hipóteses e escolhas por item, quatro conclusões e síntese das especificações. As 69 figuras e 13 tabelas estão numeradas e citadas. Tempos da Q3 conferidos com os logs.
+- [x] C-CW — quatro capturas v2 obtidas no MATLAB Desktop e inspecionadas.

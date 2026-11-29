@@ -8,7 +8,6 @@ janela = desk.getMainFrame();
 janela.setExtendedState(6);
 janela.toFront();
 pause(1);
-painel = desk.getClient('Command Window');
 robot = java.awt.Robot();
 format short g
 format compact
@@ -26,7 +25,7 @@ ganho_e = @(sig) ((sig/zeta_e)^2 + 2*sig*r_e(sig) - B0)/Bc;
 sig_e = fzero(@(sig) (sig/zeta_e)^2*r_e(sig)-C0-Cc*ganho_e(sig),[0.35*A2 0.5*A2]);
 Kc = rlocfind(Pkc,sig_e*(-1+1i*sqrt(1-zeta_e^2)/zeta_e));
 Gint = KT*Kin/(D0+Kc*Kin*(Bm+s*J));
-pd = 35*(-0.707+1i*sqrt(1-0.707^2));
+pd = 15*(-0.707+1i*sqrt(1-0.707^2));
 q = -pd/evalfr(Gint,pd);
 Kp_alvo = imag(q)/imag(pd);
 z = (real(q)-Kp_alvo*real(pd))/Kp_alvo;
@@ -34,31 +33,33 @@ Ppi = ((s+z)/s)*Gint;
 clc;
 cw('[Kp,polos_PI] = rlocfind(Ppi,pd)', ...
     'Ki = Kp*z','erro_analitico = abs(1-dcgain(feedback(Kp*Ppi,1)))');
-assert(abs(Kp-0.021289)<1e-6 && erro_analitico<1e-10,'Resultados da Q1 divergentes.');
-capturar(janela,painel,robot,'q1',278);
+assert(abs(Kp-0.15179)<1e-5 && erro_analitico<1e-10,'Resultados da Q1 divergentes.');
+capturar(janela,desk,robot,'q1',278);
 
-dados = load(fullfile('rascunho','q2a_resultados.mat'),'out');
+dados = load(fullfile('rascunho','q2c_resultados.mat'),'out');
 out = dados.out;
 clc;
-cw('x1_faixa = [min(out.y.Data) max(out.y.Data)]', ...
-    'x2_faixa = [min(out.x2.Data) max(out.x2.Data)]', ...
-    'pressao_ch_max = max(out.p_ch_teste.Data)');
-assert(abs(x2_faixa(1)-2.5513)<1e-4 && abs(pressao_ch_max-0.40037)<1e-4, ...
+cw('nivel_minimo = min(out.x1.Data)', ...
+    'bloqueios = nnz(diff(out.habilitada.Data)<0)', ...
+    'volume_L = 1000*out.volume.Data(end)');
+assert(abs(nivel_minimo-0.15546)<1e-5 && bloqueios==11 && abs(volume_L-5783.5)<0.1, ...
     'Resultados da Q2 divergentes.');
-capturar(janela,painel,robot,'q2',189);
+capturar(janela,desk,robot,'q2',200);
 
 q3_dados;
-Cforma = (s+p4/8)/(s+p1);
-P = minreal(Cforma*G);
 zeta = 0.5;
-wn = a/(2*zeta);
-pd = wn*(-zeta+1i*sqrt(1-zeta^2));
+pd = 10*(-zeta+1i*sqrt(1-zeta^2));
+fase_falta = mod(rad2deg(angle(-1/evalfr(G,pd))),360);
+z = 10.75;
+h = -real(pd)+imag(pd)/tand(rad2deg(angle(pd+z))-fase_falta/2);
+Cforma = ((s+z)/(s+h))^2;
+P = Cforma*G;
 clc;
 cw('[K,polos] = rlocfind(P,pd)','zeta_obtido = -real(pd)/abs(pd)', ...
     'ess_percentual = 100/(1+dcgain(K*Cforma*G))');
-assert(abs(K-0.084306)<1e-6 && abs(ess_percentual-3.4316)<1e-4, ...
+assert(abs(K-429.0767)<1e-3 && abs(ess_percentual-0.86767)<1e-4, ...
     'Resultados da Q3 divergentes.');
-capturar(janela,painel,robot,'q3',243);
+capturar(janela,desk,robot,'q3',300);
 
 q4_dados;
 load_system(fullfile(pwd,'simulink','q4b_vel.slx'));
@@ -69,11 +70,11 @@ info_b = stepinfo(out.y.Data,out.y.Time,wref,'SettlingTimeThreshold',0.02);
 clc;
 cw('rpm_coroa_final = out.y.Data(end)*60/(2*pi*N)', ...
     'info_b.SettlingTime','Va_max = max(abs(out.u.Data))');
-assert(abs(rpm_coroa_final-25)<1e-5 && abs(info_b.SettlingTime-0.85719)<1e-4, ...
+assert(abs(rpm_coroa_final-25)<1e-5 && abs(info_b.SettlingTime-0.85720)<1e-4, ...
     'Resultados da Q4 divergentes.');
-capturar(janela,painel,robot,'q4',189);
+capturar(janela,desk,robot,'q4',189);
 
-function capturar(janela,painel,robot,questao,altura)
+function capturar(janela,desk,robot,questao,altura)
 % Traz o painel à frente e enquadra a região onde os comandos apareceram.
 janela.setAlwaysOnTop(true);
 restaurar = onCleanup(@() janela.setAlwaysOnTop(false));
@@ -81,6 +82,14 @@ janela.toFront();
 commandwindow;
 drawnow;
 pause(0.8);
+painel = [];
+for tentativa = 1:30
+    painel = desk.getClient('Command Window');
+    if ~isempty(painel) && painel.isShowing(), break; end
+    drawnow;
+    pause(0.3);
+end
+assert(~isempty(painel) && painel.isShowing(),'Painel do Command Window nao localizado.');
 origem = painel.getLocationOnScreen();
 regiao = java.awt.Rectangle(origem.x,origem.y, ...
     min(painel.getWidth(),560),min(painel.getHeight(),altura+26));

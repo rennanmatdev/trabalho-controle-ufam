@@ -4770,11 +4770,11 @@ As capturas mostram trechos da execução no MATLAB R2024a. As transcrições co
 
 O ganho proporcional e o ganho integral determinam a resposta da malha de velocidade (Figura 66). O erro estacionário analítico verifica o rastreamento de uma referência constante.
 
-## Questão 2 — Reservatórios abertos com boia
+## Questão 2 — Proteção da bomba pressurizadora
 
-![Figura 67. Faixas de nível em metros e carga máxima no ponto do chuveiro em mca.](figs/q2_command_window.png){width=16.2cm}
+![Figura 67. Nível mínimo, número de bloqueios e volume entregue ao chuveiro em 24 h.](figs/q2_command_window.png){width=16.2cm}
 
-Na Figura 67, as leituras de nível permitem verificar a faixa de operação dos reservatórios. A simulação diária complementa o ensaio de comutação da boia.
+Na Figura 67, o nível mínimo de 0,15546 m confirma a proteção da entrada da bomba. Os 11 bloqueios limitaram o volume entregue a 5.783,5 L no ensaio diário.
 
 # Apêndice — Command Window do MATLAB (continuação)
 
