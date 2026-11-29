@@ -1,0 +1,246 @@
+>> format short g
+>> Gwi = ss(A,B,Cw,0);
+>> Gpi = ss(A,B,Cp,0);
+>> zw = 100
+
+zw =
+
+   100
+
+>> sdw = -15
+
+sdw =
+
+   -15
+
+>> Pw = Gwi*(s+zw)/s;
+>> fase_w = rad2deg(angle(evalfr(Pw,sdw)))
+
+fase_w =
+
+   180
+
+>> [Kpw,polos_w] = rlocfind(Pw,sdw)
+
+Kpw =
+
+       3.3459
+
+
+polos_w =
+
+      -2997.6
+      -120.49
+          -15
+     -0.11186
+
+>> Kiw = Kpw*zw
+
+Kiw =
+
+       334.59
+
+>> C_W = Kpw*(s+zw)/s;
+>> Tw = feedback(C_W*Gwi,1);
+>> dominantes_w = pole(Tw)
+
+dominantes_w =
+
+      -2997.6
+      -120.49
+          -15
+     -0.11186
+
+>> Canais = ss(A,B,[Cw;Cp],[0;0]); Tduas = feedback(series(C_W,Canais),1,1,1);
+>> Gpw = minreal(Tduas(2,1));
+>> wteste = [0.01 0.1 1 10];
+>> rw = freqresp(C_W,wteste);
+>> resp_ind = rw.*freqresp(Gpi,wteste)./(1+rw.*freqresp(Gwi,wteste));
+>> erro_FT = max([max(abs(resp_ind-freqresp(Gpw,wteste)),[],'all') abs(dcgain(Gpw)-dcgain(Gpi)/dcgain(Gwi))])
+
+erro_FT =
+
+   6.5033e-16
+
+>> zeta_p = 0.85
+
+zeta_p =
+
+         0.85
+
+>> wnp = 0.22
+
+wnp =
+
+         0.22
+
+>> sdp = wnp*(-zeta_p+1i*sqrt(1-zeta_p^2))
+
+sdp =
+
+       -0.187 +    0.11589i
+
+>> alvo = -sdp/evalfr(Gpw,sdp)
+
+alvo =
+
+    -0.025211 +    0.89835i
+
+>> kpalvo = imag(alvo)/imag(sdp)
+
+kpalvo =
+
+       7.7516
+
+>> kialvo = real(alvo)-kpalvo*real(sdp)
+
+kialvo =
+
+       1.4243
+
+>> zp = kialvo/kpalvo
+
+zp =
+
+      0.18375
+
+>> Pp = Gpw*(s+zp)/s;
+>> fase_p = rad2deg(angle(evalfr(Pp,sdp)))
+
+fase_p =
+
+   180
+
+>> [Kpp,polos_p] = rlocfind(Pp,sdp)
+
+Kpp =
+
+       7.7516
+
+
+polos_p =
+
+      -2997.6 +          0i
+      -120.48 +          0i
+      -14.744 +          0i
+       -0.187 +    0.11589i
+       -0.187 -    0.11589i
+
+>> Kip = Kpp*zp
+
+Kip =
+
+       1.4243
+
+>> C_P = Kpp*(s+zp)/s;
+>> Tp = feedback(C_P*Gpw,1);
+>> ess_linear = abs(1-dcgain(Tp))
+
+ess_linear =
+
+   1.1102e-16
+
+>> info_linear = stepinfo(Tp,'SettlingTimeThreshold',0.02)
+
+info_linear = 
+
+  struct with fields:
+
+         RiseTime: 5.8078
+    TransientTime: 21.951
+     SettlingTime: 21.951
+      SettlingMin: 0.90808
+      SettlingMax: 1.0523
+        Overshoot: 5.2335
+       Undershoot: 0
+             Peak: 1.0523
+         PeakTime: 13.298
+
+>> p_inicial_local = local.y.Data(1)
+
+p_inicial_local =
+
+         11.5
+
+>> info_local = stepinfo(local.y.Data-11.5,local.y.Time,0.5,'SettlingTimeThreshold',0.02)
+
+info_local = 
+
+  struct with fields:
+
+         RiseTime: 5.8172
+    TransientTime: 22.365
+     SettlingTime: 22.365
+      SettlingMin: 0.45253
+      SettlingMax: 0.52903
+        Overshoot: 5.8059
+       Undershoot: 3.5527e-13
+             Peak: 0.52903
+         PeakTime: 13.218
+
+>> p_fim_local = local.y.Data(end)
+
+p_fim_local =
+
+           12
+
+>> erro_fim_local = abs(12-p_fim_local)
+
+erro_fim_local =
+
+   1.5654e-05
+
+>> corrente_pico_local = max(local.u.Data)
+
+corrente_pico_local =
+
+       843.86
+
+>> q_final_local_Lmin = 60000*local.qc.Data(end)
+
+q_final_local_Lmin =
+
+       66.667
+
+>> nivel_min_local = min(local.x1.Data)
+
+nivel_min_local =
+
+      0.51767
+
+>> p_min_pulso = min(out.p_no.Data(pulsos))
+
+p_min_pulso =
+
+       9.1498
+
+>> p_estavel_faixa = [min(out.p_no.Data(trecho_estavel)) max(out.p_no.Data(trecho_estavel))]
+
+p_estavel_faixa =
+
+           12           12
+
+>> lim_x1_pulsos = [min(out.x1.Data) max(out.x1.Data)]
+
+lim_x1_pulsos =
+
+     0.034089       1.3991
+
+>> lim_x2_pulsos = [min(out.x2.Data) max(out.x2.Data)]
+
+lim_x2_pulsos =
+
+       3.4176       3.6213
+
+>> corrente_pico_pulsos = max(out.u.Data)
+
+corrente_pico_pulsos =
+
+       889.83
+
+>> pico_omega = max(out.omega.Data)
+
+pico_omega =
+
+        53.07
+

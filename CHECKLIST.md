@@ -30,7 +30,7 @@
 - [x] a) Modelo de estado não linear (caixas abertas) + boia 90%/25% + saturações + pulsos de torneira/chuveiro
 - [x] a) Gráficos de níveis e vazões; regra do chuveiro de 3.5 mca
 - [x] b) Caixa 2 fechada, politrópico n = 1.2, mesma carga
-- [ ] c) Bomba + PI de pressão + PI de velocidade, referência 12 mca (LGRs + rlocfind)
+- [x] c) Bomba + PI de pressão + PI de velocidade, referência 12 mca (LGRs + rlocfind)
 - [ ] d) Avaliação comparando os casos a, b e c
 
 ## Q3
