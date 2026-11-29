@@ -1,0 +1,35 @@
+---
+title: Projeto de controle no domínio do tempo
+subtitle: Sistema de Controle e Laboratório de Controle
+lang: pt-BR
+---
+
+Universidade Federal do Amazonas  
+Departamento de Eletricidade  
+Semestre 2026/2
+
+| Integrante | Matrícula |
+|---|---:|
+| Diogo | 22250362 |
+| João | 22251336 |
+| Sofia | 22252624 |
+| Rennan | 22250359 |
+
+Manaus  
+30 de novembro de 2026
+
+# Premissas e convenções
+
+Este trabalho apresenta o modelo, o projeto e a avaliação dos controladores do PMSM, dos reservatórios hidráulicos, da planta de terceira ordem e do portão pivotante robô. As grandezas de simulação são expressas em SI. Na rede hidráulica usamos também mca para indicar carga de pressão e L/min para facilitar a comparação das vazões.
+
+- A ordem dos quatro integrantes segue a tabela da capa. A inércia de carga do PMSM usa $i=1$ na fórmula do enunciado. O bloco elétrico é identificado como $G_1$ pelo diagrama, com $L_q$ no eixo em quadratura.
+- Na Q2, lemos $\min(D_1)$ como $\min(D_i)$, o que dá 43 L/min para a bomba de poço. Adotamos o raio da caixa 1 em decímetros e o da caixa 2 em metros. Esses valores dão alturas e capacidades da ordem das dimensões descritas.
+- Lemos $N_1=\ell_1/n+3\min(D_i)$ e arredondamos $N_1,N_2$ para 78 e 25. A regra de bitola para o cano 2 usa $D_i$ conforme escrito e fornece 3/4 pol.
+- Dividimos as conexões entre os acréscimos $0{,}85R$ e $1{,}2R$. Nas 25 conexões do cano 2, a conexão excedente recebe $1{,}2R$. As perdas são lineares na vazão. Usamos $L_h=2{,}0\times10^6\ \mathrm{Pa\,s^2/m^3}$ por metro no cano 1 com a bomba.
+- O eixo vertical da rede hidráulica tem origem na base da caixa 2, na altura dos pontos de consumo. O cano 1 descarrega no topo da caixa 2. A bomba pressurizadora fica nesse cano e alimenta a caixa 2 hermética. A curva $P_b$ é em mca, com $\omega$ em rad/s e vazão em $\mathrm{m^3/s}$.
+- O índice politrópico vale 1,2. Para a caixa hermética alimentada por gravidade, o estado inicial é caixa 2 vazia com ar à pressão atmosférica. O limiar do chuveiro é avaliado com a pressão que resulta da sua abertura.
+- Na Q4, os 25 rpm são medidos na coroa. O raio do pneu é 0,075 m. Consideramos redução ideal e irreversível, rolamento sem deslizamento e pivô vertical. Desprezamos a inércia do conjunto montado na ponta, o atrito do pivô e o atrito de rolamento.
+
+## Verificação dos parâmetros de matrícula
+
+{{log:q0_parametros}}

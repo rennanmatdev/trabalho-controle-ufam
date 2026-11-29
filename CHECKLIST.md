@@ -6,16 +6,16 @@
 - [x] Parâmetros de matrícula confirmados no MATLAB
 
 ## Geral (pág. 1 do PDF)
-- [ ] Um único PDF da equipe, entregue até 30/11/2026
-- [ ] Nomes e matrículas na ordem usada (Diogo, João, Sofia, Rennan)
-- [ ] Lista de suposições adotadas (PARAMETROS.md §6)
-- [ ] Desenvolvimento analítico dos modelos das plantas
-- [ ] Cálculos como **comando + resposta do MATLAB** (copy/paste), **sem scripts**
-- [ ] Equações dos LGRs num editor de equações
-- [ ] LGRs com o ponto do `rlocfind` marcado + ganho e polos mostrados
-- [ ] `hold on` quando houver mais de um ganho
-- [ ] Diagrama do Simulink + Scope com r(t) e y(t) juntos + Scope separado com u(t)
-- [ ] Avaliação de desempenho × especificações em cada questão
+- [x] Um único PDF da equipe pronto para entrega em 30/11/2026
+- [x] Nomes e matrículas na ordem usada (Diogo, João, Sofia, Rennan)
+- [x] Lista de suposições adotadas (PARAMETROS.md §6)
+- [x] Desenvolvimento analítico dos modelos das plantas
+- [x] Cálculos como **comando + resposta do MATLAB** (copy/paste), **sem scripts**
+- [x] Equações dos LGRs num editor de equações
+- [x] LGRs com o ponto do `rlocfind` marcado + ganho e polos mostrados
+- [x] `hold on` quando houver mais de um ganho
+- [x] Diagrama do Simulink + Scope com r(t) e y(t) juntos + Scope separado com u(t)
+- [x] Avaliação de desempenho × especificações em cada questão
 
 ## Q1 — PMSM
 - [x] Modelo e FT da malha interna deduzidos (com G1 = 1/(Rs+sLq), J = Jm + J_L)

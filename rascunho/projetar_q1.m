@@ -57,7 +57,7 @@ bloques = {
     'simulink/Sources/Step','Referencia',[35 142 66 178],'Time','0';
     'simulink/Sources/Constant','Ativar prefiltro',[122 193 184 219],'Value','1';
     'simulink/Signal Routing/Switch','Selecao',[225 130 265 190],'Threshold','0.5';
-    'simulink/Math Operations/Sum','Erro de velocidade',[294 146 320 174],'Inputs','+-';
+    'simulink/Math Operations/Sum','Erro de w',[294 146 320 174],'Inputs','+-';
     'simulink/Math Operations/Sum','Erro de corrente',[480 146 506 174],'Inputs','+-';
     'simulink/Math Operations/Sum','Tensao liquida',[683 146 710 174],'Inputs','+-';
     'simulink/Math Operations/Gain','Torque KT',[866 142 908 178],'Gain',num2str(KT,16);
@@ -72,11 +72,11 @@ for bloco = {'Realimentacao Kc','Forca eletromotriz Kb'}
 end
 conexoes = {
     'Referencia/1','Prefiltro/1'; 'Prefiltro/1','Selecao/1'; 'Ativar prefiltro/1','Selecao/2';
-    'Referencia/1','Selecao/3'; 'Selecao/1','Erro de velocidade/1';
-    'Erro de velocidade/1','PI de velocidade/1'; 'PI de velocidade/1','Erro de corrente/1';
+    'Referencia/1','Selecao/3'; 'Selecao/1','Erro de w/1';
+    'Erro de w/1','PI de velocidade/1'; 'PI de velocidade/1','Erro de corrente/1';
     'Erro de corrente/1','Inversor/1'; 'Inversor/1','Tensao liquida/1';
     'Tensao liquida/1','Eletrica G1/1'; 'Eletrica G1/1','Torque KT/1';
-    'Torque KT/1','Mecanica G2/1'; 'Mecanica G2/1','Erro de velocidade/2';
+    'Torque KT/1','Mecanica G2/1'; 'Mecanica G2/1','Erro de w/2';
     'Eletrica G1/1','Realimentacao Kc/1'; 'Realimentacao Kc/1','Erro de corrente/2';
     'Mecanica G2/1','Forca eletromotriz Kb/1'; 'Forca eletromotriz Kb/1','Tensao liquida/2'
 };
