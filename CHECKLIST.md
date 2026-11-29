@@ -64,3 +64,4 @@
 - [x] C-TXT — introdução geral, hipóteses e escolhas por item, quatro conclusões e síntese das especificações. As 69 figuras e 13 tabelas estão numeradas e citadas. Tempos da Q3 conferidos com os logs.
 - [x] C-CW — quatro capturas v2 obtidas no MATLAB Desktop e inspecionadas.
 - [x] C7 — Word COM indisponível. DOCX com 429 equações nativas e PDF exportado pelo LibreOffice com as vírgulas decimais conferidas.
+- [x] C8 — PDF e DOCX finais conferidos. São 99 páginas, 69 figuras e 13 tabelas. Os logs finais passaram no MATLAB limpo para as quatro questões. As fontes de verdade v2 coincidem com o ZIP.
