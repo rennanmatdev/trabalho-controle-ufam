@@ -26,9 +26,9 @@
 - [x] Simulink + scopes
 
 ## Q2 — Hidráulica
-- [ ] Tabela de parâmetros (R1, h1, Qb, R2, H2, bitolas, ℓ, N, resistências totais) em SI
-- [ ] a) Modelo de estado não linear (caixas abertas) + boia 90%/25% + saturações + pulsos de torneira/chuveiro
-- [ ] a) Gráficos de níveis e vazões; regra do chuveiro de 3.5 mca
+- [x] Tabela de parâmetros (R1, h1, Qb, R2, H2, bitolas, ℓ, N, resistências totais) em SI
+- [x] a) Modelo de estado não linear (caixas abertas) + boia 90%/25% + saturações + pulsos de torneira/chuveiro
+- [x] a) Gráficos de níveis e vazões; regra do chuveiro de 3.5 mca
 - [ ] b) Caixa 2 fechada, politrópico n = 1.2, mesma carga
 - [ ] c) Bomba + PI de pressão + PI de velocidade, referência 12 mca (LGRs + rlocfind)
 - [ ] d) Avaliação comparando os casos a, b e c

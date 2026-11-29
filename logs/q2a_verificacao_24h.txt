@@ -1,0 +1,46 @@
+>> format long g
+>> lambda = 1/(A1*R1h)
+
+lambda =
+
+      3.27452255957742e-06
+
+>> x1i = 0.2*H1;
+>> hzero = H2-h1;
+>> h_eq = hzero+R1h*Qb;
+>> t_desliga = -log((h_eq-0.9*H1)/(h_eq-x1i))/lambda
+
+t_desliga =
+
+          978.490750028026
+
+>> t_liga_seguinte = t_desliga-log((0.25*H1-hzero)/(0.9*H1-hzero))/lambda
+
+t_liga_seguinte =
+
+          642981.649263412
+
+>> t0 = 0:7200:79200;
+>> bordas = sort([t0 t0+600 t_desliga 86400]);
+>> estado = [x1i;H2;1];
+>> extremos = estado;
+>> M = @(ub,ut) [-1/(A1*R1h) 0 (Qb*ub+hzero/R1h)/A1; 1/(A2*R1h) -ut/(A2*(R2h+Rt)) -hzero/(A2*R1h); 0 0 0];
+>> for i = 1:numel(bordas)-1, tmid=mean(bordas(i:i+1)); estado=expm(M(tmid<t_desliga,mod(tmid,7200)<600)*diff(bordas(i:i+1)))*estado; extremos(:,end+1)=estado; end
+>> x1_final_exato = estado(1)
+
+x1_final_exato =
+
+          1.11824729156581
+
+>> x2_min_exato = min(extremos(2,:))
+
+x2_min_exato =
+
+          2.55131331616487
+
+>> x1_min_exato = min(extremos(1,:))
+
+x1_min_exato =
+
+         0.310915917031876
+

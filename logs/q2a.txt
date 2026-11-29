@@ -1,0 +1,133 @@
+>> format short g
+>> A1
+
+A1 =
+
+      0.64326
+
+>> A2
+
+A2 =
+
+      0.02573
+
+>> H1
+
+H1 =
+
+       1.5546
+
+>> H2
+
+H2 =
+
+        4.048
+
+>> R1h
+
+R1h =
+
+      474750
+
+>> R2h
+
+R2h =
+
+       94600
+
+>> Qb
+
+Qb =
+
+   0.00071667
+
+>> p_torneira = Pn(H2,1,0)
+
+p_torneira =
+
+      0.60119
+
+>> p_chuveiro = Pn(H2,0,1)
+
+p_chuveiro =
+
+      0.41479
+
+>> p_ambos = Pn(H2,1,1)
+
+p_ambos =
+
+      0.26129
+
+>> qt_max = 60000*p_torneira/Rt
+
+qt_max =
+
+       2.1861
+
+>> q12_lim = 60000*max(0,h1+[0.25 0.9]*H1-H2)/R1h
+
+q12_lim =
+
+     0.017775      0.14548
+
+>> tempo_reposicao_min = (0.9-0.25)*H1*A1/Qb/60
+
+tempo_reposicao_min =
+
+       15.116
+
+>> x1_final_ref = ref.y.Data(end)
+
+x1_final_ref =
+
+       1.1182
+
+>> x2_min_ref = min(ref.x2.Data)
+
+x2_min_ref =
+
+       2.5513
+
+>> dif_24h = [x1_final_ref-1.115 x2_min_ref-2.54]
+
+dif_24h =
+
+    0.0032473     0.011304
+
+>> exato_24h = [1.11824729156581 2.55131331616487]
+
+exato_24h =
+
+       1.1182       2.5513
+
+>> dif_com_cheque = [x1_final_ref x2_min_ref]-exato_24h
+
+dif_com_cheque =
+
+   4.9214e-11  -9.5374e-06
+
+>> x1_faixa = [min(out.y.Data) max(out.y.Data)]
+
+x1_faixa =
+
+      0.31092       1.3991
+
+>> x2_faixa = [min(out.x2.Data) max(out.x2.Data)]
+
+x2_faixa =
+
+       2.5513        4.048
+
+>> pressao_ch_max = max(out.p_ch_teste.Data)
+
+pressao_ch_max =
+
+      0.40037
+
+>> vazoes_max_Lmin = 60000*[max(out.q12.Data) max(out.qt.Data) max(out.qc.Data) max(out.u.Data)]
+
+vazoes_max_Lmin =
+
+      0.14548       2.1861            0           43
+
