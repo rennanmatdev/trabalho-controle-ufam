@@ -353,14 +353,6 @@ erro_rel_lgr =
      0
 ~~~
 
-~~~text
->> qual_simbolico = which('syms')
-
-qual_simbolico =
-
-  0x0 empty char array
-~~~
-
 ## a) Realimentação de corrente
 
 A equação do LGR é
@@ -1849,28 +1841,6 @@ q_poco_relativo =
 ~~~
 
 ~~~text
->> ref = [0.0011111 117.111 3.5374 113.574 640.54 48.41 200.3 801 5208.97];
-~~~
-
-~~~text
->> obtido = [qs Hts x2s pgs Hbs ws Ts is Lh];
-~~~
-
-~~~text
->> dif_ref = obtido-ref
-
-dif_ref =
-
-  Columns 1 through 5
-
-      1.11111111110451e-08      0.000111111111110063       3.9720737448512e-05     -0.000328609626365051       0.00438159779400848
-
-  Columns 6 through 9
-
-       0.00374137102453176      -0.00293667048111956         0.420639276656516      0.000438328236668895
-~~~
-
-~~~text
 >> pgp = npol*(pa+pgs)/(H2-x2s)
 
 pgp =
@@ -3023,7 +2993,6 @@ G =
   s^3 + 2.667 s^2 + 10.74 s + 7.064
  
 Continuous-time transfer function.
-Model Properties
 ~~~
 
 ~~~text

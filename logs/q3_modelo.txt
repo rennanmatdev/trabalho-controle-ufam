@@ -19,7 +19,6 @@ G =
   s^3 + 2.667 s^2 + 10.74 s + 7.064
  
 Continuous-time transfer function.
-Model Properties
 >> [num,den] = tfdata(G,'v')
 
 num =

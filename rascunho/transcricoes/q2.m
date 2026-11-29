@@ -142,9 +142,6 @@ Ts = rho*g*Hbs*qs/(eta*ws)
 is = (Ts+Bb*ws)/Kt
 Lh
 q_poco_relativo = qs/Qb
-ref = [0.0011111 117.111 3.5374 113.574 640.54 48.41 200.3 801 5208.97];
-obtido = [qs Hts x2s pgs Hbs ws Ts is Lh];
-dif_ref = obtido-ref
 pgp = npol*(pa+pgs)/(H2-x2s)
 Tq = rho*g*(Hbs-2*a2*qs^2)/(eta*ws)
 Tw = rho*g*qs*(2*a0-Hbs/ws^2)/eta

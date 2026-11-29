@@ -35,7 +35,6 @@ Ha = KT*Kin/(D0+Kteste*Kin*(Bm+s*J));
 wteste = [0 1 10 100 1000];
 err_freq = max(abs(freqresp(Hd,wteste)-freqresp(Ha,wteste)),[],'all')
 erro_rel_lgr = max(abs(freqresp(Lcorr,wteste)./freqresp(Pkc,wteste)-1),[],'all')
-qual_simbolico = which('syms')
 
 %% q1a
 format short g

@@ -58,3 +58,4 @@
 - [x] C3 — zoom de 2.000 s e dois ciclos Simulink, com religação aos 7,442 e 25,969 dias.
 - [x] C-CMD — 23 transcrições com 578 comandos. Extração das linhas `>>` e reexecução em MATLAB limpo passaram na Q1, Q2, Q3 e Q4.
 - [x] C4 — 16 capturas dos Scopes com fundo escuro, abertas e conferidas.
+- [x] C5 — quatro transcrições regeneradas com cw e diary, sem os três trechos de limpeza.
