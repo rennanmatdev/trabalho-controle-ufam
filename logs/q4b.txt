@@ -79,6 +79,7 @@ ans =
              Peak: 104.63
          PeakTime: 1.6331
 
+>> out = sim('q4b_vel');
 >> info_b = stepinfo(out.y.Data,out.y.Time,wref,'SettlingTimeThreshold',0.02)
 
 info_b = 

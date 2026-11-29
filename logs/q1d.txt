@@ -1,3 +1,8 @@
+>> mdl = 'q1_pmsm'; load_system(mdl);
+>> com = sim(mdl);
+>> in = Simulink.SimulationInput(mdl);
+>> sem = sim(in.setBlockParameter([mdl '/Ativar prefiltro'],'Value','0'));
+>> sem_kc = sim(in.setBlockParameter([mdl '/Realimentacao Kc'],'Gain','0'));
 >> sim_com = stepinfo(com.y.Data,com.y.Time,100,'SettlingTimeThreshold',0.02)
 
 sim_com = 

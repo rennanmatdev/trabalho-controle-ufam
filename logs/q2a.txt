@@ -1,3 +1,27 @@
+>> addpath('simulink');
+>> rho = 1000;
+>> g = 9.81;
+>> pa = 101325/(rho*g);
+>> npol = 1.2;
+>> A1 = pi*(0.4525)^2;
+>> A2 = pi*(0.0905)^2;
+>> H1 = 1/A1;
+>> H2 = 4.048;
+>> h1 = 3.8;
+>> Qb = 43/60000;
+>> R1h = 474750;
+>> R2h = 94600;
+>> Rt = 16500;
+>> Rc = 10800;
+>> Pg = @(x2) pa*((H2./(H2-x2)).^npol-1);
+>> Pn = @(H,ut,uc) H./(1+R2h*(ut/Rt+uc/Rc));
+>> Lh = 2e6*25.55/(rho*g);
+>> Jb = 0.008;
+>> Bb = 0.0012;
+>> Kt = 0.25;
+>> eta = 0.72;
+>> a0 = 0.8;
+>> a2 = 1e9;
 >> format short g
 >> A1
 
@@ -77,6 +101,9 @@ tempo_reposicao_min =
 
        15.116
 
+>> mdl = 'q2a_boia'; load_system(mdl);
+>> in = Simulink.SimulationInput(mdl);
+>> ref = sim(in.setBlockParameter([mdl '/Comando chuveiro'],'Amplitude','0'));
 >> x1_final_ref = ref.y.Data(end)
 
 x1_final_ref =
@@ -105,8 +132,9 @@ exato_24h =
 
 dif_com_cheque =
 
-   4.9214e-11  -9.5374e-06
+     5.36e-11  -9.4713e-06
 
+>> saida_aberta = sim(mdl); out = saida_aberta;
 >> x1_faixa = [min(out.y.Data) max(out.y.Data)]
 
 x1_faixa =

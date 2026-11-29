@@ -1,9 +1,15 @@
 >> format short g
+>> a = saida_aberta; b = saida_fechada; c = saida_pressurizada;
+>> tA = a.y.Time; tB = b.y.Time; tC = c.y.Time;
+>> teste_a = mod(tA,7200)>3601 & mod(tA,7200)<4199;
+>> teste_b = mod(tB,7200)>3601 & mod(tB,7200)<4199;
+>> teste_c = mod(tC,7200)>3601 & mod(tC,7200)<4199;
+>> estavel_c = mod(tC,7200)>3900 & mod(tC,7200)<4199;
 >> p_ch_max = [max(a.p_ch_teste.Data(teste_a)) max(b.p_ch_teste.Data(teste_b)) max(c.y.Data(teste_c))]
 
 p_ch_max =
 
-      0.37185       0.1181       12.862
+      0.37185      0.11801       12.862
 
 >> p_ch_min_c = min(c.y.Data(teste_c))
 

@@ -5,6 +5,7 @@ limiares =
 
          0.388644896289845          1.39912162664344
 
+>> mdl = 'q2b_fechada';
 >> zoom = sim(mdl,'StopTime','2000');
 >> t_zoom = zoom.u.Time;
 >> boia_zoom = zoom.u.Data>0;

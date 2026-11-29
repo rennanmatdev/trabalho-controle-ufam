@@ -170,6 +170,94 @@ $$
 Montamos também $G_3\operatorname{feedback}(G_1,K_bK_TG_2)$ como o caminho da corrente. Em seguida, fechamos a realimentação $K_c$ e multiplicamos por $K_TG_2$. Os dois caminhos deram os mesmos polos e coeficientes de referência e respostas em frequência com diferença máxima inferior a $8\times10^{-13}$ no teste.
 
 ~~~text
+>> addpath('simulink');
+~~~
+
+~~~text
+>> Rs = 1.2;
+~~~
+
+~~~text
+>> Lq = 8.4e-3;
+~~~
+
+~~~text
+>> Kb = 0.05;
+~~~
+
+~~~text
+>> KT = 1.89;
+~~~
+
+~~~text
+>> Bm = 0.02;
+~~~
+
+~~~text
+>> mat = [22250362 22251336 22252624 22250359];
+~~~
+
+~~~text
+>> D = mod(mat,100);
+~~~
+
+~~~text
+>> C = mod(mat,1000);
+~~~
+
+~~~text
+>> p = arrayfun(@(i) sum(C(i:end))/sum(D(i:end)),1:numel(mat));
+~~~
+
+~~~text
+>> JL = sum(C)/(80*sum(D));
+~~~
+
+~~~text
+>> J = 0.008 + JL;
+~~~
+
+~~~text
+>> Kin = 13;
+~~~
+
+~~~text
+>> Tin = 0.004;
+~~~
+
+~~~text
+>> s = tf('s');
+~~~
+
+~~~text
+>> D0 = (Rs+s*Lq)*(Bm+s*J)*(1+s*Tin) + Kb*KT*(1+s*Tin);
+~~~
+
+~~~text
+>> P0 = KT*Kin / D0;
+~~~
+
+~~~text
+>> Pkc = Kin*(Bm+s*J)/D0;
+~~~
+
+~~~text
+>> G1 = 1/(Rs+s*Lq);
+~~~
+
+~~~text
+>> G2 = 1/(Bm+s*J);
+~~~
+
+~~~text
+>> G3 = Kin/(1+s*Tin);
+~~~
+
+~~~text
+>> Lcorr = G3*feedback(G1,Kb*KT*G2);
+~~~
+
+~~~text
 >> format long g
 ~~~
 
@@ -646,6 +734,26 @@ Aplicamos um degrau de $100\ \mathrm{rad/s}$. Os ensaios usam o mesmo PI e varia
 ![Velocidade do motor com e sem pré-filtro e realimentação de corrente.](figs/q1_comparacao.png){width=85%}
 
 ~~~text
+>> mdl = 'q1_pmsm'; load_system(mdl);
+~~~
+
+~~~text
+>> com = sim(mdl);
+~~~
+
+~~~text
+>> in = Simulink.SimulationInput(mdl);
+~~~
+
+~~~text
+>> sem = sim(in.setBlockParameter([mdl '/Ativar prefiltro'],'Value','0'));
+~~~
+
+~~~text
+>> sem_kc = sim(in.setBlockParameter([mdl '/Realimentacao Kc'],'Gain','0'));
+~~~
+
+~~~text
 >> sim_com = stepinfo(com.y.Data,com.y.Time,100,'SettlingTimeThreshold',0.02)
 
 sim_com = 
@@ -795,6 +903,102 @@ Quando há comando para o chuveiro, calculamos primeiro a pressão de teste $P_{
 A simulação usa 24 h. A torneira abre por 10 min a cada 2 h. O chuveiro tem a mesma duração e período, com primeiro acionamento em 1 h. As condições iniciais são $x_1(0)=0{,}2H_1$ e $x_2(0)=H_2$. Conferimos primeiro a referência de 24 h com o chuveiro sem comando.
 
 ~~~text
+>> addpath('simulink');
+~~~
+
+~~~text
+>> rho = 1000;
+~~~
+
+~~~text
+>> g = 9.81;
+~~~
+
+~~~text
+>> pa = 101325/(rho*g);
+~~~
+
+~~~text
+>> npol = 1.2;
+~~~
+
+~~~text
+>> A1 = pi*(0.4525)^2;
+~~~
+
+~~~text
+>> A2 = pi*(0.0905)^2;
+~~~
+
+~~~text
+>> H1 = 1/A1;
+~~~
+
+~~~text
+>> H2 = 4.048;
+~~~
+
+~~~text
+>> h1 = 3.8;
+~~~
+
+~~~text
+>> Qb = 43/60000;
+~~~
+
+~~~text
+>> R1h = 474750;
+~~~
+
+~~~text
+>> R2h = 94600;
+~~~
+
+~~~text
+>> Rt = 16500;
+~~~
+
+~~~text
+>> Rc = 10800;
+~~~
+
+~~~text
+>> Pg = @(x2) pa*((H2./(H2-x2)).^npol-1);
+~~~
+
+~~~text
+>> Pn = @(H,ut,uc) H./(1+R2h*(ut/Rt+uc/Rc));
+~~~
+
+~~~text
+>> Lh = 2e6*25.55/(rho*g);
+~~~
+
+~~~text
+>> Jb = 0.008;
+~~~
+
+~~~text
+>> Bb = 0.0012;
+~~~
+
+~~~text
+>> Kt = 0.25;
+~~~
+
+~~~text
+>> eta = 0.72;
+~~~
+
+~~~text
+>> a0 = 0.8;
+~~~
+
+~~~text
+>> a2 = 1e9;
+~~~
+
+~~~text
 >> format short g
 ~~~
 
@@ -903,6 +1107,18 @@ tempo_reposicao_min =
 ~~~
 
 ~~~text
+>> mdl = 'q2a_boia'; load_system(mdl);
+~~~
+
+~~~text
+>> in = Simulink.SimulationInput(mdl);
+~~~
+
+~~~text
+>> ref = sim(in.setBlockParameter([mdl '/Comando chuveiro'],'Amplitude','0'));
+~~~
+
+~~~text
 >> x1_final_ref = ref.y.Data(end)
 
 x1_final_ref =
@@ -939,7 +1155,11 @@ exato_24h =
 
 dif_com_cheque =
 
-   4.9214e-11  -9.5374e-06
+     5.36e-11  -9.4713e-06
+~~~
+
+~~~text
+>> saida_aberta = sim(mdl); out = saida_aberta;
 ~~~
 
 ~~~text
@@ -1190,6 +1410,10 @@ p_este =
 ~~~
 
 ~~~text
+>> mdl = 'q2b_fechada'; saida_fechada = sim(mdl); out = saida_fechada;
+~~~
+
+~~~text
 >> x1_faixa = [min(out.y.Data) max(out.y.Data)]
 
 x1_faixa =
@@ -1210,7 +1434,7 @@ x2_faixa =
 
 pressao_ch_max =
 
-      0.13715
+      0.13709
 ~~~
 
 ~~~text
@@ -1268,6 +1492,10 @@ Na configuração aberta, a religação simulada ocorreu a 0,388645 m e ficou a 
 limiares =
 
          0.388644896289845          1.39912162664344
+~~~
+
+~~~text
+>> mdl = 'q2a_boia';
 ~~~
 
 ~~~text
@@ -1365,6 +1593,10 @@ nivel_nas_comutacoes =
 limiares =
 
          0.388644896289845          1.39912162664344
+~~~
+
+~~~text
+>> mdl = 'q2b_fechada';
 ~~~
 
 ~~~text
@@ -1617,17 +1849,25 @@ q_poco_relativo =
 ~~~
 
 ~~~text
+>> ref = [0.0011111 117.111 3.5374 113.574 640.54 48.41 200.3 801 5208.97];
+~~~
+
+~~~text
+>> obtido = [qs Hts x2s pgs Hbs ws Ts is Lh];
+~~~
+
+~~~text
 >> dif_ref = obtido-ref
 
 dif_ref =
 
-  Columns 1 through 6
+  Columns 1 through 5
 
-      1.11111111110451e-08      0.000111111111110063       3.9720737448512e-05     -0.000328609626365051       0.00438159779400848       0.00374137102453176
+      1.11111111110451e-08      0.000111111111110063       3.9720737448512e-05     -0.000328609626365051       0.00438159779400848
 
-  Columns 7 through 9
+  Columns 6 through 9
 
-      -0.00293667048111956         0.420639276656516      0.000438328236668895
+       0.00374137102453176      -0.00293667048111956         0.420639276656516      0.000438328236668895
 ~~~
 
 ~~~text
@@ -2019,6 +2259,82 @@ info_linear =
 ~~~
 
 ~~~text
+>> mdl = 'q2c_bomba'; load_system(mdl);
+~~~
+
+~~~text
+>> in = Simulink.SimulationInput(mdl);
+~~~
+
+~~~text
+>> in = in.setModelParameter('StopTime','150','MaxStep','0.15');
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Comando torneira'],'Amplitude','0');
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PhaseDelay','0');
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PulseWidth','99');
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Referencia'],'Before','11.5');
+~~~
+
+~~~text
+>> ql = 11.5/Rc;
+~~~
+
+~~~text
+>> x2l = fzero(@(x) x+Pg(x)-11.5*(1+R2h/Rc),[0 0.99*H2]);
+~~~
+
+~~~text
+>> hl = Pg(x2l)-(h1+x1s-H2)+R1h*ql;
+~~~
+
+~~~text
+>> wl = sqrt((hl+a2*ql^2)/a0);
+~~~
+
+~~~text
+>> il = (rho*g*hl*ql/(eta*wl)+Bb*wl)/Kt;
+~~~
+
+~~~text
+>> sub = [mdl '/Planta hidropneumatica'];
+~~~
+
+~~~text
+>> in = in.setBlockParameter([sub '/Nivel caixa 2'],'InitialCondition',num2str(x2l,17));
+~~~
+
+~~~text
+>> in = in.setBlockParameter([sub '/Vazao no cano 1'],'InitialCondition',num2str(ql,17));
+~~~
+
+~~~text
+>> in = in.setBlockParameter([sub '/Rotacao da bomba'],'InitialCondition',num2str(wl,17));
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/PI de pressao/Integral'],'InitialCondition',num2str(wl-ws,17));
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/PI de velocidade/Integral'],'InitialCondition',num2str(il-is,17));
+~~~
+
+~~~text
+>> local = sim(in);
+~~~
+
+~~~text
 >> p_inicial_local = local.y.Data(1)
 
 p_inicial_local =
@@ -2082,6 +2398,18 @@ q_final_local_Lmin =
 nivel_min_local =
 
       0.51767
+~~~
+
+~~~text
+>> saida_pressurizada = sim(mdl); out = saida_pressurizada;
+~~~
+
+~~~text
+>> pulsos = mod(out.y.Time,7200)>=3600 & mod(out.y.Time,7200)<4200;
+~~~
+
+~~~text
+>> trecho_estavel = mod(out.y.Time,7200)>=3900 & mod(out.y.Time,7200)<4200;
 ~~~
 
 ~~~text
@@ -2272,11 +2600,35 @@ A faixa central exclui o primeiro e o último segundo de cada pulso. Com a bomba
 ~~~
 
 ~~~text
+>> a = saida_aberta; b = saida_fechada; c = saida_pressurizada;
+~~~
+
+~~~text
+>> tA = a.y.Time; tB = b.y.Time; tC = c.y.Time;
+~~~
+
+~~~text
+>> teste_a = mod(tA,7200)>3601 & mod(tA,7200)<4199;
+~~~
+
+~~~text
+>> teste_b = mod(tB,7200)>3601 & mod(tB,7200)<4199;
+~~~
+
+~~~text
+>> teste_c = mod(tC,7200)>3601 & mod(tC,7200)<4199;
+~~~
+
+~~~text
+>> estavel_c = mod(tC,7200)>3900 & mod(tC,7200)<4199;
+~~~
+
+~~~text
 >> p_ch_max = [max(a.p_ch_teste.Data(teste_a)) max(b.p_ch_teste.Data(teste_b)) max(c.y.Data(teste_c))]
 
 p_ch_max =
 
-      0.37185       0.1181       12.862
+      0.37185      0.11801       12.862
 ~~~
 
 ~~~text
@@ -2333,136 +2685,210 @@ A vazão de $66{,}67\ \mathrm{L/min}$ excede os 43 L/min da bomba de poço. O re
 
 ### Verificação da realização em blocos
 
-Antes da inclusão da proteção por nível, foram comparados os modelos com as mesmas entradas. Nas configurações por gravidade foram comparados os dois níveis, a vazão entre caixas e a pressão no nó em 86.401 instantes espaçados de 1 s. A maior diferença numérica foi de $2{,}39\times10^{-7}$ m na caixa 2 aberta. No degrau pressurizado, o tempo de acomodação foi de 22,365 s nas duas realizações. Os volumes calculados por trapézios nos passos internos do solver dependiam dos instantes registrados nas bordas dos pulsos. A integração contínua da vazão nos dois modelos, com a mesma grade de leitura, produziu 7.964,643195 L e 7.964,643035 L em 24 h. O balanço de volume da simulação usa a saída desse integrador.
+Antes da inclusão da proteção por nível, foram comparados os modelos com as mesmas entradas. Nas configurações por gravidade foram comparados os dois níveis, a vazão entre caixas e a pressão no nó em 86.401 instantes espaçados de 1 s. A maior diferença numérica foi de $2{,}39\times10^{-7}$ m na caixa 2 aberta. No degrau pressurizado, o tempo de acomodação foi de 22,365 s nas duas realizações. Os volumes calculados por trapézios nos passos internos do solver dependiam dos instantes registrados nas bordas dos pulsos. A integração contínua da vazão nos dois modelos, com a mesma grade de leitura, produziu 7.964,6432 L e 7.964,6430 L em 24 h. O balanço de volume da simulação usa a saída desse integrador.
+
+~~~text
+>> rmpath('simulink');
+~~~
+
+~~~text
+>> antigo_dir = fullfile('simulink','comparacao','antes'); novo_dir = fullfile('simulink','comparacao','depois');
+~~~
 
 ~~~text
 >> format long g
 ~~~
 
 ~~~text
->> antigo
-
-antigo =
-
-    'q2a_boia'
+>> casos = {'q2a_boia','q2b_fechada'};
 ~~~
 
 ~~~text
->> novo
-
-novo =
-
-    'q2a_boia_blocos'
+>> for k=1:2, mdl=casos{k}; nomes={fullfile(antigo_dir,[mdl '.slx']),fullfile('simulink',[mdl '.slx'])}; resultados=cell(1,2); for i=1:2, if bdIsLoaded(mdl), close_system(mdl,0); end; load_system(nomes{i}); in=Simulink.SimulationInput(mdl); registros=find_system(mdl,'SearchDepth',1,'BlockType','ToWorkspace'); for j=1:numel(registros), in=in.setBlockParameter(registros{j},'SampleTime','1'); end; resultados{i}=sim(in); end; antigo_out=resultados{1}; novo_out=resultados{2}; erros{k}=[max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]; assert(isequal(antigo_out.y.Time,novo_out.y.Time) && all(erros{k}<1e-6)); end
 ~~~
 
 ~~~text
->> amostras_e_intervalo = [numel(novo_out.y.Time),novo_out.y.Time(2)-novo_out.y.Time(1),novo_out.y.Time(end)]
+>> erro_caixas_abertas = erros{1}
 
-amostras_e_intervalo =
-
-       86401           1       86400
-~~~
-
-~~~text
->> mesma_grade = isequal(antigo_out.y.Time,novo_out.y.Time)
-
-mesma_grade =
-
-  logical
-
-   1
-~~~
-
-~~~text
->> erros = [max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]
-
-erros =
+erro_caixas_abertas =
 
       1.66941183099567e-09      2.38843639976949e-07      3.51640264690113e-15      1.93876709797536e-07
 ~~~
 
 ~~~text
->> format long g
-~~~
+>> erro_caixa_hermetica = erros{2}
 
-~~~text
->> antigo
-
-antigo =
-
-    'q2b_fechada'
-~~~
-
-~~~text
->> novo
-
-novo =
-
-    'q2b_fechada_blocos'
-~~~
-
-~~~text
->> amostras_e_intervalo = [numel(novo_out.y.Time),novo_out.y.Time(2)-novo_out.y.Time(1),novo_out.y.Time(end)]
-
-amostras_e_intervalo =
-
-       86401           1       86400
-~~~
-
-~~~text
->> mesma_grade = isequal(antigo_out.y.Time,novo_out.y.Time)
-
-mesma_grade =
-
-  logical
-
-   1
-~~~
-
-~~~text
->> erros = [max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]
-
-erros =
+erro_caixa_hermetica =
 
       8.53005222012371e-10       9.8672142123668e-09      7.28512851020708e-14      4.40585202765575e-08
 ~~~
 
 ~~~text
->> degrau
+>> amostras = numel(novo_out.y.Time)
 
-degrau =
+amostras =
 
-          11.9999843455566          22.3651432430686          5.80586116103134          843.859358663341
-          11.9999843455566          22.3651432428201          5.80586116080681           843.85935866332
+       86401
 ~~~
 
 ~~~text
->> diario
-
-diario =
-
-        0.0340888868860797          9.14982294357416          889.827114621611          7885.80783300027
-        0.0340889275012953           9.1498268476123          889.832168597177          7954.44460986236
+>> if bdIsLoaded('q2c_bomba'), close_system('q2c_bomba',0); end;
 ~~~
 
 ~~~text
->> dif_degrau = degrau(2,:)-degrau(1,:)
-
-dif_degrau =
-
-                         0     -2.48569165250956e-10     -2.24531504500192e-10     -2.02362571144477e-11
+>> mdl = 'q2c_bomba';
 ~~~
 
 ~~~text
->> dif_diario = diario(2,:)-diario(1,:)
+>> load_system(fullfile(antigo_dir,[mdl '.slx']));
+~~~
 
-dif_diario =
+~~~text
+>> in = Simulink.SimulationInput(mdl);
+~~~
 
-      4.06152156351425e-08      3.90403814165552e-06       0.00505397556537446          68.6367768620967
+~~~text
+>> in = in.setModelParameter('StopTime','150','MaxStep','0.15');
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Comando torneira'],'Amplitude','0');
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PhaseDelay','0');
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PulseWidth','99');
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Referencia'],'Before','11.5');
+~~~
+
+~~~text
+>> ql = 11.5/Rc;
+~~~
+
+~~~text
+>> x2l = fzero(@(x) x+Pg(x)-11.5*(1+R2h/Rc),[0 0.99*H2]);
+~~~
+
+~~~text
+>> hl = Pg(x2l)-(h1+x1s-H2)+R1h*ql;
+~~~
+
+~~~text
+>> wl = sqrt((hl+a2*ql^2)/a0);
+~~~
+
+~~~text
+>> il = (rho*g*hl*ql/(eta*wl)+Bb*wl)/Kt;
+~~~
+
+~~~text
+>> sub = [mdl '/Planta hidropneumatica'];
+~~~
+
+~~~text
+>> in = in.setBlockParameter([sub '/Nivel caixa 2'],'InitialCondition',num2str(x2l,17));
+~~~
+
+~~~text
+>> in = in.setBlockParameter([sub '/Vazao no cano 1'],'InitialCondition',num2str(ql,17));
+~~~
+
+~~~text
+>> in = in.setBlockParameter([sub '/Rotacao da bomba'],'InitialCondition',num2str(wl,17));
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/PI de pressao/Integral'],'InitialCondition',num2str(wl-ws,17));
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/PI de velocidade/Integral'],'InitialCondition',num2str(il-is,17));
+~~~
+
+~~~text
+>> antigo_local = sim(in);
+~~~
+
+~~~text
+>> close_system(mdl,0);
+~~~
+
+~~~text
+>> load_system(fullfile(novo_dir,[mdl '.slx']));
+~~~
+
+~~~text
+>> novo_local = sim(in);
+~~~
+
+~~~text
+>> degrau_antigo = stepinfo(antigo_local.y.Data-11.5,antigo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
+
+degrau_antigo = 
+
+  struct with fields:
+
+         RiseTime: 5.8171714042572
+    TransientTime: 22.3651432430686
+     SettlingTime: 22.3651432430686
+      SettlingMin: 0.452532592483962
+      SettlingMax: 0.529029305805157
+        Overshoot: 5.80586116103134
+       Undershoot: 3.5527136788005e-13
+             Peak: 0.529029305805157
+         PeakTime: 13.2181808434752
+~~~
+
+~~~text
+>> degrau_novo = stepinfo(novo_local.y.Data-11.5,novo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
+
+degrau_novo = 
+
+  struct with fields:
+
+         RiseTime: 5.81717140437816
+    TransientTime: 22.3651432428201
+     SettlingTime: 22.3651432428201
+      SettlingMin: 0.452532591974357
+      SettlingMax: 0.529029305804034
+        Overshoot: 5.80586116080681
+       Undershoot: 3.5527136788005e-13
+             Peak: 0.529029305804034
+         PeakTime: 13.2181808189814
+~~~
+
+~~~text
+>> dif_picos_A = max(novo_local.u.Data)-max(antigo_local.u.Data)
+
+dif_picos_A =
+
+     -2.02362571144477e-11
+~~~
+
+~~~text
+>> close_system(mdl,0);
 ~~~
 
 ~~~text
 >> format long g
+~~~
+
+~~~text
+>> nomes = {fullfile(antigo_dir,[mdl '.slx']),fullfile(novo_dir,[mdl '.slx'])};
+~~~
+
+~~~text
+>> for i=1:2, load_system(nomes{i}); if i==1, add_block('simulink/Continuous/Integrator',[mdl '/Volume do chuveiro']); add_block('simulink/Sinks/To Workspace',[mdl '/Registro_volume'],'VariableName','volume','SaveFormat','Timeseries'); add_line(mdl,'Planta hidropneumatica/7','Volume do chuveiro/1'); add_line(mdl,'Volume do chuveiro/1','Registro_volume/1'); end; in=Simulink.SimulationInput(mdl); registros=find_system(mdl,'SearchDepth',1,'BlockType','ToWorkspace'); for j=1:numel(registros), in=in.setBlockParameter(registros{j},'SampleTime','1'); end; resultados{i}=sim(in); close_system(mdl,0); end
+~~~
+
+~~~text
+>> a = resultados{1}; b = resultados{2}; pulsos = mod(a.y.Time,7200)>=3600 & mod(a.y.Time,7200)<4200;
 ~~~
 
 ~~~text
@@ -2488,7 +2914,7 @@ amostras =
 
 max_dif_qc_m3s =
 
-       2.1382064465357e-09
+      1.91591430025694e-09
 ~~~
 
 ~~~text
@@ -2496,7 +2922,7 @@ max_dif_qc_m3s =
 
 volume_integrado_L =
 
-          7964.64319537643           7964.6430352387
+          7964.64319551818          7964.64302882401
 ~~~
 
 ~~~text
@@ -2504,7 +2930,7 @@ volume_integrado_L =
 
 volume_trapezios_L =
 
-          7966.45430801046          7966.45432749788
+          7966.45433431324           7966.4543271922
 ~~~
 
 ~~~text
@@ -2512,8 +2938,8 @@ volume_trapezios_L =
 
 met_24h =
 
-        0.0341170615793043          9.15915838490979          889.767545244869          7964.64319537643
-        0.0341170602056779          9.15915946374966          889.769270014158           7964.6430352387
+         0.034117062262649          9.15915789957796          889.769653903274          7964.64319551818
+        0.0341170573308224          9.15916104376797          889.769258081434          7964.64302882401
 ~~~
 
 ~~~text
@@ -2521,7 +2947,11 @@ met_24h =
 
 desvios =
 
-     -1.37362644175854e-09      1.07883986188995e-06       0.00172476928867127     -0.000160137726197718
+     -4.93182655131319e-09      3.14419000879695e-06     -0.000395821839788368     -0.000166694168910908
+~~~
+
+~~~text
+>> addpath('simulink');
 ~~~
 
 # Questão 3 — Compensação e realimentação de estados
@@ -2534,6 +2964,50 @@ G(s)=\frac{50s+50p_1}
 $$
 
 Os polos da planta são $-0{,}953203\pm j2{,}894598$ e $-0{,}760593$. O zero está em $-9{,}287293$ e o ganho estático é 65,73816. A reconstrução por espaço de estados reproduziu o numerador e o denominador com erro absoluto máximo de $1{,}14\times10^{-13}$.
+
+~~~text
+>> addpath('simulink');
+~~~
+
+~~~text
+>> mat = [22250362 22251336 22252624 22250359];
+~~~
+
+~~~text
+>> D = mod(mat,100);
+~~~
+
+~~~text
+>> C = mod(mat,1000);
+~~~
+
+~~~text
+>> p = arrayfun(@(i) sum(C(i:end))/sum(D(i:end)),1:numel(mat));
+~~~
+
+~~~text
+>> JL = sum(C)/(80*sum(D));
+~~~
+
+~~~text
+>> p1 = p(1); p2 = p(2); p3 = p(3); p4 = p(4);
+~~~
+
+~~~text
+>> a = (p1+p3)/p2;
+~~~
+
+~~~text
+>> s = tf('s');
+~~~
+
+~~~text
+>> G = 50*(s+p1)/((s+p4/8)*(s^2+a*s+p1));
+~~~
+
+~~~text
+>> [num,den] = tfdata(G,'v');
+~~~
 
 ~~~text
 >> s = tf('s');
@@ -2910,6 +3384,14 @@ ans =
 ~~~
 
 ~~~text
+>> out = sim('q3a');
+~~~
+
+~~~text
+>> ts = out.y.Time; rr = out.r.Data; yy = out.y.Data; uu = out.u.Data;
+~~~
+
+~~~text
 >> stepinfo(yy,ts,dcgain(T3),'SettlingTimeThreshold',0.02)
 
 ans = 
@@ -3223,6 +3705,22 @@ x0_observador =
 ~~~
 
 ~~~text
+>> out = sim('q3b_obs'); t = out.y.Time;
+~~~
+
+~~~text
+>> y_real = out.y_real.Data; u_real = out.u_real.Data;
+~~~
+
+~~~text
+>> y_obs = out.y.Data; u_obs = out.u.Data;
+~~~
+
+~~~text
+>> norma_e = vecnorm(out.erro_estado.Data,2,2);
+~~~
+
+~~~text
 >> medidas_real = stepinfo(y_real,t,1,'SettlingTimeThreshold',0.02)
 
 medidas_real = 
@@ -3351,6 +3849,114 @@ G_m(s)=\frac{W_m}{V_a}
 $$
 
 O ganho $K_i=9\ \mathrm{N\,m/A}$ desta equação é a constante de torque do motor. A função obtida pelas equações em espaço de estados coincide com $G_m$ no teste em frequência. Os polos são $-7954{,}565$ e $-93{,}334\ \mathrm{s^{-1}}$ e o ganho DC é $1{,}93548\ \mathrm{rad/(s\,V)}$.
+
+~~~text
+>> addpath('simulink');
+~~~
+
+~~~text
+>> a = 3;
+~~~
+
+~~~text
+>> rw = 0.075;
+~~~
+
+~~~text
+>> N = 40;
+~~~
+
+~~~text
+>> mat = [22250362 22251336 22252624 22250359];
+~~~
+
+~~~text
+>> D = mod(mat,100);
+~~~
+
+~~~text
+>> C = mod(mat,1000);
+~~~
+
+~~~text
+>> p = arrayfun(@(i) sum(C(i:end))/sum(D(i:end)),1:numel(mat));
+~~~
+
+~~~text
+>> JL = sum(C)/(80*sum(D));
+~~~
+
+~~~text
+>> Mp = 40 + p(1)*p(2)/(p(1)+p(2));
+~~~
+
+~~~text
+>> Ra = 2;
+~~~
+
+~~~text
+>> La = 0.25e-3;
+~~~
+
+~~~text
+>> Ki_m = 9;
+~~~
+
+~~~text
+>> Kb = 0.25;
+~~~
+
+~~~text
+>> Jm = 0.025;
+~~~
+
+~~~text
+>> Bm = 1.2;
+~~~
+
+~~~text
+>> k = rw/(a*N);
+~~~
+
+~~~text
+>> Jporta = Mp*a^2/3;
+~~~
+
+~~~text
+>> Jref = Jporta*k^2;
+~~~
+
+~~~text
+>> Jeq = Jm+Jref;
+~~~
+
+~~~text
+>> s = tf('s');
+~~~
+
+~~~text
+>> Gm = Ki_m/((Ra+La*s)*(Jeq*s+Bm)+Ki_m*Kb);
+~~~
+
+~~~text
+>> Am = [-Ra/La -Kb/La; Ki_m/Jeq -Bm/Jeq];
+~~~
+
+~~~text
+>> Bm_in = [1/La;0];
+~~~
+
+~~~text
+>> Cm = [0 1];
+~~~
+
+~~~text
+>> wref = 25*N*2*pi/60;
+~~~
+
+~~~text
+>> Vreg = wref/dcgain(Gm);
+~~~
 
 ~~~text
 >> format long g
@@ -3636,6 +4242,10 @@ ans =
 ~~~
 
 ~~~text
+>> out = sim('q4b_vel');
+~~~
+
+~~~text
 >> info_b = stepinfo(out.y.Data,out.y.Time,wref,'SettlingTimeThreshold',0.02)
 
 info_b = 
@@ -3691,6 +4301,34 @@ Os três polos são reais. A resposta é aperiódica na simulação, então não
 ## c) Controle on/off e ciclo do portão
 
 O comando solicita abertura em $t=0$ e fechamento em $t=30\ \mathrm{s}$. Para abrir, o atuador recebe $+54{,}105\ \mathrm{V}$ até que o relé do sensor de abertura comute. Para fechar, recebe $-54{,}105\ \mathrm{V}$ até a comutação do outro relé. Em cada parada a tensão comandada vai a zero. O integrador de $k\omega_m$ fornece a posição angular e o ganho $a$ fornece a distância percorrida em arco.
+
+~~~text
+>> mdl = 'q4c_fimcurso'; load_system(mdl);
+~~~
+
+~~~text
+>> in = Simulink.SimulationInput(mdl);
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Fim aberto'],'OnSwitchValue',num2str(pi/2,17));
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Fim aberto'],'OffSwitchValue',num2str(pi/2-1e-5,17));
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Fim fechado'],'OnSwitchValue','0');
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Fim fechado'],'OffSwitchValue','-1e-5');
+~~~
+
+~~~text
+>> no_batente = sim(in);
+~~~
 
 ~~~text
 >> theta_c = no_batente.y.Data;
@@ -3816,6 +4454,10 @@ theta_fecha =
 sensores_graus =
 
        89.959      0.04065
+~~~
+
+~~~text
+>> ajustado = sim('q4c_fimcurso');
 ~~~
 
 ~~~text

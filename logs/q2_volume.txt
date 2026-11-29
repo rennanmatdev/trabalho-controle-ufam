@@ -1,4 +1,7 @@
 >> format long g
+>> nomes = {fullfile(antigo_dir,[mdl '.slx']),fullfile(novo_dir,[mdl '.slx'])};
+>> for i=1:2, load_system(nomes{i}); if i==1, add_block('simulink/Continuous/Integrator',[mdl '/Volume do chuveiro']); add_block('simulink/Sinks/To Workspace',[mdl '/Registro_volume'],'VariableName','volume','SaveFormat','Timeseries'); add_line(mdl,'Planta hidropneumatica/7','Volume do chuveiro/1'); add_line(mdl,'Volume do chuveiro/1','Registro_volume/1'); end; in=Simulink.SimulationInput(mdl); registros=find_system(mdl,'SearchDepth',1,'BlockType','ToWorkspace'); for j=1:numel(registros), in=in.setBlockParameter(registros{j},'SampleTime','1'); end; resultados{i}=sim(in); close_system(mdl,0); end
+>> a = resultados{1}; b = resultados{2}; pulsos = mod(a.y.Time,7200)>=3600 & mod(a.y.Time,7200)<4200;
 >> grade_igual = isequal(a.qc.Time,b.qc.Time)
 
 grade_igual =
@@ -17,30 +20,31 @@ amostras =
 
 max_dif_qc_m3s =
 
-       2.1382064465357e-09
+      1.91591430025694e-09
 
 >> volume_integrado_L = 1000*[a.volume.Data(end) b.volume.Data(end)]
 
 volume_integrado_L =
 
-          7964.64319537643           7964.6430352387
+          7964.64319551818          7964.64302882401
 
 >> volume_trapezios_L = 1000*[trapz(a.qc.Time,a.qc.Data) trapz(b.qc.Time,b.qc.Data)]
 
 volume_trapezios_L =
 
-          7966.45430801046          7966.45432749788
+          7966.45433431324           7966.4543271922
 
 >> met_24h = [min(a.x1.Data) min(a.p_no.Data(pulsos)) max(a.u.Data) volume_integrado_L(1); min(b.x1.Data) min(b.p_no.Data(pulsos)) max(b.u.Data) volume_integrado_L(2)]
 
 met_24h =
 
-        0.0341170615793043          9.15915838490979          889.767545244869          7964.64319537643
-        0.0341170602056779          9.15915946374966          889.769270014158           7964.6430352387
+         0.034117062262649          9.15915789957796          889.769653903274          7964.64319551818
+        0.0341170573308224          9.15916104376797          889.769258081434          7964.64302882401
 
 >> desvios = diff(met_24h)
 
 desvios =
 
-     -1.37362644175854e-09      1.07883986188995e-06       0.00172476928867127     -0.000160137726197718
+     -4.93182655131319e-09      3.14419000879695e-06     -0.000395821839788368     -0.000166694168910908
 
+>> addpath('simulink');

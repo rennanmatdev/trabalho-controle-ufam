@@ -156,6 +156,8 @@ ans =
              Peak: 1.1497
          PeakTime: 0.20944
 
+>> out = sim('q3a');
+>> ts = out.y.Time; rr = out.r.Data; yy = out.y.Data; uu = out.u.Data;
 >> stepinfo(yy,ts,dcgain(T3),'SettlingTimeThreshold',0.02)
 
 ans = 

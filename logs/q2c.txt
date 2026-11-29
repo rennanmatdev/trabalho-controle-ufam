@@ -156,6 +156,25 @@ info_linear =
              Peak: 1.0523
          PeakTime: 13.298
 
+>> mdl = 'q2c_bomba'; load_system(mdl);
+>> in = Simulink.SimulationInput(mdl);
+>> in = in.setModelParameter('StopTime','150','MaxStep','0.15');
+>> in = in.setBlockParameter([mdl '/Comando torneira'],'Amplitude','0');
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PhaseDelay','0');
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PulseWidth','99');
+>> in = in.setBlockParameter([mdl '/Referencia'],'Before','11.5');
+>> ql = 11.5/Rc;
+>> x2l = fzero(@(x) x+Pg(x)-11.5*(1+R2h/Rc),[0 0.99*H2]);
+>> hl = Pg(x2l)-(h1+x1s-H2)+R1h*ql;
+>> wl = sqrt((hl+a2*ql^2)/a0);
+>> il = (rho*g*hl*ql/(eta*wl)+Bb*wl)/Kt;
+>> sub = [mdl '/Planta hidropneumatica'];
+>> in = in.setBlockParameter([sub '/Nivel caixa 2'],'InitialCondition',num2str(x2l,17));
+>> in = in.setBlockParameter([sub '/Vazao no cano 1'],'InitialCondition',num2str(ql,17));
+>> in = in.setBlockParameter([sub '/Rotacao da bomba'],'InitialCondition',num2str(wl,17));
+>> in = in.setBlockParameter([mdl '/PI de pressao/Integral'],'InitialCondition',num2str(wl-ws,17));
+>> in = in.setBlockParameter([mdl '/PI de velocidade/Integral'],'InitialCondition',num2str(il-is,17));
+>> local = sim(in);
 >> p_inicial_local = local.y.Data(1)
 
 p_inicial_local =
@@ -208,6 +227,9 @@ nivel_min_local =
 
       0.51767
 
+>> saida_pressurizada = sim(mdl); out = saida_pressurizada;
+>> pulsos = mod(out.y.Time,7200)>=3600 & mod(out.y.Time,7200)<4200;
+>> trecho_estavel = mod(out.y.Time,7200)>=3900 & mod(out.y.Time,7200)<4200;
 >> p_min_pulso = min(out.p_no.Data(pulsos))
 
 p_min_pulso =

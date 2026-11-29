@@ -1,3 +1,30 @@
+>> addpath('simulink');
+>> a = 3;
+>> rw = 0.075;
+>> N = 40;
+>> mat = [22250362 22251336 22252624 22250359];
+>> D = mod(mat,100);
+>> C = mod(mat,1000);
+>> p = arrayfun(@(i) sum(C(i:end))/sum(D(i:end)),1:numel(mat));
+>> JL = sum(C)/(80*sum(D));
+>> Mp = 40 + p(1)*p(2)/(p(1)+p(2));
+>> Ra = 2;
+>> La = 0.25e-3;
+>> Ki_m = 9;
+>> Kb = 0.25;
+>> Jm = 0.025;
+>> Bm = 1.2;
+>> k = rw/(a*N);
+>> Jporta = Mp*a^2/3;
+>> Jref = Jporta*k^2;
+>> Jeq = Jm+Jref;
+>> s = tf('s');
+>> Gm = Ki_m/((Ra+La*s)*(Jeq*s+Bm)+Ki_m*Kb);
+>> Am = [-Ra/La -Kb/La; Ki_m/Jeq -Bm/Jeq];
+>> Bm_in = [1/La;0];
+>> Cm = [0 1];
+>> wref = 25*N*2*pi/60;
+>> Vreg = wref/dcgain(Gm);
 >> format long g
 >> opcao = 1+mod(181,5)
 

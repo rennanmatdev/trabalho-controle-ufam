@@ -171,6 +171,10 @@ x0_observador =
      0
      0
 
+>> out = sim('q3b_obs'); t = out.y.Time;
+>> y_real = out.y_real.Data; u_real = out.u_real.Data;
+>> y_obs = out.y.Data; u_obs = out.u.Data;
+>> norma_e = vecnorm(out.erro_estado.Data,2,2);
 >> medidas_real = stepinfo(y_real,t,1,'SettlingTimeThreshold',0.02)
 
 medidas_real = 

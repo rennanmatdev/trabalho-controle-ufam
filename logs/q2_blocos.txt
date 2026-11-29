@@ -1,92 +1,86 @@
+>> rmpath('simulink');
+>> antigo_dir = fullfile('simulink','comparacao','antes'); novo_dir = fullfile('simulink','comparacao','depois');
 >> format long g
->> antigo
+>> casos = {'q2a_boia','q2b_fechada'};
+>> for k=1:2, mdl=casos{k}; nomes={fullfile(antigo_dir,[mdl '.slx']),fullfile('simulink',[mdl '.slx'])}; resultados=cell(1,2); for i=1:2, if bdIsLoaded(mdl), close_system(mdl,0); end; load_system(nomes{i}); in=Simulink.SimulationInput(mdl); registros=find_system(mdl,'SearchDepth',1,'BlockType','ToWorkspace'); for j=1:numel(registros), in=in.setBlockParameter(registros{j},'SampleTime','1'); end; resultados{i}=sim(in); end; antigo_out=resultados{1}; novo_out=resultados{2}; erros{k}=[max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]; assert(isequal(antigo_out.y.Time,novo_out.y.Time) && all(erros{k}<1e-6)); end
+>> erro_caixas_abertas = erros{1}
 
-antigo =
-
-    'q2a_boia'
-
->> novo
-
-novo =
-
-    'q2a_boia_blocos'
-
->> amostras_e_intervalo = [numel(novo_out.y.Time),novo_out.y.Time(2)-novo_out.y.Time(1),novo_out.y.Time(end)]
-
-amostras_e_intervalo =
-
-       86401           1       86400
-
->> mesma_grade = isequal(antigo_out.y.Time,novo_out.y.Time)
-
-mesma_grade =
-
-  logical
-
-   1
-
->> erros = [max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]
-
-erros =
+erro_caixas_abertas =
 
       1.66941183099567e-09      2.38843639976949e-07      3.51640264690113e-15      1.93876709797536e-07
 
->> format long g
->> antigo
+>> erro_caixa_hermetica = erros{2}
 
-antigo =
-
-    'q2b_fechada'
-
->> novo
-
-novo =
-
-    'q2b_fechada_blocos'
-
->> amostras_e_intervalo = [numel(novo_out.y.Time),novo_out.y.Time(2)-novo_out.y.Time(1),novo_out.y.Time(end)]
-
-amostras_e_intervalo =
-
-       86401           1       86400
-
->> mesma_grade = isequal(antigo_out.y.Time,novo_out.y.Time)
-
-mesma_grade =
-
-  logical
-
-   1
-
->> erros = [max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]
-
-erros =
+erro_caixa_hermetica =
 
       8.53005222012371e-10       9.8672142123668e-09      7.28512851020708e-14      4.40585202765575e-08
 
->> degrau
+>> amostras = numel(novo_out.y.Time)
 
-degrau =
+amostras =
 
-          11.9999843455566          22.3651432430686          5.80586116103134          843.859358663341
-          11.9999843455566          22.3651432428201          5.80586116080681           843.85935866332
+       86401
 
->> diario
+>> if bdIsLoaded('q2c_bomba'), close_system('q2c_bomba',0); end;
+>> mdl = 'q2c_bomba';
+>> load_system(fullfile(antigo_dir,[mdl '.slx']));
+>> in = Simulink.SimulationInput(mdl);
+>> in = in.setModelParameter('StopTime','150','MaxStep','0.15');
+>> in = in.setBlockParameter([mdl '/Comando torneira'],'Amplitude','0');
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PhaseDelay','0');
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PulseWidth','99');
+>> in = in.setBlockParameter([mdl '/Referencia'],'Before','11.5');
+>> ql = 11.5/Rc;
+>> x2l = fzero(@(x) x+Pg(x)-11.5*(1+R2h/Rc),[0 0.99*H2]);
+>> hl = Pg(x2l)-(h1+x1s-H2)+R1h*ql;
+>> wl = sqrt((hl+a2*ql^2)/a0);
+>> il = (rho*g*hl*ql/(eta*wl)+Bb*wl)/Kt;
+>> sub = [mdl '/Planta hidropneumatica'];
+>> in = in.setBlockParameter([sub '/Nivel caixa 2'],'InitialCondition',num2str(x2l,17));
+>> in = in.setBlockParameter([sub '/Vazao no cano 1'],'InitialCondition',num2str(ql,17));
+>> in = in.setBlockParameter([sub '/Rotacao da bomba'],'InitialCondition',num2str(wl,17));
+>> in = in.setBlockParameter([mdl '/PI de pressao/Integral'],'InitialCondition',num2str(wl-ws,17));
+>> in = in.setBlockParameter([mdl '/PI de velocidade/Integral'],'InitialCondition',num2str(il-is,17));
+>> antigo_local = sim(in);
+>> close_system(mdl,0);
+>> load_system(fullfile(novo_dir,[mdl '.slx']));
+>> novo_local = sim(in);
+>> degrau_antigo = stepinfo(antigo_local.y.Data-11.5,antigo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
 
-diario =
+degrau_antigo = 
 
-        0.0340888868860797          9.14982294357416          889.827114621611          7885.80783300027
-        0.0340889275012953           9.1498268476123          889.832168597177          7954.44460986236
+  struct with fields:
 
->> dif_degrau = degrau(2,:)-degrau(1,:)
+         RiseTime: 5.8171714042572
+    TransientTime: 22.3651432430686
+     SettlingTime: 22.3651432430686
+      SettlingMin: 0.452532592483962
+      SettlingMax: 0.529029305805157
+        Overshoot: 5.80586116103134
+       Undershoot: 3.5527136788005e-13
+             Peak: 0.529029305805157
+         PeakTime: 13.2181808434752
 
-dif_degrau =
+>> degrau_novo = stepinfo(novo_local.y.Data-11.5,novo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
 
-                         0     -2.48569165250956e-10     -2.24531504500192e-10     -2.02362571144477e-11
+degrau_novo = 
 
->> dif_diario = diario(2,:)-diario(1,:)
+  struct with fields:
 
-dif_diario =
+         RiseTime: 5.81717140437816
+    TransientTime: 22.3651432428201
+     SettlingTime: 22.3651432428201
+      SettlingMin: 0.452532591974357
+      SettlingMax: 0.529029305804034
+        Overshoot: 5.80586116080681
+       Undershoot: 3.5527136788005e-13
+             Peak: 0.529029305804034
+         PeakTime: 13.2181808189814
 
-      4.06152156351425e-08      3.90403814165552e-06       0.00505397556537446          68.6367768620967
+>> dif_picos_A = max(novo_local.u.Data)-max(antigo_local.u.Data)
 
+dif_picos_A =
+
+     -2.02362571144477e-11
+
+>> close_system(mdl,0);

@@ -44,6 +44,7 @@ sensores_graus =
 
        89.959      0.04065
 
+>> ajustado = sim('q4c_fimcurso');
 >> theta_d = ajustado.y.Data;
 >> t_d = ajustado.y.Time;
 >> theta_pos_abertura = theta_d(find(t_d<30,1,'last'))
