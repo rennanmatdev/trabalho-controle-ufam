@@ -59,3 +59,4 @@
 - [x] C-CMD — 23 transcrições com 578 comandos. Extração das linhas `>>` e reexecução em MATLAB limpo passaram na Q1, Q2, Q3 e Q4.
 - [x] C4 — 16 capturas dos Scopes com fundo escuro, abertas e conferidas.
 - [x] C5 — quatro transcrições regeneradas com cw e diary, sem os três trechos de limpeza.
+- [x] C6 — escala já atendida na C-MAT. Degrau de 100 rad/s com picos de 45,091 A e 56,04 V no caso com pré-filtro.
