@@ -34,8 +34,8 @@
 - [ ] d) Avaliação comparando os casos a, b e c
 
 ## Q3
-- [ ] G(s) com p1..p4 (valores conferidos)
-- [ ] a) Compensador, ζ = 0.5, e_ss ≤ 4% (conta do ângulo, LGR, rlocfind, verificação de Kp)
+- [x] G(s) com p1..p4 (valores conferidos)
+- [x] a) Compensador, ζ = 0.5, e_ss ≤ 4% (conta do ângulo, LGR, rlocfind, verificação de Kp)
 - [ ] b) Espaço de estados, controlabilidade e observabilidade
 - [ ] b) Realimentação de estados com e_ss = 0 e ζ = 0.707
 - [ ] b) Observador; simulação com estado real E com estado estimado (condições iniciais diferentes)
