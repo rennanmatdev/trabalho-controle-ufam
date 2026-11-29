@@ -1,5 +1,10 @@
 # CHECKLIST de entrega (marcar [x] ao concluir)
 
+## Etapa 0 — Preparação e autoteste
+- [x] MATLAB R2024a, Simulink e Control System Toolbox verificados
+- [x] Transcrição, LGR, diagrama e exportações dos Scopes verificados
+- [x] Parâmetros de matrícula confirmados no MATLAB
+
 ## Geral (pág. 1 do PDF)
 - [ ] Um único PDF da equipe, entregue até 30/11/2026
 - [ ] Nomes e matrículas na ordem usada (Diogo, João, Sofia, Rennan)

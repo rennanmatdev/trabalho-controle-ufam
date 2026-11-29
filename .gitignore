@@ -1,0 +1,5 @@
+# Arquivos temporarios gerados pelo MATLAB.
+slprj/
+*.slxc
+*.asv
+logs/execucao.log

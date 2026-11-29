@@ -1,0 +1,21 @@
+MATLAB 24.1.0.2537033 (R2024a)
+Licença MATLAB           : 1
+Licença Simulink         : 1
+Licença Control_Toolbox  : 1
+Função exportgraphics   : OK
+Função rlocus           : OK
+Função rlocfind         : OK
+Função sgrid            : OK
+Função place            : OK
+Função acker            : OK
+Função stepinfo         : OK
+Função ctrb             : OK
+Função obsv             : OK
+Função linmod           : OK
+Função sim              : OK
+Função new_system       : OK
+Java/AWT (scope_print): OK
+Desktop visível       : OK
+Stateflow (opcional)  : 1
+Symbolic Math (conferir equações)   : 1
+Simulink Control Design (linearizar): 1

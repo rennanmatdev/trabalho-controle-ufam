@@ -17,6 +17,8 @@ for k = 1:numel(varargin)
         fprintf(2, '%s\n', erro.message);
         rethrow(erro);   % erro deve parar tudo: não pode ir erro para o relatório
     end
+    % Preserva o texto visivel e remove hyperlinks proprios do Command Window.
+    out = regexprep(out, '<a href="matlab:[^\r\n]*?">([^<\r\n]*)</a>', '$1');
     fprintf('%s', out);
 end
 evalin('base', 'clear cw_cmd__');

@@ -1,0 +1,23 @@
+>> s = tf('s');
+>> Gt = 1/(s*(s+2))
+
+Gt =
+ 
+      1
+  ---------
+  s^2 + 2 s
+ 
+Continuous-time transfer function.
+<a href="matlab:disp(char('','       Numerator: {[0 0 1]} ','     Denominator: {[1 2 0]} ','        Variable: ''s'' ','         IODelay: [0] ','      InputDelay: [0] ','     OutputDelay: [0] ','       InputName: {''''} ','       InputUnit: {''''} ','      InputGroup: [1×1 struct] ','      OutputName: {''''} ','      OutputUnit: {''''} ','     OutputGroup: [1×1 struct] ','           Notes: [0×1 string] ','        UserData: [] ','            Name: '''' ','              Ts: [0] ','        TimeUnit: ''seconds'' ','    SamplingGrid: [1×1 struct] ',' '))">Model Properties</a>
+>> [K,polos] = rlocfind(Gt, -1+1i)
+
+K =
+
+     2
+
+
+polos =
+
+  -1.0000 + 1.0000i
+  -1.0000 - 1.0000i
+
