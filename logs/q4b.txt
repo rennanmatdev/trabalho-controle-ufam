@@ -40,14 +40,14 @@ Kp =
 polos =
 
       -7893.9
-      -149.99
+      -149.96
            -4
 
 >> min(abs(polos-pd))
 
 ans =
 
-   8.8818e-16
+   4.4409e-16
 
 >> Ki = Kp*z
 
@@ -70,14 +70,14 @@ ans =
   struct with fields:
 
          RiseTime: 0.45279
-    TransientTime: 0.85718
-     SettlingTime: 0.85718
-      SettlingMin: 94.255
+    TransientTime: 0.85719
+     SettlingTime: 0.85719
+      SettlingMin: 94.26
       SettlingMax: 104.63
         Overshoot: 0
        Undershoot: 0
              Peak: 104.63
-         PeakTime: 1.6327
+         PeakTime: 1.6331
 
 >> info_b = stepinfo(out.y.Data,out.y.Time,wref,'SettlingTimeThreshold',0.02)
 
@@ -86,9 +86,9 @@ info_b =
   struct with fields:
 
          RiseTime: 0.4528
-    TransientTime: 0.85719
-     SettlingTime: 0.85719
-      SettlingMin: 94.279
+    TransientTime: 0.8572
+     SettlingTime: 0.8572
+      SettlingMin: 94.28
       SettlingMax: 104.72
         Overshoot: 0
        Undershoot: 0

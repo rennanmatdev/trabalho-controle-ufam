@@ -4,7 +4,7 @@
 
 ans =
 
-       -24.09
+      -9.9759
 
 >> zero(TF)
 
@@ -18,15 +18,15 @@ med_sem =
 
   struct with fields:
 
-         RiseTime: 0.028265
-    TransientTime: 0.15161
-     SettlingTime: 0.15161
-      SettlingMin: 0.90054
-      SettlingMax: 1.2102
-        Overshoot: 21.023
+         RiseTime: 0.054005
+    TransientTime: 0.334
+     SettlingTime: 0.334
+      SettlingMin: 0.90181
+      SettlingMax: 1.234
+        Overshoot: 23.403
        Undershoot: 0
-             Peak: 1.2102
-         PeakTime: 0.075199
+             Peak: 1.234
+         PeakTime: 0.1521
 
 >> med_com = stepinfo(TF,'SettlingTimeThreshold',0.02)
 
@@ -34,13 +34,13 @@ med_com =
 
   struct with fields:
 
-         RiseTime: 0.063902
-    TransientTime: 0.18174
-     SettlingTime: 0.18174
-      SettlingMin: 0.90046
-      SettlingMax: 1.0414
-        Overshoot: 4.1427
+         RiseTime: 0.14384
+    TransientTime: 0.40699
+     SettlingTime: 0.40699
+      SettlingMin: 0.90065
+      SettlingMax: 1.043
+        Overshoot: 4.3046
        Undershoot: 0
-             Peak: 1.0414
-         PeakTime: 0.13973
+             Peak: 1.043
+         PeakTime: 0.30397
 

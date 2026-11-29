@@ -51,7 +51,7 @@ Manaus - 30 de novembro de 2026
 
 Este trabalho apresenta o modelo, o projeto e a avaliação dos controladores do PMSM, dos reservatórios hidráulicos, da planta de terceira ordem e do portão pivotante robô. As grandezas de simulação são expressas em SI. Na rede hidráulica usamos também mca para indicar carga de pressão e L/min para facilitar a comparação das vazões.
 
-- A ordem dos quatro integrantes segue a lista da capa. A inércia de carga do PMSM usa $i=1$ na fórmula do enunciado. O bloco elétrico é identificado como $G_1$ pelo diagrama, com $L_q$ no eixo em quadratura.
+- A ordem dos quatro integrantes segue a lista da capa. Na expressão das matrículas, a descrição da dezena após o símbolo é lida como identificação de $D_j$. Assim, o denominador é $\sum_{j=i}^n D_j$, e em $J_L$ a soma abrange toda a equipe. Com essa convenção, a parcela da massa do portão é 5,0532 kg e a carga do motor equivale a 14,51 vezes a inércia do rotor. Esses resultados são coerentes com os fatores 80 e 8 usados pelo enunciado e com o par oscilatório da Q3. Na leitura alternativa com produto, a parcela da massa teria mediana de 0,095 kg em 20 000 equipes e, nesta equipe, os parâmetros seriam 0,149795, 0,307890, 0,493474 e 0,103131, com carga de 0,0018724 kg·m² e massa de 40,1008 kg. O bloco elétrico é identificado como $G_1$ pelo diagrama, com $L_q$ no eixo em quadratura.
 - Na Q2, lemos $\min(D_1)$ como $\min(D_i)$, o que dá 43 L/min para a bomba de poço. Adotamos o raio da caixa 1 em decímetros e o da caixa 2 em metros. Esses valores dão alturas e capacidades da ordem das dimensões descritas.
 - Lemos $N_1=\ell_1/n+3\min(D_i)$ e arredondamos $N_1,N_2$ para 78 e 25. A regra de bitola para o cano 2 usa $D_i$ conforme escrito e fornece 3/4 pol.
 - Dividimos as conexões entre os acréscimos $0{,}85R$ e $1{,}2R$. Nas 25 conexões do cano 2, a conexão excedente recebe $1{,}2R$. As perdas são lineares na vazão. Usamos $L_h=2{,}0\times10^6\ \mathrm{Pa\,s^2/m^3}$ por metro no cano 1 com a bomba.
@@ -66,43 +66,43 @@ Este trabalho apresenta o modelo, o projeto e a avaliação dos controladores do
 ~~~
 
 ~~~text
->> p1 = 1681/11222
-
-p1 =
-
-         0.149795045446444
+>> mat = [22250362 22251336 22252624 22250359];
 ~~~
 
 ~~~text
->> p2 = 1319/4284
+>> D = mod(mat,100)
 
-p2 =
+D =
 
-         0.307889822595705
+    62    36    24    59
 ~~~
 
 ~~~text
->> p3 = 983/1992
+>> C = mod(mat,1000)
 
-p3 =
+C =
 
-         0.493473895582329
+   362   336   624   359
 ~~~
 
 ~~~text
->> p4 = 359/3481
+>> p = arrayfun(@(i) sum(C(i:end))/sum(D(i:end)),1:numel(mat))
 
-p4 =
+p =
 
-          0.10313128411376
+          9.28729281767956          11.0840336134454          11.8433734939759          6.08474576271186
 ~~~
 
 ~~~text
->> JL = 1681/897760
+>> p1 = p(1); p2 = p(2); p3 = p(3); p4 = p(4);
+~~~
+
+~~~text
+>> JL = sum(C)/(80*sum(D))
 
 JL =
 
-       0.00187243806808056
+         0.116091160220994
 ~~~
 
 ~~~text
@@ -110,23 +110,23 @@ JL =
 
 J =
 
-       0.00987243806808056
+         0.124091160220994
 ~~~
 
 ~~~text
->> obtido = [p1 p2 p3 p4 JL]
+>> obtido = [p JL J]
 
 obtido =
 
-         0.149795045446444         0.307889822595705         0.493473895582329          0.10313128411376       0.00187243806808056
+          9.28729281767956          11.0840336134454          11.8433734939759          6.08474576271186         0.116091160220994         0.124091160220994
 ~~~
 
 ~~~text
->> referencia = [0.1497950454 0.3078898226 0.4934738956 0.1031312841 0.0018724380681]
+>> referencia = [9.2872928177 11.0840336134 11.8433734940 6.0847457627 0.1160911602 0.1240911602]
 
 referencia =
 
-              0.1497950454              0.3078898226              0.4934738956              0.1031312841           0.0018724380681
+              9.2872928177             11.0840336134              11.843373494              6.0847457627              0.1160911602              0.1240911602
 ~~~
 
 ~~~text
@@ -134,12 +134,12 @@ referencia =
 
 diferenca =
 
-      4.64444871450809e-11     -4.29500879306488e-12     -1.76706982379926e-11       1.3760409478536e-11     -1.94438649209205e-14
+     -2.04405381509787e-11      4.53770354624794e-11     -2.40962805264644e-11      1.18642873303543e-11      2.09944700513276e-11      2.09944839291154e-11
 ~~~
 
 # Questão 1 — Controle de velocidade do PMSM
 
-Os parâmetros do enunciado são $R_s=1{,}2\ \Omega$, $L_q=8{,}4\ \mathrm{mH}$, $K_b=0{,}05\ \mathrm{V\,s/rad}$, $K_T=1{,}89\ \mathrm{N\,m/A}$, $B_m=0{,}02\ \mathrm{N\,m\,s/rad}$, $J_m=0{,}008\ \mathrm{kg\,m^2}$, $K_{in}=13$ e $T_{in}=0{,}004\ \mathrm s$. O eixo acopla diretamente o rotor à carga. Assim, $J=J_m+J_L=9{,}8724381\times10^{-3}\ \mathrm{kg\,m^2}$. As relações de tensão, corrente e velocidade do diagrama FOC são
+Os parâmetros do enunciado são $R_s=1{,}2\ \Omega$, $L_q=8{,}4\ \mathrm{mH}$, $K_b=0{,}05\ \mathrm{V\,s/rad}$, $K_T=1{,}89\ \mathrm{N\,m/A}$, $B_m=0{,}02\ \mathrm{N\,m\,s/rad}$, $J_m=0{,}008\ \mathrm{kg\,m^2}$, $K_{in}=13$ e $T_{in}=0{,}004\ \mathrm s$. O eixo acopla diretamente o rotor à carga. Assim, $J=J_m+J_L=0{,}1240911602\ \mathrm{kg\,m^2}$. As relações de tensão, corrente e velocidade do diagrama FOC são
 
 $$
 \begin{gathered}
@@ -178,7 +178,7 @@ Montamos também $G_3\operatorname{feedback}(G_1,K_bK_TG_2)$ como o caminho da c
 
 den0 =
 
-      3.31713919087507e-07      0.000130988182498663        0.0124889256816967                    0.1185
+      4.16946298342541e-06       0.00163867531491713         0.149551392265193                    0.1185
 ~~~
 
 ~~~text
@@ -187,8 +187,8 @@ den0 =
 polos_abertos =
 
                       -250
-         -134.238156430832
-         -10.6448284586519
+           -142.2189577934
+        -0.799356898742294
 ~~~
 
 ~~~text
@@ -196,15 +196,15 @@ polos_abertos =
 
 z_kc =
 
-          -2.0258420323409
+        -0.161171834999221
 ~~~
 
 ~~~text
->> ref_den = [3.31713919e-7 1.30988182e-4 1.24889257e-2 0.1185]
+>> ref_den = [4.169462983e-6 1.638675315e-3 1.495513923e-1 0.1185]
 
 ref_den =
 
-            3.31713919e-07            0.000130988182              0.0124889257                    0.1185
+           4.169462983e-06            0.001638675315              0.1495513923                    0.1185
 ~~~
 
 ~~~text
@@ -212,25 +212,25 @@ ref_den =
 
 dif_den =
 
-      8.75066561434865e-17       4.9866333935375e-13     -1.83033328077231e-11                         0
+      4.25414674461947e-16       -8.287294461784e-14     -3.48066298005989e-11                         0
 ~~~
 
 ~~~text
->> dif_polos = polos_abertos-[-250;-134.238;-10.645]
+>> dif_polos = polos_abertos-[-250;-142.219;-0.79936]
 
 dif_polos =
 
-      4.54747350886464e-13
-     -0.000156430831992793
-      0.000171541348088056
+       5.6843418860808e-14
+      4.22066002272459e-05
+      3.10125770575098e-06
 ~~~
 
 ~~~text
->> dif_zero = z_kc-(-2.02584)
+>> dif_zero = z_kc-(-0.161172)
 
 dif_zero =
 
-     -2.03234090179194e-06
+      1.65000779150937e-07
 ~~~
 
 ~~~text
@@ -254,7 +254,7 @@ dif_zero =
 
 err_freq =
 
-        7.105427357601e-13
+      5.54951617168815e-14
 ~~~
 
 ~~~text
@@ -292,12 +292,9 @@ C_0+C_cK_c=\sigma_e^2 r_e/\zeta_e^2 .
 \end{gathered}
 $$
 
-Eliminamos $K_c$ na terceira equação e obtemos $\sigma_e=193{,}31\ \mathrm{s^{-1}}$. A fase no ponto é $-180^\circ$, e o ganho encontrado é $K_c=0{,}030184$. Com ele, o par elétrico está em $-193{,}31\pm j93{,}626\ \mathrm{s^{-1}}$ e o polo mecânico está em $-8{,}2559\ \mathrm{s^{-1}}$. A taxa do par é cerca de 23 vezes a do polo mecânico. Em comparação, o polo elétrico mais lento com $K_c=0$ está em $-134{,}24\ \mathrm{s^{-1}}$.
-
+O ponto escolhido no LGR é $-196{,}19+j95{,}019$, com $K_c=0{,}030760$. O polo mecânico fica em $-0{,}63846$ e o par elétrico tem taxa de decaimento de $196{,}19\ \mathrm{s^{-1}}$. Com o ganho nulo, o polo elétrico mais lento estava em $-142{,}219$.
 $$
-G_{\mathrm{int}}(s)\simeq
-\frac{24{,}57}{3{,}3171\times10^{-7}s^3+1{,}3099\times10^{-4}s^2+
-0{,}016363s+0{,}12635}.
+G_{\mathrm{int}}(s)\simeq\frac{24{,}57}{4{,}1695\times10^{-6}s^3+0{,}0016387s^2+0{,}19917s+0{,}12650}.
 $$
 
 ~~~text
@@ -317,7 +314,7 @@ zeta_e =
 
 d =
 
-   3.3171e-07   0.00013099     0.012489       0.1185
+   4.1695e-06    0.0016387      0.14955       0.1185
 ~~~
 
 ~~~text
@@ -325,7 +322,7 @@ d =
 
 A2 =
 
-       394.88
+       393.02
 ~~~
 
 ~~~text
@@ -333,7 +330,7 @@ A2 =
 
 B0 =
 
-        37650
+        35868
 ~~~
 
 ~~~text
@@ -341,7 +338,7 @@ B0 =
 
 C0 =
 
-   3.5724e+05
+        28421
 ~~~
 
 ~~~text
@@ -357,7 +354,7 @@ Bc =
 
 Cc =
 
-   7.8381e+05
+        62358
 ~~~
 
 ~~~text
@@ -377,7 +374,7 @@ Cc =
 
 sig_e =
 
-       193.31
+       196.19
 ~~~
 
 ~~~text
@@ -385,7 +382,7 @@ sig_e =
 
 pd_e =
 
-      -193.31 +     93.626i
+      -196.19 +     95.019i
 ~~~
 
 ~~~text
@@ -393,7 +390,7 @@ pd_e =
 
 fase_e =
 
-  -180
+   180
 ~~~
 
 ~~~text
@@ -401,14 +398,14 @@ fase_e =
 
 Kc =
 
-     0.030184
+      0.03076
 
 
 polos_e =
 
-      -193.31 +     93.626i
-      -193.31 -     93.626i
-      -8.2559 +          0i
+      -196.19 +     95.019i
+      -196.19 -     95.019i
+     -0.63846 +          0i
 ~~~
 
 ~~~text
@@ -416,7 +413,7 @@ polos_e =
 
 ans =
 
-   4.5319e-13
+   8.6441e-14
 ~~~
 
 ~~~text
@@ -433,7 +430,7 @@ num_int =
 
 den_int =
 
-   3.3171e-07   0.00013099     0.016363      0.12635
+   4.1695e-06    0.0016387      0.19917       0.1265
 ~~~
 
 ## b) PI de velocidade
@@ -445,14 +442,14 @@ C_1(s)=K_p\frac{s+z}{s},\quad K_i=K_pz,\qquad
 1+K_p\left[\frac{s+z}{s}G_{\mathrm{int}}(s)\right]=0.
 $$
 
-Escolhemos $\omega_n=35\ \mathrm{rad/s}$. Com $\zeta=0{,}707$, isso dá uma escala de acomodação de cerca de $4/(\zeta\omega_n)=0{,}16\ \mathrm{s}$ e mantém o par desejado mais lento que a dinâmica elétrica. No ponto $s_d=-24{,}745+j24{,}752\ \mathrm{s^{-1}}$, definimos $Q=-s_d/G_{\mathrm{int}}(s_d)$. Da igualdade $K_p s_d+K_i=Q$ seguem
+Adotou-se $\omega_n=15\ \mathrm{rad/s}$ para a nova inércia. Com $\zeta=0{,}707$, a estimativa $4/(\zeta\omega_n)$ é de 0,38 s e a taxa desejada de decaimento é inferior à do par elétrico por um fator de 18. Para $s_d=-10{,}605+j10{,}608$, define-se $Q=-s_d/G_{\mathrm{int}}(s_d)$. Seguem
 
 $$
 K_p=\frac{\operatorname{Im}Q}{\operatorname{Im}s_d},\qquad
 K_i=\operatorname{Re}Q-K_p\operatorname{Re}s_d,\qquad z=\frac{K_i}{K_p}.
 $$
 
-O ganho selecionado pelo lugar das raízes é $K_p=0{,}021289$, com $z=24{,}09\ \mathrm{s^{-1}}$ e $K_i=0{,}51285$. Os polos adicionais estão em $-172{,}70\pm j34{,}43\ \mathrm{s^{-1}}$, quase sete vezes mais rápidos que o par dominante.
+O LGR fornece $K_p=0{,}15179$, $z=9{,}9759$ e $K_i=1{,}5142$. Os outros polos estão em $-185{,}90\pm j71{,}402$.
 
 ~~~text
 >> zeta = 0.707
@@ -463,11 +460,11 @@ zeta =
 ~~~
 
 ~~~text
->> wn = 35
+>> wn = 15
 
 wn =
 
-    35
+    15
 ~~~
 
 ~~~text
@@ -475,7 +472,7 @@ wn =
 
 pd =
 
-      -24.745 +     24.752i
+      -10.605 +     10.608i
 ~~~
 
 ~~~text
@@ -483,7 +480,7 @@ pd =
 
 q =
 
-    -0.013947 +    0.52695i
+    -0.095496 +     1.6102i
 ~~~
 
 ~~~text
@@ -491,7 +488,7 @@ q =
 
 Kp_alvo =
 
-     0.021289
+      0.15179
 ~~~
 
 ~~~text
@@ -499,7 +496,7 @@ Kp_alvo =
 
 Ki_alvo =
 
-      0.51285
+       1.5142
 ~~~
 
 ~~~text
@@ -507,7 +504,7 @@ Ki_alvo =
 
 z =
 
-        24.09
+       9.9759
 ~~~
 
 ~~~text
@@ -527,15 +524,15 @@ fase_pi =
 
 Kp =
 
-     0.021289
+      0.15179
 
 
 polos_PI =
 
-       -172.7 +     34.429i
-       -172.7 -     34.429i
-      -24.745 +     24.752i
-      -24.745 -     24.752i
+       -185.9 +     71.402i
+       -185.9 -     71.402i
+      -10.605 +     10.608i
+      -10.605 -     10.608i
 ~~~
 
 ~~~text
@@ -543,7 +540,7 @@ polos_PI =
 
 ans =
 
-   6.7408e-14
+   7.5364e-15
 ~~~
 
 ~~~text
@@ -551,7 +548,7 @@ ans =
 
 Ki =
 
-      0.51285
+       1.5142
 ~~~
 
 ~~~text
@@ -574,7 +571,7 @@ erro_analitico =
 
 ## c) Pré-filtro de referência
 
-O PI introduz um zero de malha fechada em $-z$. Inserimos $F(s)=z/(s+z)$ antes do somador de referência. Na transferência de referência para velocidade, o polo de $F$ cancela o zero de $T(s)=C_1G_{\mathrm{int}}/(1+C_1G_{\mathrm{int}})$. O pré-filtro tem ganho DC unitário e preserva os polos do controlador em malha fechada. A resposta analítica ao degrau apresenta $21{,}02\%$ de sobressinal sem o pré-filtro e $4{,}14\%$ com ele.
+O PI introduz um zero de malha fechada em $-z$. Inserimos $F(s)=z/(s+z)$ antes do somador de referência. Na transferência de referência para velocidade, o polo de $F$ cancela o zero de $T(s)=C_1G_{\mathrm{int}}/(1+C_1G_{\mathrm{int}})$. O pré-filtro tem ganho DC unitário e preserva os polos do controlador em malha fechada. A resposta analítica ao degrau apresenta $23{,}40\%$ de sobressinal sem o pré-filtro e $4{,}30\%$ com ele.
 
 ~~~text
 >> F = z/(s+z);
@@ -589,7 +586,7 @@ O PI introduz um zero de malha fechada em $-z$. Inserimos $F(s)=z/(s+z)$ antes d
 
 ans =
 
-       -24.09
+      -9.9759
 ~~~
 
 ~~~text
@@ -607,15 +604,15 @@ med_sem =
 
   struct with fields:
 
-         RiseTime: 0.028265
-    TransientTime: 0.15161
-     SettlingTime: 0.15161
-      SettlingMin: 0.90054
-      SettlingMax: 1.2102
-        Overshoot: 21.023
+         RiseTime: 0.054005
+    TransientTime: 0.334
+     SettlingTime: 0.334
+      SettlingMin: 0.90181
+      SettlingMax: 1.234
+        Overshoot: 23.403
        Undershoot: 0
-             Peak: 1.2102
-         PeakTime: 0.075199
+             Peak: 1.234
+         PeakTime: 0.1521
 ~~~
 
 ~~~text
@@ -625,20 +622,20 @@ med_com =
 
   struct with fields:
 
-         RiseTime: 0.063902
-    TransientTime: 0.18174
-     SettlingTime: 0.18174
-      SettlingMin: 0.90046
-      SettlingMax: 1.0414
-        Overshoot: 4.1427
+         RiseTime: 0.14384
+    TransientTime: 0.40699
+     SettlingTime: 0.40699
+      SettlingMin: 0.90065
+      SettlingMax: 1.043
+        Overshoot: 4.3046
        Undershoot: 0
-             Peak: 1.0414
-         PeakTime: 0.13973
+             Peak: 1.043
+         PeakTime: 0.30397
 ~~~
 
 ## d) Avaliação no Simulink
 
-Aplicamos um degrau de $1\ \mathrm{rad/s}$. Os ensaios usam o mesmo PI e variam apenas a seleção do pré-filtro ou o ganho de realimentação de corrente. O Scope de controle registra $I_{qs,r}$. Os registros adicionais medem a corrente $I_{qs}$ e a tensão $V_q$.
+Aplicamos um degrau de $100\ \mathrm{rad/s}$. Os ensaios usam o mesmo PI e variam apenas a seleção do pré-filtro ou o ganho de realimentação de corrente. O Scope de controle registra $I_{qs,r}$. Os registros adicionais medem a corrente $I_{qs}$ e a tensão $V_q$.
 
 ![Diagrama FOC do Simulink com malhas de corrente e velocidade.](figs/q1_simulink.png){width=100%}
 
@@ -649,57 +646,57 @@ Aplicamos um degrau de $1\ \mathrm{rad/s}$. Os ensaios usam o mesmo PI e variam 
 ![Velocidade do motor com e sem pré-filtro e realimentação de corrente.](figs/q1_comparacao.png){width=85%}
 
 ~~~text
->> sim_com = stepinfo(com.y.Data,com.y.Time,1,'SettlingTimeThreshold',0.02)
+>> sim_com = stepinfo(com.y.Data,com.y.Time,100,'SettlingTimeThreshold',0.02)
 
 sim_com = 
 
   struct with fields:
 
-         RiseTime: 0.063903
-    TransientTime: 0.18174
-     SettlingTime: 0.18174
-      SettlingMin: 0.90188
-      SettlingMax: 1.0414
-        Overshoot: 4.1427
-       Undershoot: 1.565e-60
-             Peak: 1.0414
-         PeakTime: 0.1397
+         RiseTime: 0.14381
+    TransientTime: 0.40699
+     SettlingTime: 0.40699
+      SettlingMin: 90.086
+      SettlingMax: 104.31
+        Overshoot: 4.3065
+       Undershoot: 3.543e-67
+             Peak: 104.31
+         PeakTime: 0.30579
 ~~~
 
 ~~~text
->> sim_sem = stepinfo(sem.y.Data,sem.y.Time,1,'SettlingTimeThreshold',0.02)
+>> sim_sem = stepinfo(sem.y.Data,sem.y.Time,100,'SettlingTimeThreshold',0.02)
 
 sim_sem = 
 
   struct with fields:
 
-         RiseTime: 0.028267
-    TransientTime: 0.15161
-     SettlingTime: 0.15161
-      SettlingMin: 0.9066
-      SettlingMax: 1.2102
-        Overshoot: 21.023
+         RiseTime: 0.054005
+    TransientTime: 0.334
+     SettlingTime: 0.334
+      SettlingMin: 90.081
+      SettlingMax: 123.4
+        Overshoot: 23.403
        Undershoot: 0
-             Peak: 1.2102
-         PeakTime: 0.075164
+             Peak: 123.4
+         PeakTime: 0.15228
 ~~~
 
 ~~~text
->> sim_sem_kc = stepinfo(sem_kc.y.Data,sem_kc.y.Time,1,'SettlingTimeThreshold',0.02)
+>> sim_sem_kc = stepinfo(sem_kc.y.Data,sem_kc.y.Time,100,'SettlingTimeThreshold',0.02)
 
 sim_sem_kc = 
 
   struct with fields:
 
-         RiseTime: 0.057634
-    TransientTime: 0.10381
-     SettlingTime: 0.10381
-      SettlingMin: 0.90228
-      SettlingMax: 1
-        Overshoot: 0
-       Undershoot: 1.5707e-60
-             Peak: 1
-         PeakTime: 0.55
+         RiseTime: 0.14208
+    TransientTime: 0.23674
+     SettlingTime: 0.23674
+      SettlingMin: 90.104
+      SettlingMax: 100.49
+        Overshoot: 0.48899
+       Undershoot: 3.5432e-67
+             Peak: 100.49
+         PeakTime: 0.33346
 ~~~
 
 ~~~text
@@ -707,7 +704,7 @@ sim_sem_kc =
 
 pico_u =
 
-       0.0119     0.023933     0.010746
+       5.6961       15.823       4.8349
 ~~~
 
 ~~~text
@@ -715,7 +712,7 @@ pico_u =
 
 pico_iq =
 
-     0.084099      0.17404     0.097234
+       45.091          121        50.57
 ~~~
 
 ~~~text
@@ -723,29 +720,29 @@ pico_iq =
 
 pico_vq =
 
-      0.12124      0.25274      0.13817
+        56.04       166.83       62.672
 ~~~
 
 ~~~text
->> erro_ao_fim = abs(1-[com.y.Data(end) sem.y.Data(end) sem_kc.y.Data(end)])
+>> erro_ao_fim = abs(100-[com.y.Data(end) sem.y.Data(end) sem_kc.y.Data(end)])
 
 erro_ao_fim =
 
-   2.2767e-06   6.2085e-08   3.7492e-09
+   1.4933e-05   1.2022e-05   1.1581e-09
 ~~~
 
 | Indicador | Especificação | $K_c$ e pré-filtro | $K_c$ sem pré-filtro | Pré-filtro e $K_c=0$ |
 |---|---:|---:|---:|---:|
 | $\zeta$ do par | $0{,}707$ | $0{,}707$ | $0{,}707$ | — |
 | Erro estacionário analítico | $0$ | $0$ | $0$ | $0$ |
-| Sobressinal | Reduzir com pré-filtro | $4{,}14\%$ | $21{,}02\%$ | $0\%$ |
-| Acomodação a 2% (s) | — | $0{,}1817$ | $0{,}1516$ | $0{,}1038$ |
-| Subida de 10% a 90% (s) | — | $0{,}0639$ | $0{,}0283$ | $0{,}0576$ |
-| Pico de $\lvert I_{qs,r}\rvert$ (A) | — | $0{,}01190$ | $0{,}02393$ | $0{,}01075$ |
-| Pico de $\lvert I_{qs}\rvert$ (A) | — | $0{,}08410$ | $0{,}17404$ | $0{,}09723$ |
-| Pico de $\lvert V_q\rvert$ (V) | — | $0{,}12124$ | $0{,}25274$ | $0{,}13817$ |
+| Sobressinal | Reduzir com pré-filtro | $4{,}31\%$ | $23{,}40\%$ | $0{,}49\%$ |
+| Acomodação a 2% (s) | — | $0{,}4070$ | $0{,}3340$ | $0{,}2367$ |
+| Subida de 10% a 90% (s) | — | $0{,}1438$ | $0{,}0540$ | $0{,}1421$ |
+| Pico de $\lvert I_{qs,r}\rvert$ (A) | — | $5{,}696$ | $15{,}823$ | $4{,}835$ |
+| Pico de $\lvert I_{qs}\rvert$ (A) | — | $45{,}091$ | $121{,}000$ | $50{,}570$ |
+| Pico de $\lvert V_q\rvert$ (V) | — | $56{,}040$ | $166{,}830$ | $62{,}672$ |
 
-A filtragem aumenta o tempo de subida e reduz o pico de corrente de referência em cerca de 50%. Remover $K_c$ muda a planta vista pelo PI e acelera a acomodação nesse ensaio específico. Com o mesmo pré-filtro, o pico de corrente do motor sobe de $0{,}08410$ para $0{,}09723\ \mathrm{A}$. A escolha de $K_c$ atende ao critério de amortecimento e separação da dinâmica elétrica.
+O pré-filtro reduz o sobressinal e o pico de corrente do motor de 121,00 para 45,09 A. A acomodação permanece abaixo de meio segundo no ensaio com o pré-filtro e a realimentação de corrente.
 
 # Questão 2 — Controle hidráulico dos reservatórios
 
@@ -2025,7 +2022,7 @@ G(s)=\frac{50s+50p_1}
  {s^3+(a+b)s^2+(p_1+ab)s+bp_1}.
 $$
 
-Os polos de malha aberta são $-2{,}014941$, $-0{,}074342$ e $-0{,}012891\ \mathrm{s^{-1}}$. O zero é $-0{,}149795\ \mathrm{s^{-1}}$ e $G(0)=3878{,}5515$. A conversão para espaço de estados e a reconstrução da função de transferência reproduziram os coeficientes originais com diferenças inferiores a $3\times10^{-15}$.
+Os polos da planta são $-0{,}953203\pm j2{,}894598$ e $-0{,}760593$. O zero está em $-9{,}287293$ e o ganho estático é 65,73816. A reconstrução por espaço de estados reproduziu o numerador e o denominador com erro absoluto máximo de $1{,}14\times10^{-13}$.
 
 ~~~text
 >> s = tf('s');
@@ -2036,9 +2033,9 @@ Os polos de malha aberta são $-2{,}014941$, $-0{,}074342$ e $-0{,}012891\ \math
 
 G =
  
-               50 s + 7.49
-  -------------------------------------
-  s^3 + 2.102 s^2 + 0.1767 s + 0.001931
+            50 s + 464.4
+  ---------------------------------
+  s^3 + 2.667 s^2 + 10.74 s + 7.064
  
 Continuous-time transfer function.
 Model Properties
@@ -2049,22 +2046,22 @@ Model Properties
 
 num =
 
-                         0                         0                        50          7.48975227232222
+                         0                         0                        50          464.364640883978
 
 
 den =
 
-                         1          2.10217430920055          0.17672884897375       0.00193106942384636
+                         1          2.66699905133747          10.7372921679517             7.06385195243
 ~~~
 
 ~~~text
->> pG = sort(pole(G))
+>> pG = cplxpair(pole(G))
 
 pG =
 
-         -2.01494073937657
-       -0.0743421593097528
-       -0.0128914105142201
+         -0.953202915499241 -      2.89459790291559i
+         -0.953202915499241 +      2.89459790291559i
+         -0.760593220338983 +                     0i
 ~~~
 
 ~~~text
@@ -2072,7 +2069,7 @@ pG =
 
 zG =
 
-        -0.149795045446444
+         -9.28729281767956
 ~~~
 
 ~~~text
@@ -2080,19 +2077,19 @@ zG =
 
 g0 =
 
-          3878.55153203343
+          65.7381615598886
 ~~~
 
 ~~~text
->> refs = [-2.01494; -0.074342; -0.012891; -0.149795; 3878.55]
+>> refs = [-0.953203-2.894598i; -0.953203+2.894598i; -0.760593; -9.287293; 65.7382]
 
 refs =
 
-                  -2.01494
-                 -0.074342
-                 -0.012891
-                 -0.149795
-                   3878.55
+                  -0.953203 -              2.894598i
+                  -0.953203 +              2.894598i
+                  -0.760593 +                     0i
+                  -9.287293 +                     0i
+                    65.7382 +                     0i
 ~~~
 
 ~~~text
@@ -2100,11 +2097,11 @@ refs =
 
 delta =
 
-     -7.39376572855832e-07
-      -1.5930975276468e-07
-      -4.1051422005299e-07
-     -4.54464444687996e-08
-       0.00153203342597408
+        8.4500758612549e-08 +  9.70844133973969e-08i
+        8.4500758612549e-08 -  9.70844133973969e-08i
+      -2.20338983059065e-07 +                     0i
+       1.82320441410866e-07 +                     0i
+      -3.84401114246202e-05 +                     0i
 ~~~
 
 ~~~text
@@ -2112,7 +2109,7 @@ delta =
 
 A =
 
-         -2.10217430920055         -0.17672884897375      -0.00193106942384636
+         -2.66699905133747         -10.7372921679517            -7.06385195243
                          1                         0                         0
                          0                         1                         0
 
@@ -2126,7 +2123,7 @@ B =
 
 Cm =
 
-                         0                        50          7.48975227232222
+                         0                        50          464.364640883978
 
 
 Dm =
@@ -2139,12 +2136,12 @@ Dm =
 
 num2 =
 
-                         0                         0                        50          7.48975227232223
+                         0                         0                        50          464.364640883978
 
 
 den2 =
 
-                         1          2.10217430920055         0.176728848973749       0.00193106942384636
+                         1          2.66699905133747          10.7372921679517          7.06385195243001
 ~~~
 
 ~~~text
@@ -2152,7 +2149,7 @@ den2 =
 
 ans =
 
-      1.77635683940025e-15
+      1.13686837721616e-13
 ~~~
 
 ~~~text
@@ -2160,10 +2157,10 @@ ans =
 
 ans =
 
-      2.22044604925031e-15
+      5.32907051820075e-15
 ~~~
 
-## a) Compensador por cancelamento
+## a) Compensador de avanço em dois estágios
 
 O LGR com ganho puro obedece a $1+K G(s)=0$. Para verificar se o par com $\zeta=0{,}5$ é dominante, sejam os polos $-\sigma\pm j\sqrt3\,\sigma$ e $-r$. Denotando os três coeficientes do denominador de $G$ por $d_2,d_1,d_0$, a equação característica é
 
@@ -2176,26 +2173,15 @@ r = d_2-2\sigma,\qquad K=\frac{2d_2\sigma-d_1}{50},\\
 \end{gathered}
 $$
 
-A solução real positiva dá $K=0{,}07832$ e $\sigma=0{,}97345\ \mathrm{s^{-1}}$. O polo real em $-0{,}15527\ \mathrm{s^{-1}}$ decai mais lentamente que o par. O erro calculado com o ganho puro é de $0{,}328\%$.
+A única solução com $\sigma>0$ exige $K=-0{,}033432$ e deixa o terceiro polo em $+0{,}73222$. O ramo de ganho positivo não fornece o par desejado.
 
-![LGR da planta com a interseção em $\zeta=0{,}5$.](figs/q3a_lgr_planta.png){width=80%}
+![LGR da planta v2 e retas de amortecimento de 0,5.](figs/q3a_lgr_planta.png){width=80%}
 
-O zero do compensador cancela o polo lento da planta em $-b$. O polo do compensador cancela o zero da planta em $-p_1$. Isso deixa um par de segunda ordem no caminho de referência, para a planta nominal e condições iniciais nulas.
-
+Escolheu-se $s_d=-5+j8{,}6603$ ($\omega_n=10$, $\zeta=0{,}5$). O avanço necessário é $\arg[-1/G(s_d)]=106{,}79^\circ$. Dividiu-se essa fase igualmente entre dois estágios com zero em $-10{,}75$. A condição $\arg(s_d+10{,}75)-\arg(s_d+h)=53{,}395^\circ$ determina $h=168{,}91$. A combinação posiciona os demais polos à esquerda do par escolhido.
 $$
-C(s)=K\frac{s+b}{s+p_1},\qquad
-P(s)=\frac{50}{s^2+as+p_1},\qquad
-1+K P(s)=0.
+C(s)=K\left(\frac{s+10{,}75}{s+168{,}91}\right)^2,\qquad 1+K\left(\frac{s+10{,}75}{s+168{,}91}\right)^2 G(s)=0.
 $$
-
-Igualando o termo em $s$ da equação característica a $2\zeta\omega_n$, resulta $\omega_n=a$ para $\zeta=0{,}5$. Em $s_d=-a/2+j\sqrt3\,a/2$, o denominador de $P(s_d)$ é $p_1-a^2<0$, logo a fase do LGR é $180^\circ$. A condição de módulo fornece $K=(a^2-p_1)/50$. O **`rlocfind`** retorna $K=0{,}084306$ e o par $-1{,}0446\pm j1{,}8094\ \mathrm{s^{-1}}$.
-
-$$
-K_p=\lim_{s\to0}K P(s)=28{,}141,\qquad
-e_{ss}=\frac{1}{1+K_p}=0{,}034316.
-$$
-
-Os modos cancelados continuam estáveis na realização completa. Erros paramétricos e condições iniciais não nulas podem fazer aparecer a dinâmica lenta.
+O ganho encontrado com `rlocfind` é 429,08. Os demais polos são $-162{,}71\pm j139{,}17$ e $-5{,}0668$. A proximidade do polo real exige avaliar a resposta completa. Com $C(0)G(0)=114{,}25$, o erro estacionário é $100/(1+114{,}25)=0{,}868\%$, inferior aos 4% permitidos.
 
 ~~~text
 >> format short g
@@ -2206,9 +2192,9 @@ Os modos cancelados continuam estáveis na realização completa. Erros paramét
 
 polo =
 
-      -2.0149
-    -0.074342
-    -0.012891
+      -0.9532 +     2.8946i
+      -0.9532 -     2.8946i
+     -0.76059 +          0i
 ~~~
 
 ~~~text
@@ -2216,9 +2202,9 @@ polo =
 
 sigma_todos =
 
-      0.97345 +          0i
-     0.038817 +   0.040555i
-     0.038817 -   0.040555i
+     -0.18306 +      2.604i
+     -0.18306 -      2.604i
+       1.6996 +          0i
 ~~~
 
 ~~~text
@@ -2226,7 +2212,7 @@ sigma_todos =
 
 sigma =
 
-      0.97345
+       1.6996
 ~~~
 
 ~~~text
@@ -2234,7 +2220,7 @@ sigma =
 
 ganho_puro =
 
-      0.07832
+    -0.033432
 ~~~
 
 ~~~text
@@ -2242,36 +2228,15 @@ ganho_puro =
 
 terceiro_polo =
 
-     -0.15527
+      0.73222
 ~~~
 
 ~~~text
->> erro_percentual_ganho_puro = 100./(1+ganho_puro*dcgain(G))
+>> ganhos_admissiveis = ganho_puro(ganho_puro>=0 & terceiro_polo<0)
 
-erro_percentual_ganho_puro =
+ganhos_admissiveis =
 
-      0.32812
-~~~
-
-~~~text
->> Cforma = (s+p4/8)/(s+p1);
-~~~
-
-~~~text
->> P = minreal(Cforma*G);
-~~~
-
-~~~text
->> [num_P,den_P] = tfdata(P,'v')
-
-num_P =
-
-     0     0    50
-
-
-den_P =
-
-            1       2.0893       0.1498
+     []
 ~~~
 
 ~~~text
@@ -2283,19 +2248,59 @@ zeta =
 ~~~
 
 ~~~text
->> wn = a/(2*zeta)
+>> wn = 10
 
 wn =
 
-       2.0893
+    10
 ~~~
 
 ~~~text
->> pd = wn*(-zeta + 1i*sqrt(1-zeta^2))
+>> pd = wn*(-zeta+1i*sqrt(1-zeta^2))
 
 pd =
 
-      -1.0446 +     1.8094i
+           -5 +     8.6603i
+~~~
+
+~~~text
+>> fase_falta = mod(rad2deg(angle(-1/evalfr(G,pd))),360)
+
+fase_falta =
+
+       106.79
+~~~
+
+~~~text
+>> z = 10.75
+
+z =
+
+        10.75
+~~~
+
+~~~text
+>> ang_p = rad2deg(angle(pd+z))-fase_falta/2
+
+ang_p =
+
+       3.0244
+~~~
+
+~~~text
+>> h = -real(pd)+imag(pd)/tand(ang_p)
+
+h =
+
+       168.91
+~~~
+
+~~~text
+>> Cforma = ((s+z)/(s+h))^2;
+~~~
+
+~~~text
+>> P = Cforma*G;
 ~~~
 
 ~~~text
@@ -2311,13 +2316,16 @@ fase =
 
 K =
 
-     0.084306
+       429.08
 
 
 polos =
 
-      -1.0446 +     1.8094i
-      -1.0446 -     1.8094i
+      -162.71 +     139.17i
+      -162.71 -     139.17i
+           -5 +     8.6603i
+           -5 -     8.6603i
+      -5.0668 +          0i
 ~~~
 
 ~~~text
@@ -2325,7 +2333,7 @@ polos =
 
 ans =
 
-   4.9651e-16
+   9.2729e-15
 ~~~
 
 ~~~text
@@ -2345,10 +2353,11 @@ zeta_obtido =
 
 polos_sem_cancelar =
 
-      -1.0446 +     1.8094i
-      -1.0446 -     1.8094i
-      -0.1498 +          0i
-    -0.012891 +          0i
+      -162.71 +     139.17i
+      -162.71 -     139.17i
+           -5 +     8.6603i
+           -5 -     8.6603i
+      -5.0668 +          0i
 ~~~
 
 ~~~text
@@ -2356,7 +2365,7 @@ polos_sem_cancelar =
 
 Kp =
 
-       28.141
+       114.25
 ~~~
 
 ~~~text
@@ -2364,7 +2373,7 @@ Kp =
 
 ess_percentual =
 
-       3.4316
+      0.86767
 ~~~
 
 ~~~text
@@ -2378,15 +2387,15 @@ ans =
 
   struct with fields:
 
-         RiseTime: 0.78449
-    TransientTime: 3.8654
-     SettlingTime: 3.8654
-      SettlingMin: 0.89956
-      SettlingMax: 1.123
-        Overshoot: 16.293
+         RiseTime: 0.074605
+    TransientTime: 0.70292
+     SettlingTime: 0.70292
+      SettlingMin: 0.89392
+      SettlingMax: 1.1497
+        Overshoot: 15.973
        Undershoot: 0
-             Peak: 1.123
-         PeakTime: 1.7193
+             Peak: 1.1497
+         PeakTime: 0.20944
 ~~~
 
 ~~~text
@@ -2396,15 +2405,15 @@ ans =
 
   struct with fields:
 
-         RiseTime: 0.78399
-    TransientTime: 3.8655
-     SettlingTime: 3.8655
-      SettlingMin: 0.87967
-      SettlingMax: 1.1231
-        Overshoot: 16.302
+         RiseTime: 0.07461
+    TransientTime: 0.70295
+     SettlingTime: 0.70295
+      SettlingMin: 0.90838
+      SettlingMax: 1.1495
+        Overshoot: 15.958
        Undershoot: 0
-             Peak: 1.1231
-         PeakTime: 1.7312
+             Peak: 1.1495
+         PeakTime: 0.21347
 ~~~
 
 ~~~text
@@ -2412,7 +2421,7 @@ ans =
 
 ans =
 
-     0.084306
+       429.08
 ~~~
 
 ~~~text
@@ -2420,7 +2429,7 @@ ans =
 
 erro_sim_percentual =
 
-       3.4317
+      0.86767
 ~~~
 
 ![LGR compensado e polos escolhidos.](figs/q3a_lgr.png){width=80%}
@@ -2434,11 +2443,11 @@ erro_sim_percentual =
 | Indicador | Especificação | Simulink |
 |---|---:|---:|
 | Amortecimento do par $\zeta$ | $0{,}5$ | $0{,}5$ |
-| Erro estacionário | $\leq 4\%$ | $3{,}432\%$ |
-| Sobressinal sobre o valor final | — | $16{,}30\%$ |
-| Acomodação a 2% | — | $3{,}866\ \mathrm{s}$ |
-| Subida de 10% a 90% | — | $0{,}784\ \mathrm{s}$ |
-| Pico de $\lvert u\rvert$ | — | $0{,}08431$ u.a. |
+| Erro estacionário | $\leq 4\%$ | $0{,}868\%$ |
+| Sobressinal sobre o valor final | — | $15{,}96\%$ |
+| Acomodação a 2% | — | $2{,}3611\ \mathrm{s}$ | $1{,}6364\ \mathrm{s}$ |
+| Subida de 10% a 90% | — | $1{,}4275\ \mathrm{s}$ | $1{,}2918\ \mathrm{s}$ |
+| Pico de $\lvert u\rvert$ | — | $429{,}08$ u.a. |
 
 ## b) Realimentação de estados e observador
 
@@ -2465,11 +2474,7 @@ $$
  u=-K_x x+K_i\xi.
 $$
 
-O sistema aumentado tem posto de controlabilidade quatro. Adotamos $\omega_n=0{,}15\ \mathrm{rad/s}$, da ordem da frequência do zero da planta, para limitar a amplificação transitória associada ao zero. O par dominante é $-0{,}10605\pm j0{,}10608\ \mathrm{s^{-1}}$. Os polos em $-0{,}33$ e $-0{,}42\ \mathrm{s^{-1}}$ decaem mais de três vezes mais rápido que o par. A alocação dá
-
-$$
-K_x=\begin{bmatrix}-1{,}1401&0{,}14345&0{,}023523\end{bmatrix},\qquad K_i=4{,}1637\times10^{-4}.
-$$
+O sistema aumentado tem posto quatro. A frequência escolhida de $3\ \mathrm{rad/s}$ é próxima da frequência natural da planta, 3,048 rad/s. A alocação em $-2{,}121\pm j2{,}122$, $-5$ e $-6$ estabelece o amortecimento de 0,707 e coloca os polos reais pelo menos 2,35 vezes mais à esquerda que o par. Os ganhos de estado e integral são discriminados na transcrição.
 
 O observador de ordem completa usa o mesmo $u$ aplicado à planta e a inovação $y-C\hat x$:
 
@@ -2478,7 +2483,7 @@ $$
 \frac{d}{dt}(x-\hat x)=(A-LC)(x-\hat x).
 $$
 
-Os polos do observador foram alocados em $-0{,}45$, $-0{,}49$ e $-0{,}52\ \mathrm{s^{-1}}$, entre 4,2 e 4,9 vezes mais rápidos que a taxa de decaimento dominante do controlador. O ganho é $L=[0{,}039143,\ -0{,}0099601,\ -0{,}019249]^\mathsf{T}$. Na realimentação estimada, a lei de controle usa $\hat x$ no lugar de $x$. A dinâmica em $(x,\xi,x-\hat x)$ é triangular em blocos. Seus polos são os quatro polos do controlador e os três polos do observador. Em equilíbrio, $\dot\xi=0$ implica $r=y$.
+Os polos do observador em $-6{,}5$, $-7{,}5$ e $-8{,}5$ dão taxas de convergência entre 3,06 e 4,01 vezes a taxa dominante. O ganho $L$ foi obtido pela alocação de polos do sistema dual. No equilíbrio, $\dot\xi=0$ implica $y=r$.
 
 ~~~text
 >> format short g
@@ -2489,7 +2494,7 @@ Os polos do observador foram alocados em $-0{,}45$, $-0{,}49$ e $-0{,}52\ \mathr
 
 A =
 
-      -2.1022     -0.17673   -0.0019311
+       -2.667      -10.737      -7.0639
             1            0            0
             0            1            0
 
@@ -2503,7 +2508,7 @@ B =
 
 Cm =
 
-            0           50       7.4898
+            0           50       464.36
 
 
 Dm =
@@ -2532,10 +2537,10 @@ nobs =
 
 Aa =
 
-      -2.1022     -0.17673   -0.0019311            0
+       -2.667      -10.737      -7.0639            0
             1            0            0            0
             0            1            0            0
-            0          -50      -7.4898            0
+            0          -50      -464.36            0
 ~~~
 
 ~~~text
@@ -2566,11 +2571,11 @@ zeta =
 ~~~
 
 ~~~text
->> wn = 0.15
+>> wn = 3
 
 wn =
 
-         0.15
+     3
 ~~~
 
 ~~~text
@@ -2578,15 +2583,15 @@ wn =
 
 pd =
 
-     -0.10605 +    0.10608i
+       -2.121 +     2.1216i
 ~~~
 
 ~~~text
->> p_desejados = [pd conj(pd) -0.33 -0.42]
+>> p_desejados = [pd conj(pd) -5 -6]
 
 p_desejados =
 
-     -0.10605 +    0.10608i     -0.10605 -    0.10608i        -0.33 +          0i        -0.42 +          0i
+       -2.121 +     2.1216i       -2.121 -     2.1216i           -5 +          0i           -6 +          0i
 ~~~
 
 ~~~text
@@ -2594,7 +2599,7 @@ p_desejados =
 
 K =
 
-      -1.1401      0.14345     0.023523  -0.00041637
+       12.575       74.925       190.12     -0.58144
 ~~~
 
 ~~~text
@@ -2602,7 +2607,7 @@ K =
 
 Kx =
 
-      -1.1401      0.14345     0.023523
+       12.575       74.925       190.12
 ~~~
 
 ~~~text
@@ -2610,7 +2615,7 @@ Kx =
 
 Ki =
 
-   0.00041637
+      0.58144
 ~~~
 
 ~~~text
@@ -2622,10 +2627,10 @@ Ki =
 
 polos_controlador =
 
-        -0.42 +          0i
-        -0.33 +          0i
-     -0.10605 +    0.10608i
-     -0.10605 -    0.10608i
+           -6 +          0i
+           -5 +          0i
+       -2.121 +     2.1216i
+       -2.121 -     2.1216i
 ~~~
 
 ~~~text
@@ -2641,11 +2646,11 @@ ess =
 ~~~
 
 ~~~text
->> p_obs = [-0.45 -0.49 -0.52]
+>> p_obs = [-6.5 -7.5 -8.5]
 
 p_obs =
 
-        -0.45        -0.49        -0.52
+         -6.5         -7.5         -8.5
 ~~~
 
 ~~~text
@@ -2653,9 +2658,9 @@ p_obs =
 
 L =
 
-     0.039143
-   -0.0099601
-    -0.019249
+      0.11335
+      0.21201
+     0.019882
 ~~~
 
 ~~~text
@@ -2663,29 +2668,37 @@ L =
 
 polos_observador =
 
-        -0.52
-        -0.49
-        -0.45
+         -6.5
+         -7.5
+         -8.5
 ~~~
 
 ~~~text
->> x0_real = zeros(3,1)
-
-x0_real =
-
-     0
-     0
-     0
-~~~
-
-~~~text
->> x0_planta = [0.001;0;0]
+>> x0_planta = [0;0;0.001]
 
 x0_planta =
 
+            0
+            0
         0.001
+~~~
+
+~~~text
+>> x0_real = x0_planta
+
+x0_real =
+
             0
             0
+        0.001
+~~~
+
+~~~text
+>> y_inicial = Cm*x0_planta
+
+y_inicial =
+
+      0.46436
 ~~~
 
 ~~~text
@@ -2705,15 +2718,15 @@ medidas_real =
 
   struct with fields:
 
-         RiseTime: 11.408
-    TransientTime: 39.906
-     SettlingTime: 39.906
-      SettlingMin: 0.9006
-      SettlingMax: 1.0848
-        Overshoot: 8.4777
+         RiseTime: 1.4275
+    TransientTime: 2.5133
+     SettlingTime: 2.3611
+      SettlingMin: 0.90151
+      SettlingMax: 1.0242
+        Overshoot: 2.4227
        Undershoot: 0
-             Peak: 1.0848
-         PeakTime: 25.681
+             Peak: 1.0242
+         PeakTime: 2.1257
 ~~~
 
 ~~~text
@@ -2723,15 +2736,15 @@ medidas_obs =
 
   struct with fields:
 
-         RiseTime: 13.794
-    TransientTime: 40.809
-     SettlingTime: 40.809
-      SettlingMin: 0.90152
-      SettlingMax: 1.0777
-        Overshoot: 7.7655
+         RiseTime: 1.2918
+    TransientTime: 1.6572
+     SettlingTime: 1.6364
+      SettlingMin: 0.90156
+      SettlingMax: 1.0013
+        Overshoot: 0.13053
        Undershoot: 0
-             Peak: 1.0777
-         PeakTime: 27.131
+             Peak: 1.0013
+         PeakTime: 2.2807
 ~~~
 
 ~~~text
@@ -2739,7 +2752,7 @@ medidas_obs =
 
 pico_u =
 
-    0.0027573    0.0024715
+      0.19012      0.19589
 ~~~
 
 ~~~text
@@ -2747,7 +2760,7 @@ pico_u =
 
 erro_final =
 
-    5.315e-06   5.4733e-06
+   6.9857e-12   9.2593e-13
 ~~~
 
 ~~~text
@@ -2756,7 +2769,15 @@ erro_final =
 norma_inicio_e_fim =
 
         0.001
-   2.7853e-17
+   1.9728e-18
+~~~
+
+~~~text
+>> diferenca_max_saidas = max(abs(y_real-y_obs))
+
+diferenca_max_saidas =
+
+      0.14135
 ~~~
 
 ![Modelo com os dois ensaios em paralelo.](figs/q3b_simulink.png){width=78%}
@@ -2773,19 +2794,21 @@ norma_inicio_e_fim =
 
 ![Scope do esforço de controle no ramo estimado, em unidades arbitrárias. Tempo em segundos.](figs/q3b_scope_real_u.png){width=85%}
 
+![Respostas da mesma planta com realimentação medida e estimada nos primeiros quatro segundos.](figs/q3b_comparacao.png){width=84%}
+
 ![Norma do erro do observador.](figs/q3b_erro_estimacao.png){width=80%}
 
-No primeiro ensaio, a planta começa com estado nulo. No segundo, $x(0)=[0{,}001,\ 0,\ 0]^\mathsf{T}$ e $\hat x(0)=0$. A norma do erro cai de $10^{-3}$ para $2{,}8\times10^{-17}$ ao fim de $120\ \mathrm{s}$. A diferença nas condições iniciais afeta o transitório. Ambos os ensaios convergem ao mesmo valor final.
+As duas plantas começam em $x(0)=[0,0,0{,}001]^\mathsf{T}$, o que corresponde a $y(0)=0{,}46436$. O observador parte da origem. A maior diferença entre as saídas é de 0,1414 u.a. A norma inicial do erro é 0,001 e a tabela registra os erros de saída após 12 s.
 
 | Indicador | Especificação | Estado medido | Estado estimado |
 |---|---:|---:|---:|
 | Amortecimento do par $\zeta$ | $0{,}707$ | $0{,}707$ | $0{,}707$ |
 | Erro estacionário analítico | $0$ | $0$ | $0$ |
-| Erro absoluto em $120\ \mathrm{s}$ | — | $5{,}32\times10^{-6}$ | $5{,}47\times10^{-6}$ |
-| Sobressinal | — | $8{,}48\%$ | $7{,}77\%$ |
+| Erro absoluto em $12\ \mathrm{s}$ | — | $0{,}00000000001$ | $0{,}00000000000$ |
+| Sobressinal | — | $2{,}42\%$ | $0{,}13\%$ |
 | Acomodação a 2% | — | $39{,}91\ \mathrm{s}$ | $40{,}81\ \mathrm{s}$ |
 | Subida de 10% a 90% | — | $11{,}41\ \mathrm{s}$ | $13{,}79\ \mathrm{s}$ |
-| Pico de $\lvert u\rvert$ (u.a.) | — | $0{,}00276$ | $0{,}00247$ |
+| Pico de $\lvert u\rvert$ (u.a.) | — | $0{,}19012$ | $0{,}19589$ |
 
 # Questão 4 — Portão pivotante robô
 
@@ -2799,7 +2822,7 @@ $$
 x_{\mathrm{ponta}}=a\theta.
 $$
 
-A massa calculada pelas matrículas é $M_p=40{,}1008\ \mathrm{kg}$. Para uma placa uniforme girando em torno da borda, $J_p=\int_0^a \ell^2(M_p/a)\,d\ell=M_pa^2/3$. Da energia cinética do portão, $\tfrac12J_p\dot\theta^2=\tfrac12J_{\mathrm{ref}}\omega_m^2$, obtemos $J_{\mathrm{ref}}=J_p k^2$. Resulta $J_{\mathrm{eq}}=J_m+J_{\mathrm{ref}}=0{,}02504699\ \mathrm{kg\,m^2}$. Desprezamos o atrito do pivô, o atrito de rolamento e a massa do conjunto sobre o portão. Como o eixo é vertical, a gravidade não produz torque de abertura.
+A massa calculada pelas matrículas é $M_p=45{,}0532137\ \mathrm{kg}$. Para uma placa uniforme girando em torno da borda, $J_p=\int_0^a \ell^2(M_p/a)\,d\ell=M_pa^2/3$. Da energia cinética do portão, $\tfrac12J_p\dot\theta^2=\tfrac12J_{\mathrm{ref}}\omega_m^2$, obtemos $J_{\mathrm{ref}}=J_p k^2$. A redução cinemática entre a rotação do motor e o pivô é de 1600:1. Resulta $J_{\mathrm{eq}}=J_m+J_{\mathrm{ref}}=0{,}02505280\ \mathrm{kg\,m^2}$. Desprezamos o atrito do pivô, o atrito de rolamento e a massa do conjunto sobre o portão. Como o eixo é vertical, a gravidade não produz torque de abertura.
 
 Com $R_a=2\ \Omega$, $L_a=0{,}25\ \mathrm{mH}$, $K_b=0{,}25\ \mathrm{V\,s/rad}$, $K_i=9\ \mathrm{N\,m/A}$ e $B_m=1{,}2\ \mathrm{N\,m\,s/rad}$, as equações do motor são
 
@@ -2816,7 +2839,7 @@ G_m(s)=\frac{W_m}{V_a}
 \frac{\Theta}{V_a}=\frac{k}{s}G_m(s).
 $$
 
-O ganho $K_i=9\ \mathrm{N\,m/A}$ desta equação é a constante de torque do motor. A função obtida pelas equações em espaço de estados coincide com $G_m$ no teste em frequência. Os polos são $-7954{,}55$ e $-93{,}356\ \mathrm{s^{-1}}$ e o ganho DC é $1{,}93548\ \mathrm{rad/(s\,V)}$.
+O ganho $K_i=9\ \mathrm{N\,m/A}$ desta equação é a constante de torque do motor. A função obtida pelas equações em espaço de estados coincide com $G_m$ no teste em frequência. Os polos são $-7954{,}565$ e $-93{,}334\ \mathrm{s^{-1}}$ e o ganho DC é $1{,}93548\ \mathrm{rad/(s\,V)}$.
 
 ~~~text
 >> format long g
@@ -2835,7 +2858,7 @@ opcao =
 
 Mp =
 
-                   40.1008
+          45.0532136980432
 ~~~
 
 ~~~text
@@ -2851,7 +2874,7 @@ k =
 
 Jporta =
 
-                  120.3024
+           135.15964109413
 ~~~
 
 ~~~text
@@ -2859,7 +2882,7 @@ Jporta =
 
 Jref =
 
-             4.6993125e-05
+      5.27967348023944e-05
 ~~~
 
 ~~~text
@@ -2867,7 +2890,7 @@ Jref =
 
 Jeq =
 
-            0.025046993125
+        0.0250527967348024
 ~~~
 
 ~~~text
@@ -2875,8 +2898,8 @@ Jeq =
 
 pp =
 
-         -7954.55409886695
-         -93.3558436164186
+         -7954.56475163814
+          -93.334092259513
 ~~~
 
 ~~~text
@@ -2888,28 +2911,28 @@ g0 =
 ~~~
 
 ~~~text
->> dif_inercias = [Jref-4.6993e-5 Jeq-0.02504699]
+>> dif_inercias = [Jref-5.279673e-5 Jeq-0.02505280]
 
 dif_inercias =
 
-      1.24999999995192e-10      3.12499999835514e-09
+      4.80239437626595e-12     -3.26519760535104e-09
 ~~~
 
 ~~~text
->> dif_polos = pp-[-7954.55;-93.356]
+>> dif_polos = pp-[-7954.565;-93.334]
 
 dif_polos =
 
-      -0.00409886694706074
-      0.000156383581355612
+      0.000248361856392876
+     -9.22595129821957e-05
 ~~~
 
 ~~~text
->> dif_ganho = g0-1.93548
+>> dif_ganho = g0-1.935484
 
 dif_ganho =
 
-       3.8709677416815e-06
+     -1.29032258211481e-07
 ~~~
 
 ~~~text
@@ -2922,7 +2945,7 @@ num_g =
 
 den_g =
 
-         6.26174828125e-06             0.05039398625                      4.65
+       6.2631991837006e-06        0.0504055934696048                      4.65
 ~~~
 
 ~~~text
@@ -2934,7 +2957,7 @@ den_g =
 
 delta_f =
 
-      2.22044604925031e-16
+      4.44092827597413e-16
 ~~~
 
 ~~~text
@@ -2986,7 +3009,7 @@ C(s)=K_p\frac{s+10}{s},\qquad
 1+K_p\left[\frac{s+10}{s}G_m(s)\right]=0 .
 $$
 
-Escolhemos o polo dominante em $-4\ \mathrm{s^{-1}}$, que dá uma escala de acomodação de aproximadamente 1 s. O zero em $-10\ \mathrm{s^{-1}}$ coloca esse ponto no trecho real entre o zero e a origem. A fase é $180^\circ$ e o módulo fornece $K_p=0{,}32952$ e ganho integral $3{,}2952$. Os demais polos são $-149{,}99$ e $-7893{,}9\ \mathrm{s^{-1}}$.
+Escolhemos o polo dominante em $-4\ \mathrm{s^{-1}}$, que dá uma escala de acomodação de aproximadamente 1 s. O zero em $-10\ \mathrm{s^{-1}}$ coloca esse ponto no trecho real entre o zero e a origem. A fase é $180^\circ$ e o módulo fornece $K_p=0{,}32952$ e ganho integral $3{,}2952$. Os demais polos são $-149{,}96$ e $-7893{,}9\ \mathrm{s^{-1}}$.
 
 ~~~text
 >> format short g
@@ -3047,7 +3070,7 @@ Kp =
 polos =
 
       -7893.9
-      -149.99
+      -149.96
            -4
 ~~~
 
@@ -3056,7 +3079,7 @@ polos =
 
 ans =
 
-   8.8818e-16
+   4.4409e-16
 ~~~
 
 ~~~text
@@ -3091,14 +3114,14 @@ ans =
   struct with fields:
 
          RiseTime: 0.45279
-    TransientTime: 0.85718
-     SettlingTime: 0.85718
-      SettlingMin: 94.255
+    TransientTime: 0.85719
+     SettlingTime: 0.85719
+      SettlingMin: 94.26
       SettlingMax: 104.63
         Overshoot: 0
        Undershoot: 0
              Peak: 104.63
-         PeakTime: 1.6327
+         PeakTime: 1.6331
 ~~~
 
 ~~~text
@@ -3109,9 +3132,9 @@ info_b =
   struct with fields:
 
          RiseTime: 0.4528
-    TransientTime: 0.85719
-     SettlingTime: 0.85719
-      SettlingMin: 94.279
+    TransientTime: 0.8572
+     SettlingTime: 0.8572
+      SettlingMin: 94.28
       SettlingMax: 104.72
         Overshoot: 0
        Undershoot: 0
@@ -3171,7 +3194,7 @@ O comando solicita abertura em $t=0$ e fechamento em $t=30\ \mathrm{s}$. Para ab
 
 extremos_nominais_graus =
 
-     -0.04064       90.041
+     -0.04065       90.041
 ~~~
 
 ~~~text
@@ -3179,7 +3202,7 @@ extremos_nominais_graus =
 
 arco_nominal =
 
-   -0.0021279       4.7145
+   -0.0021284       4.7145
 ~~~
 
 ~~~text
@@ -3213,7 +3236,7 @@ $$
 =-k[\,0\ \ 1\,]A_m^{-1}x_m(0).
 $$
 
-A integração numérica e a expressão analítica dão $\Delta\theta=0{,}00070931\ \mathrm{rad}=0{,}04064^\circ$, ou $2{,}128\ \mathrm{mm}$ no arco da ponta. O sensor de abertura comuta a $89{,}95936^\circ$ e o de fechamento a $0{,}04064^\circ$. A transmissão por sem fim evita que um torque no portão retroacione o motor depois da parada. No mecanismo robô, o elemento móvel é o pneu. O ajuste protege o fim do percurso e os batentes.
+A integração numérica e a expressão analítica dão $\Delta\theta=0{,}00070947\ \mathrm{rad}=0{,}04065^\circ$, ou $2{,}128\ \mathrm{mm}$ no arco da ponta. O sensor de abertura comuta a $89{,}95935^\circ$ e o de fechamento a $0{,}04065^\circ$. A transmissão por sem fim evita que um torque no portão retroacione o motor depois da parada. No mecanismo robô, o elemento móvel é o pneu. O ajuste protege o fim do percurso e os batentes.
 
 ~~~text
 >> x_reg = -(Am\(Bm_in*Vreg))
@@ -3241,7 +3264,7 @@ x_reg =
 
 delta_theta =
 
-   0.00070931
+   0.00070947
 ~~~
 
 ~~~text
@@ -3249,7 +3272,7 @@ delta_theta =
 
 delta_sim =
 
-   0.00070931
+   0.00070947
 ~~~
 
 ~~~text
@@ -3257,7 +3280,7 @@ delta_sim =
 
 delta_m =
 
-    0.0021279
+    0.0021284
 ~~~
 
 ~~~text
@@ -3273,7 +3296,7 @@ theta_abre =
 
 theta_fecha =
 
-   0.00070931
+   0.00070947
 ~~~
 
 ~~~text
@@ -3281,7 +3304,7 @@ theta_fecha =
 
 sensores_graus =
 
-       89.959      0.04064
+       89.959      0.04065
 ~~~
 
 ~~~text
@@ -3305,7 +3328,7 @@ theta_pos_abertura =
 
 theta_pos_fechamento =
 
-  -1.0129e-12
+   1.0538e-12
 ~~~
 
 ~~~text
@@ -3313,7 +3336,7 @@ theta_pos_fechamento =
 
 erros_terminais_graus =
 
-  -1.6552e-11  -5.8034e-11
+   3.3968e-12   6.0376e-11
 ~~~
 
 ~~~text
@@ -3321,7 +3344,7 @@ erros_terminais_graus =
 
 arco_ajustado =
 
-  -3.0387e-12       4.7124
+  -6.9947e-12       4.7124
 ~~~
 
 ~~~text
@@ -3336,10 +3359,10 @@ pico_tensao =
 
 | Configuração | Posição após abrir | Posição após fechar | Arco máximo |
 |---|---:|---:|---:|
-| Sensores alinhados nos batentes | $90{,}04064^\circ$ | $-0{,}04064^\circ$ | $4{,}7145\ \mathrm{m}$ |
+| Sensores alinhados nos batentes | $90{,}04065^\circ$ | $-0{,}04065^\circ$ | $4{,}7145\ \mathrm{m}$ |
 | Sensores antecipados | $90{,}00000^\circ$ | $0{,}00000^\circ$ | $4{,}7124\ \mathrm{m}$ |
 
-O desvio terminal no modelo ajustado é inferior a $6\times10^{-11}$ grau em ambos os sentidos. Esse valor é a precisão numérica da simulação nominal. Como não foram fornecidas tolerâncias dos sensores, variações de aderência ou folgas da transmissão, o deslocamento de 2,128 mm é o ajuste nominal.
+O maior desvio terminal no ensaio ajustado foi de 6.04e-11 grau. A antecipação indicada corresponde ao deslocamento residual no modelo nominal.
 
 # Apêndice — Command Window do MATLAB
 

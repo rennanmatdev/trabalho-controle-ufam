@@ -4,41 +4,41 @@ zeta =
 
         0.707
 
->> wn = 35
+>> wn = 15
 
 wn =
 
-    35
+    15
 
 >> pd = wn*(-zeta+1i*sqrt(1-zeta^2))
 
 pd =
 
-      -24.745 +     24.752i
+      -10.605 +     10.608i
 
 >> q = -pd/evalfr(Gint,pd)
 
 q =
 
-    -0.013947 +    0.52695i
+    -0.095496 +     1.6102i
 
 >> Kp_alvo = imag(q)/imag(pd)
 
 Kp_alvo =
 
-     0.021289
+      0.15179
 
 >> Ki_alvo = real(q)-Kp_alvo*real(pd)
 
 Ki_alvo =
 
-      0.51285
+       1.5142
 
 >> z = Ki_alvo/Kp_alvo
 
 z =
 
-        24.09
+       9.9759
 
 >> Ppi = ((s+z)/s)*Gint;
 >> fase_pi = rad2deg(angle(evalfr(Ppi,pd)))
@@ -51,27 +51,27 @@ fase_pi =
 
 Kp =
 
-     0.021289
+      0.15179
 
 
 polos_PI =
 
-       -172.7 +     34.429i
-       -172.7 -     34.429i
-      -24.745 +     24.752i
-      -24.745 -     24.752i
+       -185.9 +     71.402i
+       -185.9 -     71.402i
+      -10.605 +     10.608i
+      -10.605 -     10.608i
 
 >> min(abs(polos_PI-pd))
 
 ans =
 
-   6.7408e-14
+   7.5364e-15
 
 >> Ki = Kp*z
 
 Ki =
 
-      0.51285
+       1.5142
 
 >> C1 = Kp*(s+z)/s;
 >> T = feedback(C1*Gint,1);

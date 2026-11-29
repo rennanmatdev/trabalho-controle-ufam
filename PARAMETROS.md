@@ -17,18 +17,22 @@ n = 4 · Σd = 21 · ΣD = 181 · ΣC = 1681 · max(D) = 62 · min(D) = 24 · ma
 
 ## 1. pᵢ (usado na Q3 e na massa do portão da Q4)
 
-Fórmula do PDF (pág. 5): pᵢ = Σⱼ₌ᵢⁿ Cⱼ / ( Dᵢ · Σⱼ₌ᵢⁿ Dⱼ )  — a soma começa em **j = i**.
+Fórmula do PDF (pág. 5), **leitura adotada (v2)**: pᵢ = Σⱼ₌ᵢⁿ Cⱼ / Σⱼ₌ᵢⁿ Dⱼ, com a soma começando em **j = i**.
+O "Dᵢ·(dezena da matrícula do aluno j)" do denominador é lido como **símbolo + descrição**, e não como produto. É o mesmo
+padrão que o professor usa em "Dᵢ = Dezena da matrícula do aluno i" (pág. 9). Justificativa completa em §6, item 2.
 
 | | conta | fração exata | valor |
 |---|---|---|---|
-| p1 | (362+336+624+359) / (62·181) | 1681/11222 | 0.1497950454 |
-| p2 | (336+624+359) / (36·119) | 1319/4284 | 0.3078898226 |
-| p3 | (624+359) / (24·83) | 983/1992 | 0.4934738956 |
-| p4 | 359 / (59·59) | 359/3481 | 0.1031312841 |
+| p1 | (362+336+624+359) / (62+36+24+59) | 1681/181 | 9.2872928177 |
+| p2 | (336+624+359) / (36+24+59) | 1319/119 | 11.0840336134 |
+| p3 | (624+359) / (24+59) | 983/83 | 11.8433734940 |
+| p4 | 359 / 59 | 359/59 | 6.0847457627 |
 
 ```matlab
-p1 = 1681/11222, p2 = 1319/4284, p3 = 983/1992, p4 = 359/3481
+p1 = 1681/181, p2 = 1319/119, p3 = 983/83, p4 = 359/59
 ```
+
+(Leitura antiga, literal com produto: p = 0.149795, 0.307890, 0.493474, 0.103131. Ver `calc/PARAMETROS_leitura_literal_ANTIGO.md`.)
 
 ## 2. Questão 1 — PMSM / FOC
 
@@ -37,9 +41,9 @@ Jm=0.008 kg·m², Kin=13, Tin=0.004 s. (Ld=5 mH é dado mas NÃO entra no diagra
 
 - **Atenção:** no PDF os dois primeiros blocos estão rotulados "G₂". Pelo diagrama:
   **G1(s) = 1/(Rs + s·Lq)** (elétrico), **G2(s) = 1/(Bm + s·J)** (mecânico), G3(s) = Kin/(1 + s·Tin) (inversor).
-- J_L (suposição: o índice i solto na fórmula vale i = 1):
-  J_L = ΣC / (80 · D1 · ΣD) = 1681/(80·62·181) = 1681/897760 = **1.8724380681e-3 kg·m²**
-- **J = Jm + J_L = 0.0098724381 kg·m²** (carga acoplada direto ao eixo, sem redutor).
+- J_L (mesma leitura de pᵢ; com j de 1 a n):
+  J_L = ΣC / (80 · ΣD) = 1681/(80·181) = 1681/14480 = **0.1160911602 kg·m²** (≈ 14,5 × Jm, uma carga típica)
+- **J = Jm + J_L = 0.1240911602 kg·m²** (carga acoplada direto ao eixo, sem redutor).
 
 ### Malha interna (verificada simbolicamente)
 Diagrama: V = G3·(Iqs_r − Kc·iqs); iqs = G1·(V − Kb·w); w = KT·G2·iqs
@@ -52,15 +56,15 @@ Diagrama: V = G3·(Iqs_r − Kc·iqs); iqs = G1·(V − Kb·w); w = KT·G2·iqs
   1 + Kc · Kin(Bm + sJ) / [ (Rs + sLq)(Bm + sJ)(1 + sTin) + Kb·KT(1 + sTin) ] = 0
 
 Valores de referência (para conferir o que o MATLAB mostrar):
-- Denominador (Kc = 0): 3.31713919e-7 s³ + 1.30988182e-4 s² + 1.24889257e-2 s + 0.1185
-- Polos com Kc = 0: **−250, −134.238, −10.645**
-- Zero do LGR de Kc: **−Bm/J = −2.02584**
+- Denominador (Kc = 0): 4.169462983e-6 s³ + 1.638675315e-3 s² + 1.495513923e-1 s + 0.1185
+- Polos com Kc = 0: **−250, −142.219, −0.79936**
+- Zero do LGR de Kc: **−Bm/J = −0.161172**
 - Interpretação: ao aumentar Kc, os polos elétricos ficam mais rápidos e o polo lento tende ao
   zero mecânico −Bm/J (o motor passa a ser alimentado por uma "fonte de corrente").
 
 ```matlab
 Rs=1.2; Lq=8.4e-3; Kb=0.05; KT=1.89; Bm=0.02; Jm=0.008; Kin=13; Tin=0.004;
-JL = 1681/(80*62*181), J = Jm + JL
+JL = 1681/14480, J = Jm + JL
 s = tf('s');
 P0 = (Rs+s*Lq)*(Bm+s*J)*(1+s*Tin) + Kb*KT*(1+s*Tin)   % deve bater com os coeficientes acima
 Pkc = Kin*(Bm+s*J)/P0                                  % planta do LGR de Kc
@@ -118,12 +122,13 @@ Total no cano 1: Lh·ℓ1 = 2.0e6 · 25.55 = 5.11e7 Pa·s²/m³.
 
 G(s) = 50(s + p1) / [ (s + p4/8) (s² + ((p1+p3)/p2) s + p1) ]
 
-- p4/8 = **0.0128914105** · (p1+p3)/p2 = **2.0892828987** · p1 = 0.1497950454
-- Numerador: 50 s + 7.48975227
-- Denominador: s³ + 2.10217431 s² + 0.176728849 s + 0.00193106942
-- **Polos: −2.01494, −0.074342, −0.012891 (todos reais)** · Zero: −0.149795
-- G(0) = Kp = 3878.55 → com C = 1 o erro já é 0.026%. A condição e_ss ≤ 4% ⇔ Kp_total ≥ 24
-  (verificar se continua valendo depois que o ganho for ajustado para ζ = 0.5).
+- p4/8 = **0.7605932203** · (p1+p3)/p2 = **1.9064058310** · p1 = 9.2872928177
+- Numerador: 50 s + 464.364640884
+- Denominador: s³ + 2.666999051 s² + 10.737292168 s + 7.063851952
+- **Polos: −0.953203 ± j2.894598 (par complexo: ωn = 3.047506, ζ = 0.312781) e −0.760593** · Zero: −9.287293
+- G(0) = 65.7382 → com C = 1 o erro é 1.498%. A condição e_ss ≤ 4% ⇔ Kp_total = lim C(s)G(s) ≥ 24, ou seja,
+  o ganho DC do compensador tem que ser ≥ 24/65.7382 = 0.3651. Verificar depois de ajustar o ganho para ζ = 0.5:
+  se o ganho do LGR em ζ = 0.5 ficar abaixo disso, é preciso um **atraso de fase** para recuperar o erro.
 
 ```matlab
 s = tf('s');
@@ -140,8 +145,8 @@ de 2 a 5× mais rápidos que os do controlador.
 
 - Opção = 1 + mod(ΣD, 5) = 1 + mod(181, 5) = 1 + 1 = **2 → Portão Pivotante Robô**
   (parafuso sem fim/coroa → pneu sobre o piso; o motor fica na extremidade livre do portão e "empurra como um carrinho").
-- Mp = 40 + p1·p2/(p1+p2) = **40.1008 kg**
-- Portão 3.00 × 2.5 m girando em torno do pivô (largura a = 3.0 m): J_portão = Mp·a²/3 = **120.302 kg·m²**
+- Mp = 40 + p1·p2/(p1+p2) = 40 + 5.0532 = **45.0532136980 kg**
+- Portão 3.00 × 2.5 m girando em torno do pivô (largura a = 3.0 m): J_portão = Mp·a²/3 = **135.159641 kg·m²**
 - Motor: Ra = 2 Ω, La = 0.25e-3 H, Ki = 9 N·m/A, Kb = 0.25 V·s/rad, Jm = 0.025 kg·m², Bm = 1.2 N·m·s/rad,
   redução N = 40, nominal 1540 rpm (= 161.27 rad/s → 38.5 rpm na coroa).
 - **Velocidade desejada "Portão pivotante 25 rpm":** interpretar como **25 rpm na coroa/pneu**
@@ -154,7 +159,14 @@ de 2 a 5× mais rápidos que os do controlador.
 ## 6. Suposições adotadas (todas devem aparecer no relatório)
 
 1. Ordem dos alunos conforme a tabela da seção 0.
-2. J_L com i = 1.
+2. **Leitura das fórmulas de pᵢ e J_L (v2):** o denominador "Σ Dᵢ·(dezena da matrícula do aluno j)" foi lido como
+   Σⱼ Dⱼ, isto é, símbolo seguido da descrição, como na definição "Dᵢ = Dezena da matrícula do aluno i" da pág. 9.
+   Motivos: (a) na leitura literal com produto, o termo das matrículas na massa do portão vale ≈ 0,1 kg para
+   **qualquer** equipe (mediana em 20 000 equipes simuladas: 0,095 kg), ou seja, não faria diferença nenhuma;
+   na leitura adotada ele vale ≈ 5 kg; (b) os fatores de escala do professor (÷80 em J_L e ÷8 em p4) só fazem sentido
+   com pᵢ da ordem de 10. Com eles, J_L ≈ 14,5·Jm e G(s) tem um par complexo pouco amortecido (ζ ≈ 0,31), o caso
+   clássico para compensação em ζ = 0,5. Na leitura literal, os polos ficam reais e lentos (−0,0129), e J_L ≈ 0,23·Jm.
+   Leitura alternativa (literal): p = 0.1498, 0.3079, 0.4935, 0.1031; J_L = 1.8724e-3; Mp = 40.1008 kg.
 3. Qb com min(Dᵢ) (43 L/min).
 4. R1 em dm (0.4525 m); R2 em m (0.0905 m).
 5. N1 = ℓ1/n + 3·min(D); N1 e N2 arredondados (78 e 25).
@@ -175,4 +187,4 @@ de 2 a 5× mais rápidos que os do controlador.
 - Na Q2c, a bomba pressurizadora fica no cano 1 (antes da caixa 2) ou no cano 2 (distribuição)?
 - As resistências estão mesmo em mca/(m³/min)? Com elas, a gravidade nunca dá 3.5 mca no chuveiro.
 - Cano 2: a regra de bitola usa Dᵢ ou dᵢ?
-- J_L e pᵢ: o índice i na fórmula está certo (soma de j = i até n)?
+- **(PRIORIDADE)** Em pᵢ e J_L, o denominador é Σ Dⱼ (soma das dezenas) ou Dᵢ·Σ Dⱼ (produto)? A soma começa em j = i?

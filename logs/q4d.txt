@@ -12,19 +12,19 @@ x_reg =
 
 delta_theta =
 
-   0.00070931
+   0.00070947
 
 >> delta_sim = k*trapz(tempo_freio,wf)
 
 delta_sim =
 
-   0.00070931
+   0.00070947
 
 >> delta_m = a*delta_theta
 
 delta_m =
 
-    0.0021279
+    0.0021284
 
 >> theta_abre = pi/2-delta_theta
 
@@ -36,13 +36,13 @@ theta_abre =
 
 theta_fecha =
 
-   0.00070931
+   0.00070947
 
 >> sensores_graus = rad2deg([theta_abre theta_fecha])
 
 sensores_graus =
 
-       89.959      0.04064
+       89.959      0.04065
 
 >> theta_d = ajustado.y.Data;
 >> t_d = ajustado.y.Time;
@@ -56,19 +56,19 @@ theta_pos_abertura =
 
 theta_pos_fechamento =
 
-  -1.0129e-12
+   1.0538e-12
 
 >> erros_terminais_graus = rad2deg([theta_pos_abertura-pi/2 theta_pos_fechamento])
 
 erros_terminais_graus =
 
-  -1.6552e-11  -5.8034e-11
+   3.3968e-12   6.0376e-11
 
 >> arco_ajustado = [min(ajustado.arco_ponta.Data) max(ajustado.arco_ponta.Data)]
 
 arco_ajustado =
 
-  -3.0387e-12       4.7124
+  -6.9947e-12       4.7124
 
 >> pico_tensao = max(abs(ajustado.u.Data))
 

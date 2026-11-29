@@ -49,3 +49,6 @@
 - [x] b) Controlador de velocidade: e_ss = 0, ts ≤ 4 s, 25 rpm; resposta ao degrau
 - [x] c) On/off com fins de curso; posição rotacional e translacional num ciclo; interpretação
 - [x] d) Ajuste dos fins de curso (sem entreaberto, sem forçar o batente)
+
+## Correções v2
+- [x] C-MAT — referências conferidas no MATLAB, Q1 e Q3 reprojetadas e Q4 regerada. Fontes e logs validados.

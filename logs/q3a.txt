@@ -3,54 +3,41 @@
 
 polo =
 
-      -2.0149
-    -0.074342
-    -0.012891
+      -0.9532 +     2.8946i
+      -0.9532 -     2.8946i
+     -0.76059 +          0i
 
 >> sigma_todos = roots([8 -4*den(2) 2*p1*den(2) den(4)-p1*den(3)])
 
 sigma_todos =
 
-      0.97345 +          0i
-     0.038817 +   0.040555i
-     0.038817 -   0.040555i
+     -0.18306 +      2.604i
+     -0.18306 -      2.604i
+       1.6996 +          0i
 
 >> sigma = sort(real(sigma_todos(abs(imag(sigma_todos)) < 1e-9 & real(sigma_todos)>0)))
 
 sigma =
 
-      0.97345
+       1.6996
 
 >> ganho_puro = (2*den(2)*sigma - den(3))/50
 
 ganho_puro =
 
-      0.07832
+    -0.033432
 
 >> terceiro_polo = -den(2)+2*sigma
 
 terceiro_polo =
 
-     -0.15527
+      0.73222
 
->> erro_percentual_ganho_puro = 100./(1+ganho_puro*dcgain(G))
+>> ganhos_admissiveis = ganho_puro(ganho_puro>=0 & terceiro_polo<0)
 
-erro_percentual_ganho_puro =
+ganhos_admissiveis =
 
-      0.32812
-
->> Cforma = (s+p4/8)/(s+p1);
->> P = minreal(Cforma*G);
->> [num_P,den_P] = tfdata(P,'v')
-
-num_P =
-
-     0     0    50
-
-
-den_P =
-
-            1       2.0893       0.1498
+     []
 
 >> zeta = 0.5
 
@@ -58,18 +45,44 @@ zeta =
 
           0.5
 
->> wn = a/(2*zeta)
+>> wn = 10
 
 wn =
 
-       2.0893
+    10
 
->> pd = wn*(-zeta + 1i*sqrt(1-zeta^2))
+>> pd = wn*(-zeta+1i*sqrt(1-zeta^2))
 
 pd =
 
-      -1.0446 +     1.8094i
+           -5 +     8.6603i
 
+>> fase_falta = mod(rad2deg(angle(-1/evalfr(G,pd))),360)
+
+fase_falta =
+
+       106.79
+
+>> z = 10.75
+
+z =
+
+        10.75
+
+>> ang_p = rad2deg(angle(pd+z))-fase_falta/2
+
+ang_p =
+
+       3.0244
+
+>> h = -real(pd)+imag(pd)/tand(ang_p)
+
+h =
+
+       168.91
+
+>> Cforma = ((s+z)/(s+h))^2;
+>> P = Cforma*G;
 >> fase = rad2deg(angle(evalfr(P,pd)))
 
 fase =
@@ -80,19 +93,22 @@ fase =
 
 K =
 
-     0.084306
+       429.08
 
 
 polos =
 
-      -1.0446 +     1.8094i
-      -1.0446 -     1.8094i
+      -162.71 +     139.17i
+      -162.71 -     139.17i
+           -5 +     8.6603i
+           -5 -     8.6603i
+      -5.0668 +          0i
 
 >> min(abs(polos-pd))
 
 ans =
 
-   4.9651e-16
+   9.2729e-15
 
 >> zeta_obtido = -real(pd)/abs(pd)
 
@@ -105,22 +121,23 @@ zeta_obtido =
 
 polos_sem_cancelar =
 
-      -1.0446 +     1.8094i
-      -1.0446 -     1.8094i
-      -0.1498 +          0i
-    -0.012891 +          0i
+      -162.71 +     139.17i
+      -162.71 -     139.17i
+           -5 +     8.6603i
+           -5 -     8.6603i
+      -5.0668 +          0i
 
 >> Kp = dcgain(C3*G)
 
 Kp =
 
-       28.141
+       114.25
 
 >> ess_percentual = 100/(1+Kp)
 
 ess_percentual =
 
-       3.4316
+      0.86767
 
 >> T3 = feedback(K*P,1);
 >> stepinfo(T3,'SettlingTimeThreshold',0.02)
@@ -129,15 +146,15 @@ ans =
 
   struct with fields:
 
-         RiseTime: 0.78449
-    TransientTime: 3.8654
-     SettlingTime: 3.8654
-      SettlingMin: 0.89956
-      SettlingMax: 1.123
-        Overshoot: 16.293
+         RiseTime: 0.074605
+    TransientTime: 0.70292
+     SettlingTime: 0.70292
+      SettlingMin: 0.89392
+      SettlingMax: 1.1497
+        Overshoot: 15.973
        Undershoot: 0
-             Peak: 1.123
-         PeakTime: 1.7193
+             Peak: 1.1497
+         PeakTime: 0.20944
 
 >> stepinfo(yy,ts,dcgain(T3),'SettlingTimeThreshold',0.02)
 
@@ -145,25 +162,25 @@ ans =
 
   struct with fields:
 
-         RiseTime: 0.78399
-    TransientTime: 3.8655
-     SettlingTime: 3.8655
-      SettlingMin: 0.87967
-      SettlingMax: 1.1231
-        Overshoot: 16.302
+         RiseTime: 0.07461
+    TransientTime: 0.70295
+     SettlingTime: 0.70295
+      SettlingMin: 0.90838
+      SettlingMax: 1.1495
+        Overshoot: 15.958
        Undershoot: 0
-             Peak: 1.1231
-         PeakTime: 1.7312
+             Peak: 1.1495
+         PeakTime: 0.21347
 
 >> max(abs(uu))
 
 ans =
 
-     0.084306
+       429.08
 
 >> erro_sim_percentual = 100*abs(rr(end)-yy(end))
 
 erro_sim_percentual =
 
-       3.4317
+      0.86767
 

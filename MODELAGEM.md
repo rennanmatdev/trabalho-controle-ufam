@@ -1,5 +1,6 @@
 # MODELAGEM — modelos de referência das plantas (Q1, Q2, Q3, Q4)
 
+> **Versão v2 (leitura corrigida de pᵢ e J_L; ver PARAMETROS.md §6, item 2). Q2 não mudou.**
 > **O Codex deve seguir ESTES modelos.** Eles foram deduzidos e conferidos: álgebra simbólica (sympy) e
 > números (`calc/modelagem.py`). Aqui está **só a modelagem das plantas**; o projeto dos controladores é com o Codex.
 > **Regra:** antes de projetar qualquer controlador, o Codex reproduz no MATLAB os **valores de referência** (marcados
@@ -9,10 +10,10 @@
 ---
 
 ## Q1 — PMSM: ver `PARAMETROS.md` §2
-O modelo já está deduzido e **verificado simbolicamente**. ✔ Polos com Kc = 0: −250, −134.238, −10.645; zero do LGR de Kc: −2.02584.
+O modelo já está deduzido e **verificado simbolicamente**. ✔ (v2, J = 0.1240911602) Polos com Kc = 0: −250, −142.219, −0.79936; zero do LGR de Kc: −0.161172.
 
 ## Q3 — planta dada: ver `PARAMETROS.md` §4
-✔ Polos −2.01494, −0.074342, −0.012891; zero −0.149795; G(0) = 3878.55.
+✔ (v2) Polos −0.953203 ± j2.894598 e −0.760593; zero −9.287293; G(0) = 65.7382.
 Para o item b), use `[A,B,C,D] = tf2ss(num,den)` (forma canônica controlável) e escreva A, B, C no relatório.
 Confira com `ss2tf(A,B,C,D)`, que deve devolver a mesma G(s).
 
@@ -31,9 +32,9 @@ Confira com `ss2tf(A,B,C,D)`, que deve devolver a mesma G(s).
 Deslocamento translacional da ponta: x = a·θ (arco).
 
 ### Inércia refletida (pela energia cinética)
-J_portão = Mp·a²/3 = **120.302 kg·m²** (placa girando em torno da borda)
-½·J_portão·θ̇² = ½·J_portão·k²·ω_m²  ⇒  J_ref = J_portão·k² = **4.6993e−5 kg·m²**
-**J_eq = Jm + J_ref = 0.02504699 kg·m²** (o portão quase não pesa no motor por causa da redução de 120:1 entre ω_m e θ̇).
+J_portão = Mp·a²/3 = **135.159641 kg·m²** (Mp = 45.0532137 kg, v2) (placa girando em torno da borda)
+½·J_portão·θ̇² = ½·J_portão·k²·ω_m²  ⇒  J_ref = J_portão·k² = **5.279673e−5 kg·m²**
+**J_eq = Jm + J_ref = 0.02505280 kg·m²** (o portão quase não pesa no motor por causa da relação de 1600:1 entre ω_m e θ̇, já que 1/k = a·N/r_w = 1600).
 
 ### Equações (verificadas simbolicamente)
 La·di/dt = Va − Ra·i − Kb·ω_m
@@ -41,7 +42,7 @@ J_eq·dω_m/dt = Ki·i − Bm·ω_m
 θ̇ = k·ω_m
 
 **ω_m(s)/Va(s) = Ki / [ (La·s + Ra)(J_eq·s + Bm) + Ki·Kb ]**
-✔ = 1.4373e6 / (s² + 8047.91 s + 742604) · polos **−7954.55 e −93.356** · ganho DC **1.93548 rad/s por V**
+✔ = 1.43697e6 / (s² + 8047.9 s + 742432) · polos **−7954.565 e −93.334** · ganho DC **1.935484 rad/s por V**
 θ(s)/Va(s) = k·ω_m(s)/(s·Va(s))
 
 ### Números de referência ✔

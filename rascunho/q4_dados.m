@@ -1,7 +1,8 @@
 a = 3;
 rw = 0.075;
 N = 40;
-Mp = 40.1008;
+dados_matriculas;
+Mp = 40 + p(1)*p(2)/(p(1)+p(2));
 Ra = 2;
 La = 0.25e-3;
 Ki_m = 9;
