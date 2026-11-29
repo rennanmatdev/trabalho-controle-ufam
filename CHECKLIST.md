@@ -45,7 +45,7 @@
 
 ## Q4 — Portão (opção 2: pivotante robô)
 - [x] Cálculo da opção: 1 + mod(181,5) = 2
-- [x] a) Modelo (motor + redutor 1:40 + pneu + portão no pivô), Mp = 40.10 kg
+- [x] a) Modelo (motor + redutor 1:40 + pneu + portão no pivô), Mp = 45,0532137 kg
 - [x] b) Controlador de velocidade: e_ss = 0, ts ≤ 4 s, 25 rpm; resposta ao degrau
 - [x] c) On/off com fins de curso; posição rotacional e translacional num ciclo; interpretação
 - [x] d) Ajuste dos fins de curso (sem entreaberto, sem forçar o batente)
@@ -61,3 +61,4 @@
 - [x] C5 — quatro transcrições regeneradas com cw e diary, sem os três trechos de limpeza.
 - [x] C6 — escala já atendida na C-MAT. Degrau de 100 rad/s com picos de 45,091 A e 56,04 V no caso com pré-filtro.
 - [x] C-PREM — premissas sobre FOC, unidades, pontos de consumo e curso do portão incluídas na abertura.
+- [x] C-TXT — introdução geral, hipóteses e escolhas por item, quatro conclusões e síntese das especificações. As 69 figuras e 13 tabelas estão numeradas e citadas. Tempos da Q3 conferidos com os logs.

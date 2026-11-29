@@ -4,18 +4,26 @@ As capturas mostram trechos da execução no MATLAB R2024a. As transcrições co
 
 ## Questão 1 — Controle de velocidade do PMSM
 
-![Ganho e polos obtidos com `rlocfind`, ganho integral e erro estacionário ao degrau.](figs/q1_command_window.png){width=16.2cm}
+![Figura 66. Ganho e polos obtidos com `rlocfind`, ganho integral e erro estacionário ao degrau.](figs/q1_command_window.png){width=16.2cm}
+
+O ganho proporcional e o ganho integral determinam a resposta da malha de velocidade (Figura 66). O erro estacionário analítico verifica o rastreamento de uma referência constante.
 
 ## Questão 2 — Reservatórios abertos com boia
 
-![Faixas de nível em metros e carga máxima no ponto do chuveiro em mca.](figs/q2_command_window.png){width=16.2cm}
+![Figura 67. Faixas de nível em metros e carga máxima no ponto do chuveiro em mca.](figs/q2_command_window.png){width=16.2cm}
+
+Na Figura 67, as leituras de nível permitem verificar a faixa de operação dos reservatórios. A simulação diária complementa o ensaio de comutação da boia.
 
 # Apêndice — Command Window do MATLAB (continuação)
 
 ## Questão 3 — Compensador por LGR
 
-![Ganho e polos do compensador, amortecimento e erro estacionário percentual.](figs/q3_command_window.png){width=16.2cm}
+![Figura 68. Ganho e polos do compensador, amortecimento e erro estacionário percentual.](figs/q3_command_window.png){width=16.2cm}
+
+Na Figura 68, a condição de módulo fornece o ganho no ponto escolhido do LGR. A leitura conjunta do amortecimento e do erro estacionário permite verificar as duas exigências da Q3a.
 
 ## Questão 4 — Controle de velocidade do portão
 
-![Velocidade final na coroa em rpm, tempo de acomodação em segundos e tensão máxima em volts.](figs/q4_command_window.png){width=16.2cm}
+![Figura 69. Velocidade final na coroa em rpm, tempo de acomodação em segundos e tensão máxima em volts.](figs/q4_command_window.png){width=16.2cm}
+
+A rotação final na coroa verifica o rastreamento de 25 rpm (Figura 69). O tempo de acomodação permite confrontar o ensaio com o limite de 4 s.
