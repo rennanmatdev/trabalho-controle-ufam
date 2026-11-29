@@ -58,6 +58,13 @@ ligar(mdl,{'Referencia/1','PI de pressao/1';'Planta hidropneumatica/1','PI de pr
     'PI de pressao/1','PI de velocidade/1';'Planta hidropneumatica/2','PI de velocidade/2'; ...
     'PI de velocidade/1','Planta hidropneumatica/1';'Comando torneira/1','Planta hidropneumatica/2'; ...
     'Comando chuveiro/1','Planta hidropneumatica/3'});
+add_block('simulink/Discontinuities/Relay',[mdl '/Protecao por nivel'], ...
+    'OnSwitchValue',num2str(0.25*H1,17),'OffSwitchValue',num2str(0.10*H1,17), ...
+    'OnOutputValue','1','OffOutputValue','0','Position',[420 405 465 440]);
+ligar(mdl,{'Planta hidropneumatica/3','Protecao por nivel/1'; ...
+    'Protecao por nivel/1','PI de pressao/3';'Protecao por nivel/1','PI de velocidade/3'});
+registrar_sinal(mdl,'Protecao por nivel/1','habilitada',[530 408 610 440]);
+registrar_sinal(mdl,'PI de pressao/1','omega_ref',[314 34 390 60]);
 ligar_sinais(mdl,'Referencia/1','Planta hidropneumatica/1','PI de velocidade/1');
 regs = {'omega','x1','x2','q12','qt','qc','p_no'};
 for k = 1:numel(regs)
@@ -77,12 +84,16 @@ function criar_pi(sub,ganhos,pos)
 add_block('built-in/Subsystem',sub,'Position',pos);
 add_block('built-in/Inport',[sub '/Referencia']);
 add_block('built-in/Inport',[sub '/Medida'],'Port','2');
+add_block('built-in/Inport',[sub '/Habilitada'],'Port','3');
 add_block('built-in/Outport',[sub '/Comando']);
+add_block('simulink/Math Operations/Product',[sub '/Liberar comando']);
+add_block('simulink/Math Operations/Product',[sub '/Liberar integral']);
 add_block('simulink/Continuous/Integrator',[sub '/Integral'],'InitialCondition','0');
 bloco_hidraulico([sub '/Ganho e limitacao'],'pi',[130 65 235 125],ganhos);
 ligar(sub,{'Referencia/1','Ganho e limitacao/1';'Medida/1','Ganho e limitacao/2'; ...
-    'Integral/1','Ganho e limitacao/3';'Ganho e limitacao/1','Comando/1'; ...
-    'Ganho e limitacao/2','Integral/1'});
+    'Integral/1','Ganho e limitacao/3';'Ganho e limitacao/1','Liberar comando/1'; ...
+    'Ganho e limitacao/2','Liberar integral/1';'Habilitada/1','Liberar comando/2'; ...
+    'Habilitada/1','Liberar integral/2';'Liberar comando/1','Comando/1';'Liberar integral/1','Integral/1'});
 Simulink.BlockDiagram.arrangeSystem(sub);
 end
 

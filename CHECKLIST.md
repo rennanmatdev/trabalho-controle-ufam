@@ -54,3 +54,4 @@
 - [x] C-MAT — referências conferidas no MATLAB, Q1 e Q3 reprojetadas e Q4 regerada. Fontes e logs validados.
 
 - [x] C-BLK — equações e PIs em blocos padrão, equivalência verificada e interiores dos subsistemas exportados.
+- [x] C2 — proteção em 0,15546/0,38865 m, 11 bloqueios conferidos em 24 h, degrau local revalidado.

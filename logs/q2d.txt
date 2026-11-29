@@ -3,19 +3,19 @@
 
 p_ch_max =
 
-      0.37185       0.1181       12.907
+      0.37185       0.1181       12.862
 
 >> p_ch_min_c = min(c.y.Data(teste_c))
 
 p_ch_min_c =
 
-       9.1498
+          3.5
 
 >> p_ch_faixa_regime = [min(c.y.Data(estavel_c)) max(c.y.Data(estavel_c))]
 
 p_ch_faixa_regime =
 
-           12           12
+          3.5           12
 
 >> q_ch_pico = 60000*[max(a.qc.Data) max(b.qc.Data) max(c.qc.Data)]
 
@@ -27,17 +27,17 @@ q_ch_pico =
 
 q_t_pico =
 
-       2.1861      0.72294       79.369
+       2.1861      0.72294       103.21
 
 >> vol_ch_L = 1000*[trapz(tA,a.qc.Data) trapz(tB,b.qc.Data) c.volume.Data(end)]
 
 vol_ch_L =
 
-            0            0       7964.6
+            0            0       5783.5
 
 >> q_ch_faixa_regime = 60000*[min(c.qc.Data(estavel_c)) max(c.qc.Data(estavel_c))]
 
 q_ch_faixa_regime =
 
-       66.667       66.667
+            0       66.667
 

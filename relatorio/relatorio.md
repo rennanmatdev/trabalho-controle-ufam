@@ -1568,6 +1568,8 @@ Para o par de pressão, escolhemos $\zeta_P=0{,}85$ e $\omega_{n,P}=0{,}22\ \mat
 
 Na cascata, a velocidade de referência e a corrente incluem as polarizações do ponto de operação. Limitamos esses dois comandos a valores não negativos. Em cada PI, realimentamos a diferença entre a saída limitada e a saída calculada para evitar o acúmulo do integrador durante a saturação. A malha externa usa a carga da caixa 2 dividida por $1+R_{2h}/R_c$. Essa grandeza coincide com a pressão efetiva quando só o chuveiro está aberto. Fora desse período, ela indica a pressão disponível para a próxima abertura. A pressão real do nó e as vazões usam a configuração instantânea das válvulas.
 
+A proteção monitora o nível da caixa 1. Abaixo de 10% da altura útil (0,15546 m), o relé zera a referência de rotação, a corrente e as derivadas dos dois integradores. Os estados integrais ficam retidos até o nível ultrapassar 25% (0,38865 m). A separação entre os limiares permite que a bomba de poço reponha o volume antes da partida seguinte.
+
 Primeiro aplicamos um degrau de $11{,}5$ para $12\ \mathrm{mca}$ com o chuveiro aberto. Depois aplicamos os mesmos trens de pulsos da Q2a por 24 h com a caixa pressurizada no início.
 
 ~~~text
@@ -1879,7 +1881,7 @@ nivel_min_local =
 
 p_min_pulso =
 
-       9.1498
+          3.5
 ~~~
 
 ~~~text
@@ -1887,7 +1889,7 @@ p_min_pulso =
 
 p_estavel_faixa =
 
-           12           12
+          3.5       34.157
 ~~~
 
 ~~~text
@@ -1895,7 +1897,7 @@ p_estavel_faixa =
 
 lim_x1_pulsos =
 
-     0.034089       1.3991
+      0.15546       1.3991
 ~~~
 
 ~~~text
@@ -1903,7 +1905,7 @@ lim_x1_pulsos =
 
 lim_x2_pulsos =
 
-       3.4176       3.6213
+       2.7829       3.7022
 ~~~
 
 ~~~text
@@ -1911,7 +1913,7 @@ lim_x2_pulsos =
 
 corrente_pico_pulsos =
 
-       889.83
+       2408.2
 ~~~
 
 ~~~text
@@ -1919,7 +1921,75 @@ corrente_pico_pulsos =
 
 pico_omega =
 
-        53.07
+       128.78
+~~~
+
+~~~text
+>> tempo = out.habilitada.Time;
+~~~
+
+~~~text
+>> libera = out.habilitada.Data;
+~~~
+
+~~~text
+>> bloqueios = find(diff(libera)<0)+1;
+~~~
+
+~~~text
+>> quantidade_bloqueios = numel(bloqueios)
+
+quantidade_bloqueios =
+
+    11
+~~~
+
+~~~text
+>> tempo_bloqueado_s = sum(diff(tempo).*(libera(1:end-1)==0))
+
+tempo_bloqueado_s =
+
+       2302.5
+~~~
+
+~~~text
+>> menor_nivel_m = min(out.x1.Data)
+
+menor_nivel_m =
+
+      0.15546
+~~~
+
+~~~text
+>> pressao_min_chuveiro_mca = min(out.y.Data(pulsos))
+
+pressao_min_chuveiro_mca =
+
+          3.5
+~~~
+
+~~~text
+>> volume_chuveiro_L = 1000*out.volume.Data(end)
+
+volume_chuveiro_L =
+
+       5783.5
+~~~
+
+~~~text
+>> i_max_bloqueada = max(abs(out.u.Data(libera==0)))
+
+i_max_bloqueada =
+
+     0
+~~~
+
+~~~text
+>> omega_ref_max_bloqueada = max(abs(out.omega_ref.Data(libera==0)))
+
+omega_ref_max_bloqueada =
+
+     0
 ~~~
 
 ![Dois controladores PI em cascata e a planta hidropneumática no Simulink.](figs/q2c_simulink.png){width=100%}
@@ -1950,7 +2020,7 @@ pico_omega =
 
 ![Scope da corrente da bomba pressurizadora, em ampères. Tempo em segundos.](figs/q2c_scope_real_u.png){width=85%}
 
-![Níveis, pressão, vazões e corrente na simulação de 24 h com pressurização.](figs/q2c_pulsos.png){width=93%}
+![Níveis, pressão, vazões, corrente e intervalos de bloqueio da bomba pressurizadora ao longo de 24 h.](figs/q2c_pulsos.png){width=93%}
 
 No modelo local, os ganhos e os polos selecionados são
 
@@ -1972,18 +2042,22 @@ A malha não linear do degrau atingiu 12 mca com erro absoluto de $1{,}57\times 
 | Sobressinal na variação de 0,5 mca | — | $5{,}23\%$ | $5{,}81\%$ |
 | Pico de corrente (A) | — | — | $843{,}86$ |
 
-Com as saídas fechadas, a bomba reduz a vazão e a pressão fica retida no reservatório. Sem consumo, o sistema modelado não tem um caminho de descarga para reduzir a carga até a referência. Na abertura seguinte, há um transitório de pressão e vazão. Na simulação de 24 h, o nível mínimo da caixa 1 foi $0{,}0341\ \mathrm m$ e o pico de corrente foi $889{,}83\ \mathrm A$.
+Com as saídas fechadas, a bomba reduz a vazão e a pressão fica retida no reservatório. Sem consumo, o sistema modelado não tem um caminho de descarga para reduzir a carga até a referência. Na abertura seguinte, há um transitório de pressão e vazão. Em 24 h, a proteção bloqueou a bomba 11 vezes, por um total de 2.302,5 s. O nível mínimo foi de 0,15546 m. Durante os bloqueios, a corrente e a referência de rotação ficaram em zero. O pico de corrente no ciclo com proteção chegou a 2.408,2 A.
 
 ## d) Comparação de desempenho
 
 | Indicador de 24 h | Caixas abertas | Caixa 2 hermética | Pressurização |
 |---|---:|---:|---:|
-| Pressão máxima de teste no trecho central dos pulsos do chuveiro (mca) | $0{,}372$ | $0{,}118$ | $12{,}907$ |
+| Pressão máxima de teste no trecho central dos pulsos do chuveiro (mca) | $0{,}372$ | $0{,}118$ | $12{,}862$ |
 | Vazão máxima do chuveiro (L/min) | $0$ | $0$ | $82{,}70$ |
-| Vazão máxima da torneira (L/min) | $2{,}186$ | $0{,}723$ | $79{,}37$ |
-| Volume entregue ao chuveiro (L) | $0$ | $0$ | $7964{,}6$ |
+| Vazão máxima da torneira (L/min) | $2{,}186$ | $0{,}723$ | $103{,}21$ |
+| Volume entregue ao chuveiro (L) | $0$ | $0$ | $5783{,}5$ |
+| Nível mínimo da caixa 1 com proteção (m) | — | — | $0{,}15546$ |
+| Acionamentos da proteção | — | — | $11$ |
+| Tempo total bloqueado (s) | — | — | $2302{,}5$ |
+| Corrente máxima do pressurizador (A) | — | — | $2408{,}2$ |
 
-A faixa central desconsidera o primeiro e o último segundo de cada pulso. Durante a abertura pressurizada, a menor pressão medida foi $9{,}15\ \mathrm{mca}$. Nos últimos cinco minutos de cada pulso, a pressão fica em $12{,}00\ \mathrm{mca}$ e a vazão em $66{,}67\ \mathrm{L/min}$, na precisão apresentada. A vazão máxima inclui o instante de abertura, quando o reservatório ainda está pré-carregado. Nos dois casos por gravidade, a pressão disponível não atinge o limiar funcional de 3,5 mca.
+A faixa central exclui o primeiro e o último segundo de cada pulso. Com a bomba protegida, a pressão disponível no chuveiro chegou ao limiar de 3,5 mca. Nos últimos cinco minutos dos pulsos, houve tanto interrupção do fornecimento (0 L/min) quanto atendimento à referência (66,67 L/min a 12 mca). No instante em que o chuveiro fecha, a pressão estática do nó pode subir. Por isso se distingue a pressão no nó da pressão disponível sob vazão. Nos dois casos por gravidade, a pressão disponível permaneceu abaixo do limiar funcional.
 
 ~~~text
 >> format short g
@@ -1994,7 +2068,7 @@ A faixa central desconsidera o primeiro e o último segundo de cada pulso. Duran
 
 p_ch_max =
 
-      0.37185       0.1181       12.907
+      0.37185       0.1181       12.862
 ~~~
 
 ~~~text
@@ -2002,7 +2076,7 @@ p_ch_max =
 
 p_ch_min_c =
 
-       9.1498
+          3.5
 ~~~
 
 ~~~text
@@ -2010,7 +2084,7 @@ p_ch_min_c =
 
 p_ch_faixa_regime =
 
-           12           12
+          3.5           12
 ~~~
 
 ~~~text
@@ -2026,7 +2100,7 @@ q_ch_pico =
 
 q_t_pico =
 
-       2.1861      0.72294       79.369
+       2.1861      0.72294       103.21
 ~~~
 
 ~~~text
@@ -2034,7 +2108,7 @@ q_t_pico =
 
 vol_ch_L =
 
-            0            0       7964.6
+            0            0       5783.5
 ~~~
 
 ~~~text
@@ -2042,7 +2116,7 @@ vol_ch_L =
 
 q_ch_faixa_regime =
 
-       66.667       66.667
+            0       66.667
 ~~~
 
 ![Comparação da pressão disponível e da vazão no primeiro pulso do chuveiro.](figs/q2d_comparacao.png){width=98%}
@@ -2051,7 +2125,7 @@ A vazão de $66{,}67\ \mathrm{L/min}$ excede os 43 L/min da bomba de poço. O re
 
 ### Verificação da realização em blocos
 
-Nas configurações por gravidade foram comparados os dois níveis, a vazão entre caixas e a pressão no nó em 86.401 instantes espaçados de 1 s. A maior diferença numérica foi de $2{,}39\times10^{-7}$ m na caixa 2 aberta. No degrau pressurizado, o tempo de acomodação foi de 22,365 s nas duas realizações. Os volumes calculados por trapézios nos passos internos do solver dependiam dos instantes registrados nas bordas dos pulsos. A integração contínua da vazão nos dois modelos, com a mesma grade de leitura, produziu 7.964,643195 L e 7.964,643035 L em 24 h. O balanço de volume da simulação usa a saída desse integrador.
+Antes da inclusão da proteção por nível, foram comparados os modelos com as mesmas entradas. Nas configurações por gravidade foram comparados os dois níveis, a vazão entre caixas e a pressão no nó em 86.401 instantes espaçados de 1 s. A maior diferença numérica foi de $2{,}39\times10^{-7}$ m na caixa 2 aberta. No degrau pressurizado, o tempo de acomodação foi de 22,365 s nas duas realizações. Os volumes calculados por trapézios nos passos internos do solver dependiam dos instantes registrados nas bordas dos pulsos. A integração contínua da vazão nos dois modelos, com a mesma grade de leitura, produziu 7.964,643195 L e 7.964,643035 L em 24 h. O balanço de volume da simulação usa a saída desse integrador.
 
 ~~~text
 >> format long g

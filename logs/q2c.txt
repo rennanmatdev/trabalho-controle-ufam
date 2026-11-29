@@ -212,35 +212,80 @@ nivel_min_local =
 
 p_min_pulso =
 
-       9.1498
+          3.5
 
 >> p_estavel_faixa = [min(out.p_no.Data(trecho_estavel)) max(out.p_no.Data(trecho_estavel))]
 
 p_estavel_faixa =
 
-           12           12
+          3.5       34.157
 
 >> lim_x1_pulsos = [min(out.x1.Data) max(out.x1.Data)]
 
 lim_x1_pulsos =
 
-     0.034089       1.3991
+      0.15546       1.3991
 
 >> lim_x2_pulsos = [min(out.x2.Data) max(out.x2.Data)]
 
 lim_x2_pulsos =
 
-       3.4176       3.6213
+       2.7829       3.7022
 
 >> corrente_pico_pulsos = max(out.u.Data)
 
 corrente_pico_pulsos =
 
-       889.83
+       2408.2
 
 >> pico_omega = max(out.omega.Data)
 
 pico_omega =
 
-        53.07
+       128.78
+
+>> tempo = out.habilitada.Time;
+>> libera = out.habilitada.Data;
+>> bloqueios = find(diff(libera)<0)+1;
+>> quantidade_bloqueios = numel(bloqueios)
+
+quantidade_bloqueios =
+
+    11
+
+>> tempo_bloqueado_s = sum(diff(tempo).*(libera(1:end-1)==0))
+
+tempo_bloqueado_s =
+
+       2302.5
+
+>> menor_nivel_m = min(out.x1.Data)
+
+menor_nivel_m =
+
+      0.15546
+
+>> pressao_min_chuveiro_mca = min(out.y.Data(pulsos))
+
+pressao_min_chuveiro_mca =
+
+          3.5
+
+>> volume_chuveiro_L = 1000*out.volume.Data(end)
+
+volume_chuveiro_L =
+
+       5783.5
+
+>> i_max_bloqueada = max(abs(out.u.Data(libera==0)))
+
+i_max_bloqueada =
+
+     0
+
+>> omega_ref_max_bloqueada = max(abs(out.omega_ref.Data(libera==0)))
+
+omega_ref_max_bloqueada =
+
+     0
 
