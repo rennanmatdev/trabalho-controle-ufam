@@ -18,6 +18,14 @@ from docx.shared import Cm, Pt, RGBColor
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "relatorio"
 LOG_TOKEN = re.compile(r"\{\{log:([a-z0-9_]+)\}\}")
+# Conferências com constantes digitadas ficam no log original, fora do relatório.
+COMPARACOES_EXCLUIDAS = {
+    "q0_parametros": ("referencia =", "diferenca = obtido"),
+    "q1_modelo": ("ref_den =", "dif_den =", "dif_polos =", "dif_zero ="),
+    "q2a": ("dif_24h =",),
+    "q3_modelo": ("refs =", "delta = [pG;"),
+    "q4a": ("dif_inercias =", "dif_polos =", "dif_ganho ="),
+}
 
 
 def oxml(parent, tag, attributes=None):
@@ -35,8 +43,12 @@ def incluir_transcricao(match):
         raise ValueError(f"Transcrição MATLAB inválida: {path}")
     log = re.sub(r'<a href="matlab:[^\r\n]*?">([^<\r\n]*)</a>', r"\1", log)
     comandos = re.split(r"(?m)(?=^>> )", log)
+    excluidas = COMPARACOES_EXCLUIDAS.get(match.group(1), ())
     return "\n\n".join(
-        f"~~~text\n{bloco.rstrip()}\n~~~" for bloco in comandos if bloco.strip()
+        f"~~~text\n{bloco.rstrip()}\n~~~" for bloco in comandos
+        if bloco.strip() and not bloco.lstrip().startswith(
+            tuple(">> " + comando for comando in excluidas)
+        )
     )
 
 

@@ -341,22 +341,6 @@ obtido =
           9.28729281767956          11.0840336134454          11.8433734939759          6.08474576271186         0.116091160220994         0.124091160220994
 \end{ComandosMATLAB}
 
-\begin{ComandosMATLAB}
->> referencia = [9.2872928177 11.0840336134 11.8433734940 6.0847457627 0.1160911602 0.1240911602]
-
-referencia =
-
-              9.2872928177             11.0840336134              11.843373494              6.0847457627              0.1160911602              0.1240911602
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> diferenca = obtido - referencia
-
-diferenca =
-
-     -2.04405381509787e-11      4.53770354624794e-11     -2.40962805264644e-11      1.18642873303543e-11      2.09944700513276e-11      2.09944839291154e-11
-\end{ComandosMATLAB}
-
 \clearpage
 
 \section{Questão 1 --- Controle em cascata do motor síncrono de ímãs
@@ -559,40 +543,6 @@ polos_abertos =
 z_kc =
 
         -0.161171834999221
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> ref_den = [4.169462983e-6 1.638675315e-3 1.495513923e-1 0.1185]
-
-ref_den =
-
-           4.169462983e-06            0.001638675315              0.1495513923                    0.1185
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> dif_den = den0-ref_den
-
-dif_den =
-
-      4.25414674461947e-16       -8.287294461784e-14     -3.48066298005989e-11                         0
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> dif_polos = polos_abertos-[-250;-142.219;-0.79936]
-
-dif_polos =
-
-       5.6843418860808e-14
-      4.22066002272459e-05
-      3.10125770575098e-06
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> dif_zero = z_kc-(-0.161172)
-
-dif_zero =
-
-      1.65000779150937e-07
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
@@ -1715,14 +1665,6 @@ x1_final_ref =
 x2_min_ref =
 
        2.5513
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> dif_24h = [x1_final_ref-1.115 x2_min_ref-2.54]
-
-dif_24h =
-
-    0.0032473     0.011304
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
@@ -4488,30 +4430,6 @@ g0 =
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
->> refs = [-0.953203-2.894598i; -0.953203+2.894598i; -0.760593; -9.287293; 65.7382]
-
-refs =
-
-                  -0.953203 -              2.894598i
-                  -0.953203 +              2.894598i
-                  -0.760593 +                     0i
-                  -9.287293 +                     0i
-                    65.7382 +                     0i
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> delta = [pG; zG; g0] - refs
-
-delta =
-
-        8.4500758612549e-08 +  9.70844133973969e-08i
-        8.4500758612549e-08 -  9.70844133973969e-08i
-      -2.20338983059065e-07 +                     0i
-       1.82320441410866e-07 +                     0i
-      -3.84401114246202e-05 +                     0i
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
 >> [A,B,Cm,Dm] = tf2ss(num,den)
 
 A =
@@ -5815,31 +5733,6 @@ pp =
 g0 =
 
           1.93548387096774
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> dif_inercias = [Jref-5.279673e-5 Jeq-0.02505280]
-
-dif_inercias =
-
-      4.80239437626595e-12     -3.26519760535104e-09
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> dif_polos = pp-[-7954.565;-93.334]
-
-dif_polos =
-
-      0.000248361856392876
-     -9.22595129821957e-05
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> dif_ganho = g0-1.935484
-
-dif_ganho =
-
-     -1.29032258211481e-07
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
