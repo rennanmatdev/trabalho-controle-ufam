@@ -1,0 +1,6419 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  brazilian,
+  11pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=2.25cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\usepackage{float}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{colortbl}
+\usepackage{etoolbox}
+\floatplacement{figure}{H}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\captionsetup[figure]{labelformat=empty}
+\definecolor{tabelacab}{HTML}{E8EEF4}
+\newcommand{\CabecalhoTabela}{\rowcolor{tabelacab}}
+\AtBeginEnvironment{longtable}{\small\renewcommand{\arraystretch}{1.27}%
+  \setlength{\tabcolsep}{5pt}}
+\lstnewenvironment{ComandosMATLAB}{
+  \lstset{basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,
+    breaklines=true,breakatwhitespace=false,showstringspaces=false,
+    aboveskip=3pt,belowskip=3pt}}
+{}
+\graphicspath{{./}{../}}
+\setlength{\emergencystretch}{3em}
+\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+\DeclareUnicodeCharacter{207B}{\textsuperscript{-}}
+\DeclareUnicodeCharacter{2076}{\textsuperscript{6}}
+\DeclareUnicodeCharacter{2078}{\textsuperscript{8}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\newcommand{\MarcaAtendido}{\ensuremath{\checkmark}}
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdflang={pt-BR},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}\centering\thispagestyle{empty}
+
+\includegraphics[width=2.65cm,height=.77\textheight,keepaspectratio]{figs/brasao_ufam.png}
+
+\vspace{0.4cm}
+
+{\Large\bfseries
+
+UNIVERSIDADE FEDERAL DO AMAZONAS
+
+\par}\smallskip
+
+{\large
+
+Departamento de Eletricidade
+
+Sistema de Controle e Laboratório de Controle
+
+\par}\vfill
+
+{\large\bfseries
+
+PROJETO
+
+\par}
+
+{\huge\bfseries
+
+Controle no domínio do tempo
+
+\par}\vfill
+
+{\large\bfseries
+
+Integrantes
+
+\par}\smallskip
+
+Diogo Loreiro Campos - 22250362
+
+João Vitor Aguiar de Ribeiro - 22251336
+
+Sofia Almeida da Costa - 22252624
+
+Rennan Matheus Pereira de Jesus Teles - 22250359
+
+\medskip
+
+Semestre 2026/2
+
+\vfill
+
+Manaus - 30 de novembro de 2026
+
+\end{titlepage}
+
+\section{Introdução}\label{introduuxe7uxe3o}
+
+Este trabalho examina como as escolhas de projeto alteram o
+comportamento transitório e o erro em regime de quatro sistemas de
+controle. A primeira questão trata da velocidade de um motor síncrono de
+ímãs permanentes e do esforço necessário para acelerar a carga. A
+segunda acompanha o abastecimento de dois reservatórios e investiga em
+que condições se consegue manter a pressão de serviço no chuveiro. A
+terceira compara duas formas de controlar a mesma planta de terceira
+ordem. A quarta relaciona a velocidade do motor de um portão ao
+deslocamento que ainda ocorre após o acionamento do fim de curso.
+
+Em cada questão, as hipóteses de modelagem estabelecem quais fenômenos
+entram nas equações e em que condições os resultados podem ser
+interpretados. O lugar geométrico das raízes orienta a escolha dos polos
+e dos ganhos. Na realimentação de estados, a posição dos polos também
+determina a rapidez com que o observador recupera a condição inicial da
+planta. As simulações no MATLAB e no Simulink confrontam essas previsões
+com grandezas mensuráveis, como corrente, pressão, tempo de acomodação e
+posição de parada. Os comandos e suas respostas acompanham as deduções
+para permitir a reprodução dos ensaios e a verificação das escolhas de
+projeto.
+
+\section{Premissas e convenções}\label{premissas-e-convenuxe7uxf5es}
+
+Este trabalho apresenta o modelo, o projeto e a avaliação dos
+controladores do PMSM, dos reservatórios hidráulicos, da planta de
+terceira ordem e do portão pivotante robô. As grandezas de simulação são
+expressas em SI. A rede hidráulica também emprega mca para indicar carga
+de pressão e L/min para facilitar a comparação das vazões.
+
+\begin{itemize}
+\item
+  A ordem dos quatro integrantes segue a lista da capa. Na expressão das
+  matrículas, a descrição da dezena após o símbolo é lida como
+  identificação de \(D_j\). Assim, o denominador é \(\sum_{j=i}^n D_j\),
+  e em \(J_L\) a soma abrange toda a equipe. Com essa convenção, a
+  parcela da massa do portão é 5,0532 kg e a carga do motor equivale a
+  14,51 vezes a inércia do rotor. Esses resultados são coerentes com os
+  fatores 80 e 8 usados pelo enunciado e com o par oscilatório da Q3. Na
+  leitura alternativa com produto, a parcela da massa teria mediana de
+  0,095 kg em 20 000 equipes e, nesta equipe, os parâmetros seriam
+  0,149795, 0,307890, 0,493474 e 0,103131, com carga de 0,0018724 kg·m²
+  e massa de 40,1008 kg. O bloco elétrico é identificado como \(G_1\)
+  pelo diagrama, com \(L_q\) no eixo em quadratura.
+\item
+  Na Q2, interpreta-se \(\min(D_1)\) como \(\min(D_i)\), o que dá 43
+  L/min para a bomba de poço. Adota-se o raio da caixa 1 em decímetros e
+  o da caixa 2 em metros. Esses valores dão alturas e capacidades da
+  ordem das dimensões descritas.
+\item
+  Adota-se \(N_1=\ell_1/n+3\min(D_i)\) e arredondam-se \(N_1,N_2\) para
+  78 e 25. A regra de bitola para o cano 2 usa \(D_i\) conforme escrito
+  e fornece 3/4 pol.
+\item
+  As conexões são divididas entre os acréscimos \(\text{0,85}R\) e
+  \(\text{1,2}R\). Nas 25 conexões do cano 2, a conexão excedente recebe
+  \(\text{1,2}R\). As perdas são lineares na vazão. Adota-se
+  \(L_h=\text{2,0}\times10^6\ \mathrm{Pa\,s^2/m^3}\) por metro no cano 1
+  com a bomba.
+\item
+  O eixo vertical da rede hidráulica tem origem na base da caixa 2, na
+  altura dos pontos de consumo. O cano 1 descarrega no topo da caixa 2.
+  A bomba pressurizadora fica nesse cano e alimenta a caixa 2 hermética.
+  A curva \(P_b\) é em mca, com \(\omega\) em rad/s e vazão em
+  \(\mathrm{m^3/s}\).
+\item
+  O índice politrópico vale 1,2. Para a caixa hermética alimentada por
+  gravidade, o estado inicial é caixa 2 vazia com ar à pressão
+  atmosférica. O limiar do chuveiro é avaliado com a pressão que resulta
+  da sua abertura.
+\item
+  Na Q4, os 25 rpm são medidos na coroa. O raio do pneu é 0,075 m. O
+  modelo considera redução ideal e irreversível, rolamento sem
+  deslizamento e pivô vertical. O modelo despreza a inércia do conjunto
+  montado na ponta, o atrito do pivô e o atrito de rolamento.
+\item
+  \textbf{Q1.} O controle orientado a campo mantém \(i_d=0\). No modelo
+  do enunciado, o torque é proporcional a \(i_q\) e a dinâmica elétrica
+  usa a indutância de eixo em quadratura \(L_q\).
+\item
+  \textbf{Unidades.} A unidade de \(J_m\) é \(\mathrm{kg\,m^2}\) e a de
+  \(B_m\) é \(\mathrm{N\,m\,s/rad}\) na Q1 e na Q4. Na Q2, a grafia
+  ``2,0x⁶'' indica o valor \(\text{2,0}\times10^6\) da inertância por
+  metro de cano.
+\item
+  \textbf{Pontos de consumo.} A rede da Q2 representa uma torneira e um
+  chuveiro. Cada ponto tem pulsos de 10 min a cada 2 h, com defasagem de
+  1 h e aberturas em instantes distintos.
+\item
+  \textbf{Q4.} A abertura total adotada é de \(90^\circ\). O ensaio
+  parte do portão fechado, com comando de abertura em \(t=0\) e
+  fechamento em \(t=30\ \mathrm{s}\). Essa sequência permite medir os
+  dois acionamentos dos fins de curso e verificar o retorno à posição
+  inicial.
+\end{itemize}
+
+\subsection{Verificação dos parâmetros de
+matrícula}\label{verificauxe7uxe3o-dos-paruxe2metros-de-matruxedcula}
+
+\begin{ComandosMATLAB}
+>> format long g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> mat = [22250362 22251336 22252624 22250359];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> D = mod(mat,100)
+
+D =
+
+    62    36    24    59
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> C = mod(mat,1000)
+
+C =
+
+   362   336   624   359
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p = arrayfun(@(i) sum(C(i:end))/sum(D(i:end)),1:numel(mat))
+
+p =
+
+          9.28729281767956          11.0840336134454          11.8433734939759          6.08474576271186
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p1 = p(1); p2 = p(2); p3 = p(3); p4 = p(4);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> JL = sum(C)/(80*sum(D))
+
+JL =
+
+         0.116091160220994
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> J = 0.008 + JL
+
+J =
+
+         0.124091160220994
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> obtido = [p JL J]
+
+obtido =
+
+          9.28729281767956          11.0840336134454          11.8433734939759          6.08474576271186         0.116091160220994         0.124091160220994
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> referencia = [9.2872928177 11.0840336134 11.8433734940 6.0847457627 0.1160911602 0.1240911602]
+
+referencia =
+
+              9.2872928177             11.0840336134              11.843373494              6.0847457627              0.1160911602              0.1240911602
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> diferenca = obtido - referencia
+
+diferenca =
+
+     -2.04405381509787e-11      4.53770354624794e-11     -2.40962805264644e-11      1.18642873303543e-11      2.09944700513276e-11      2.09944839291154e-11
+\end{ComandosMATLAB}
+
+\clearpage
+
+\section{Questão 1 --- Controle de velocidade do
+PMSM}\label{questuxe3o-1-controle-de-velocidade-do-pmsm}
+
+Para acelerar o motor síncrono de ímãs permanentes até 100 rad/s, é
+preciso produzir torque enquanto o rotor e a carga ganham velocidade.
+Como a carga está acoplada diretamente ao eixo, ambos giram à mesma
+velocidade e suas inércias se somam. A inércia total adotada foi de
+0,12409 kg·m². No controle orientado a campo, admite-se que a corrente
+de eixo direto seja mantida em zero. Com essa hipótese, o torque é
+proporcional à corrente de eixo em quadratura. Primeiro ajusta-se a
+malha interna de corrente, responsável pela produção de torque. Em
+seguida, projeta-se o controlador proporcional-integral (PI) de
+velocidade para obter amortecimento de 0,707 e erro estacionário nulo. O
+ensaio final avalia quanto a velocidade ultrapassa a referência e quais
+picos de corrente e tensão acompanham a aceleração.
+
+Os parâmetros do enunciado são \(R_s=\text{1,2}\ \Omega\),
+\(L_q=\text{8,4}\ \mathrm{mH}\), \(K_b=\text{0,05}\ \mathrm{V\,s/rad}\),
+\(K_T=\text{1,89}\ \mathrm{N\,m/A}\),
+\(B_m=\text{0,02}\ \mathrm{N\,m\,s/rad}\),
+\(J_m=\text{0,008}\ \mathrm{kg\,m^2}\), \(K_{in}=13\) e
+\(T_{in}=\text{0,004}\ \mathrm s\). O eixo acopla diretamente o rotor à
+carga. Assim, \(J=J_m+J_L=\text{0,1240911602}\ \mathrm{kg\,m^2}\). Na
+equação elétrica, a força contraeletromotriz se opõe à tensão aplicada e
+cresce com a velocidade. Na equação mecânica, a diferença entre o torque
+eletromagnético e o atrito acelera o conjunto. A inércia total
+corresponde a cerca de 15,5 vezes a inércia do rotor, o que reduz a
+aceleração para o mesmo torque. As relações de tensão, corrente e
+velocidade do diagrama FOC são
+
+\[\begin{gathered}
+V_q = \frac{K_{in}}{1+sT_{in}}\bigl(I_{qs,r}-K_c I_{qs}\bigr),\\
+(R_s+sL_q)I_{qs} = V_q-K_b W,\\
+(B_m+sJ)W = K_T I_{qs}.
+\end{gathered}\]
+
+Substituindo \(W\) na equação elétrica e reunindo os termos de
+\(I_{qs}\), segue que
+
+\[\left[(R_s+sL_q)+\frac{K_b K_T}{B_m+sJ}+
+       \frac{K_{in}K_c}{1+sT_{in}}\right] I_{qs}
+  =\frac{K_{in}}{1+sT_{in}} I_{qs,r}.\]
+
+Multiplicando pelos denominadores e aplicando \(W/I_{qs}=K_T/(B_m+sJ)\),
+obtém-se
+
+\[\begin{gathered}
+D_0(s)=(R_s+sL_q)(B_m+sJ)(1+sT_{in})+K_bK_T(1+sT_{in}),\\
+G_{\mathrm{int}}(s)=\frac{W(s)}{I_{qs,r}(s)}
+=\frac{K_TK_{in}}{D_0(s)+K_cK_{in}(B_m+sJ)}.
+\end{gathered}\]
+
+Outra construção usa \(G_3\operatorname{feedback}(G_1,K_bK_TG_2)\) como
+o caminho da corrente. Em seguida, fecha-se a realimentação \(K_c\) e
+multiplica-se o resultado por \(K_TG_2\). Os dois caminhos deram os
+mesmos polos e coeficientes de referência e respostas em frequência com
+diferença máxima inferior a \(8\times10^{-13}\) no teste.
+
+\begin{ComandosMATLAB}
+>> addpath('simulink');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Rs = 1.2;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Lq = 8.4e-3;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Kb = 0.05;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> KT = 1.89;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Bm = 0.02;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> mat = [22250362 22251336 22252624 22250359];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> D = mod(mat,100);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> C = mod(mat,1000);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p = arrayfun(@(i) sum(C(i:end))/sum(D(i:end)),1:numel(mat));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> JL = sum(C)/(80*sum(D));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> J = 0.008 + JL;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Kin = 13;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Tin = 0.004;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> s = tf('s');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> D0 = (Rs+s*Lq)*(Bm+s*J)*(1+s*Tin) + Kb*KT*(1+s*Tin);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> P0 = KT*Kin / D0;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Pkc = Kin*(Bm+s*J)/D0;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> G1 = 1/(Rs+s*Lq);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> G2 = 1/(Bm+s*J);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> G3 = Kin/(1+s*Tin);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Lcorr = G3*feedback(G1,Kb*KT*G2);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> format long g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [~,den0] = tfdata(P0,'v')
+
+den0 =
+
+      4.16946298342541e-06       0.00163867531491713         0.149551392265193                    0.1185
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> polos_abertos = sort(pole(P0))
+
+polos_abertos =
+
+                      -250
+           -142.2189577934
+        -0.799356898742294
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> z_kc = zero(Pkc)
+
+z_kc =
+
+        -0.161171834999221
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ref_den = [4.169462983e-6 1.638675315e-3 1.495513923e-1 0.1185]
+
+ref_den =
+
+           4.169462983e-06            0.001638675315              0.1495513923                    0.1185
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> dif_den = den0-ref_den
+
+dif_den =
+
+      4.25414674461947e-16       -8.287294461784e-14     -3.48066298005989e-11                         0
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> dif_polos = polos_abertos-[-250;-142.219;-0.79936]
+
+dif_polos =
+
+       5.6843418860808e-14
+      4.22066002272459e-05
+      3.10125770575098e-06
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> dif_zero = z_kc-(-0.161172)
+
+dif_zero =
+
+      1.65000779150937e-07
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Kteste = 0.1;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Hd = minreal(KT*G2*feedback(Lcorr,Kteste));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Ha = KT*Kin/(D0+Kteste*Kin*(Bm+s*J));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> wteste = [0 1 10 100 1000];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> err_freq = max(abs(freqresp(Hd,wteste)-freqresp(Ha,wteste)),[],'all')
+
+err_freq =
+
+      5.54951617168815e-14
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> erro_rel_lgr = max(abs(freqresp(Lcorr,wteste)./freqresp(Pkc,wteste)-1),[],'all')
+
+erro_rel_lgr =
+
+     0
+\end{ComandosMATLAB}
+
+\subsection{a) Realimentação de
+corrente}\label{a-realimentauxe7uxe3o-de-corrente}
+
+Seleciona-se o ganho que acelera a resposta elétrica sem introduzir
+oscilação excessiva na corrente.
+
+A equação do LGR é
+
+\[1+K_c P_c(s)=0,\qquad
+P_c(s)=\frac{K_{in}(B_m+sJ)}{D_0(s)}.\]
+
+Para manter bem amortecidos os polos elétricos, adota-se
+\(\zeta_e=\text{0,9}\) nesse par. Normaliza-se o denominador da malha
+interna para \(s^3+A_2s^2+(B_0+B_cK_c)s+C_0+C_cK_c\). Se o par for
+\(-\sigma_e\pm j\sigma_e\sqrt{1-\zeta_e^2}/\zeta_e\) e o polo mecânico
+for \(-r_e\), a comparação de coeficientes dá
+
+\[\begin{gathered}
+r_e=A_2-2\sigma_e,\\
+B_0+B_cK_c=\sigma_e^2/\zeta_e^2+2\sigma_e r_e,\\
+C_0+C_cK_c=\sigma_e^2 r_e/\zeta_e^2 .
+\end{gathered}\]
+
+O ponto escolhido no LGR é \(-\text{196,19}+j\text{95,019}\), com
+\(K_c=\text{0,030760}\). O polo mecânico fica em \(-\text{0,63846}\) e o
+par elétrico tem taxa de decaimento de
+\(\text{196,19}\ \mathrm{s^{-1}}\). Com o ganho nulo, o polo elétrico
+mais lento estava em \(-\text{142,219}\).
+\[G_{\mathrm{int}}(s)\simeq\frac{\text{24,57}}{\text{4,1695}\times10^{-6}s^3+\text{0,0016387}s^2+\text{0,19917}s+\text{0,12650}}.\]
+
+\begin{ComandosMATLAB}
+>> format short g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> zeta_e = 0.9
+
+zeta_e =
+
+          0.9
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [~,d] = tfdata(P0,'v')
+
+d =
+
+   4.1695e-06    0.0016387      0.14955       0.1185
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> A2 = d(2)/d(1)
+
+A2 =
+
+       393.02
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> B0 = d(3)/d(1)
+
+B0 =
+
+        35868
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> C0 = d(4)/d(1)
+
+C0 =
+
+        28421
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Bc = Kin*J/d(1)
+
+Bc =
+
+    3.869e+05
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Cc = Kin*Bm/d(1)
+
+Cc =
+
+        62358
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> r_e = @(sig) A2-2*sig;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ganho_e = @(sig) ((sig/zeta_e)^2 + 2*sig*r_e(sig) - B0)/Bc;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> cond_e = @(sig) (sig/zeta_e)^2*r_e(sig)-C0-Cc*ganho_e(sig);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sig_e = fzero(cond_e,[0.35*A2 0.5*A2])
+
+sig_e =
+
+       196.19
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pd_e = sig_e*(-1+1i*sqrt(1-zeta_e^2)/zeta_e)
+
+pd_e =
+
+      -196.19 +     95.019i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> fase_e = rad2deg(angle(evalfr(Pkc,pd_e)))
+
+fase_e =
+
+   180
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [Kc,polos_e] = rlocfind(Pkc,pd_e)
+
+Kc =
+
+      0.03076
+
+
+polos_e =
+
+      -196.19 +     95.019i
+      -196.19 -     95.019i
+     -0.63846 +          0i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> min(abs(polos_e-pd_e))
+
+ans =
+
+   8.6441e-14
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Gint = KT*Kin/(D0+Kc*Kin*(Bm+s*J));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [num_int,den_int] = tfdata(Gint,'v')
+
+num_int =
+
+            0            0            0        24.57
+
+
+den_int =
+
+   4.1695e-06    0.0016387      0.19917       0.1265
+\end{ComandosMATLAB}
+
+\subsection{b) PI de velocidade}\label{b-pi-de-velocidade}
+
+Busca-se rastrear um degrau de velocidade com erro estacionário nulo e
+amortecimento de 0,707 no par dominante.
+
+A planta interna tem ganho DC finito e não nulo. A ação integral eleva o
+tipo da malha de velocidade para um e fornece erro estacionário zero ao
+degrau se a malha for estável. A equação do LGR para a forma do PI é
+
+\[C_1(s)=K_p\frac{s+z}{s},\quad K_i=K_pz,\qquad
+1+K_p\left[\frac{s+z}{s}G_{\mathrm{int}}(s)\right]=0.\]
+
+Adotou-se \(\omega_n=15\ \mathrm{rad/s}\) para a nova inércia. Com
+\(\zeta=\text{0,707}\), a estimativa \(4/(\zeta\omega_n)\) é de 0,38 s e
+a taxa desejada de decaimento é inferior à do par elétrico por um fator
+de 18. Para \(s_d=-\text{10,605}+j\text{10,608}\), define-se
+\(Q=-s_d/G_{\mathrm{int}}(s_d)\). Seguem
+
+\[K_p=\frac{\operatorname{Im}Q}{\operatorname{Im}s_d},\qquad
+K_i=\operatorname{Re}Q-K_p\operatorname{Re}s_d,\qquad z=\frac{K_i}{K_p}.\]
+
+O LGR fornece \(K_p=\text{0,15179}\), \(z=\text{9,9759}\) e
+\(K_i=\text{1,5142}\). Os outros polos estão em
+\(-\text{185,90}\pm j\text{71,402}\).
+
+\begin{ComandosMATLAB}
+>> zeta = 0.707
+
+zeta =
+
+        0.707
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> wn = 15
+
+wn =
+
+    15
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pd = wn*(-zeta+1i*sqrt(1-zeta^2))
+
+pd =
+
+      -10.605 +     10.608i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> q = -pd/evalfr(Gint,pd)
+
+q =
+
+    -0.095496 +     1.6102i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Kp_alvo = imag(q)/imag(pd)
+
+Kp_alvo =
+
+      0.15179
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Ki_alvo = real(q)-Kp_alvo*real(pd)
+
+Ki_alvo =
+
+       1.5142
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> z = Ki_alvo/Kp_alvo
+
+z =
+
+       9.9759
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Ppi = ((s+z)/s)*Gint;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> fase_pi = rad2deg(angle(evalfr(Ppi,pd)))
+
+fase_pi =
+
+  -180
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [Kp,polos_PI] = rlocfind(Ppi,pd)
+
+Kp =
+
+      0.15179
+
+
+polos_PI =
+
+       -185.9 +     71.402i
+       -185.9 -     71.402i
+      -10.605 +     10.608i
+      -10.605 -     10.608i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> min(abs(polos_PI-pd))
+
+ans =
+
+   7.5364e-15
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Ki = Kp*z
+
+Ki =
+
+       1.5142
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> C1 = Kp*(s+z)/s;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> T = feedback(C1*Gint,1);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> erro_analitico = abs(1-dcgain(T))
+
+erro_analitico =
+
+     0
+\end{ComandosMATLAB}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+1. LGRs da realimentação de corrente e do PI de velocidade, sobrepostos
+com os pontos selecionados.}]{figs/q1_lgr.png}
+\caption{Figura 1. LGRs da realimentação de corrente e do PI de
+velocidade, sobrepostos com os pontos selecionados.}
+\end{figure}
+
+Na Figura 1, os pontos marcados correspondem aos ganhos de corrente e de
+velocidade. A parte real do par elétrico chega a −196,19 s⁻¹, bem à
+esquerda do par de velocidade em −10,605 ± j10,608 s⁻¹.
+
+\subsection{c) Pré-filtro de
+referência}\label{c-pruxe9-filtro-de-referuxeancia}
+
+O objetivo é reduzir o pico da velocidade mantendo a sintonia do PI.
+
+O PI introduz um zero de malha fechada em \(-z\). Insere-se
+\(F(s)=z/(s+z)\) antes do somador de referência. Na transferência de
+referência para velocidade, o polo de \(F\) cancela o zero de
+\(T(s)=C_1G_{\mathrm{int}}/(1+C_1G_{\mathrm{int}})\). O pré-filtro tem
+ganho DC unitário e preserva os polos do controlador em malha fechada. A
+resposta analítica ao degrau apresenta \(\text{23,40}\%\) de sobressinal
+sem o pré-filtro e \(\text{4,30}\%\) com ele.
+
+\begin{ComandosMATLAB}
+>> F = z/(s+z);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> TF = minreal(F*T);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> zero(T)
+
+ans =
+
+      -9.9759
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> zero(TF)
+
+ans =
+
+  0x1 empty double column vector
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> med_sem = stepinfo(T,'SettlingTimeThreshold',0.02)
+
+med_sem = 
+
+  struct with fields:
+
+         RiseTime: 0.054005
+    TransientTime: 0.334
+     SettlingTime: 0.334
+      SettlingMin: 0.90181
+      SettlingMax: 1.234
+        Overshoot: 23.403
+       Undershoot: 0
+             Peak: 1.234
+         PeakTime: 0.1521
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> med_com = stepinfo(TF,'SettlingTimeThreshold',0.02)
+
+med_com = 
+
+  struct with fields:
+
+         RiseTime: 0.14384
+    TransientTime: 0.40699
+     SettlingTime: 0.40699
+      SettlingMin: 0.90065
+      SettlingMax: 1.043
+        Overshoot: 4.3046
+       Undershoot: 0
+             Peak: 1.043
+         PeakTime: 0.30397
+\end{ComandosMATLAB}
+
+\subsection{d) Avaliação no
+Simulink}\label{d-avaliauxe7uxe3o-no-simulink}
+
+Comparam-se três configurações para distinguir o efeito do pré-filtro do
+efeito da realimentação de corrente.
+
+Aplica-se um degrau de \(100\ \mathrm{rad/s}\). Os ensaios usam o mesmo
+PI e variam apenas a seleção do pré-filtro ou o ganho de realimentação
+de corrente. O Scope de controle registra \(I_{qs,r}\). Os registros
+adicionais medem a corrente \(I_{qs}\) e a tensão \(V_q\).
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+2. Diagrama FOC do Simulink com malhas de corrente e
+velocidade.}]{figs/q1_simulink.png}
+\caption{Figura 2. Diagrama FOC do Simulink com malhas de corrente e
+velocidade.}
+\end{figure}
+
+Na Figura 2, a corrente fecha a malha interna e a velocidade fecha a
+externa. A chave de pré-filtro permite comparar os dois ensaios de 100
+rad/s com os mesmos ganhos.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+3. Scope com referência em amarelo e velocidade em azul, em rad/s. Tempo
+em segundos.}]{figs/q1_scope_real_ry.png}
+\caption{Figura 3. Scope com referência em amarelo e velocidade em azul,
+em rad/s. Tempo em segundos.}
+\end{figure}
+
+A velocidade ultrapassa a referência até 104,31 rad/s (Figura 3). A
+partir de 0,407 s, permanece dentro da faixa de 2\% em torno de 100
+rad/s.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+4. Scope de corrente de referência, em ampères. Tempo em
+segundos.}]{figs/q1_scope_real_u.png}
+\caption{Figura 4. Scope de corrente de referência, em ampères. Tempo em
+segundos.}
+\end{figure}
+
+Na Figura 4, o comando de corrente atinge 5,696 A na aceleração e
+diminui à medida que o erro de velocidade se reduz. O pico de corrente
+efetiva no motor é outra medição, obtida após a dinâmica do inversor e
+dos enrolamentos.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+5. Velocidade do motor com e sem pré-filtro e realimentação de
+corrente.}]{figs/q1_comparacao.png}
+\caption{Figura 5. Velocidade do motor com e sem pré-filtro e
+realimentação de corrente.}
+\end{figure}
+
+Na Figura 5, o maior pico ocorre com o PI sem pré-filtro, quando a
+velocidade chega a 123,40 rad/s. Com o pré-filtro e a realimentação de
+corrente, o pico cai para 104,31 rad/s ao custo de uma subida mais
+lenta.
+
+\begin{ComandosMATLAB}
+>> mdl = 'q1_pmsm'; load_system(mdl);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> com = sim(mdl);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = Simulink.SimulationInput(mdl);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sem = sim(in.setBlockParameter([mdl '/Ativar prefiltro'],'Value','0'));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sem_kc = sim(in.setBlockParameter([mdl '/Realimentacao Kc'],'Gain','0'));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sim_com = stepinfo(com.y.Data,com.y.Time,100,'SettlingTimeThreshold',0.02)
+
+sim_com = 
+
+  struct with fields:
+
+         RiseTime: 0.14381
+    TransientTime: 0.40699
+     SettlingTime: 0.40699
+      SettlingMin: 90.086
+      SettlingMax: 104.31
+        Overshoot: 4.3065
+       Undershoot: 3.543e-67
+             Peak: 104.31
+         PeakTime: 0.30579
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sim_sem = stepinfo(sem.y.Data,sem.y.Time,100,'SettlingTimeThreshold',0.02)
+
+sim_sem = 
+
+  struct with fields:
+
+         RiseTime: 0.054005
+    TransientTime: 0.334
+     SettlingTime: 0.334
+      SettlingMin: 90.081
+      SettlingMax: 123.4
+        Overshoot: 23.403
+       Undershoot: 0
+             Peak: 123.4
+         PeakTime: 0.15228
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sim_sem_kc = stepinfo(sem_kc.y.Data,sem_kc.y.Time,100,'SettlingTimeThreshold',0.02)
+
+sim_sem_kc = 
+
+  struct with fields:
+
+         RiseTime: 0.14208
+    TransientTime: 0.23674
+     SettlingTime: 0.23674
+      SettlingMin: 90.104
+      SettlingMax: 100.49
+        Overshoot: 0.48899
+       Undershoot: 3.5432e-67
+             Peak: 100.49
+         PeakTime: 0.33346
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pico_u = [max(abs(com.u.Data)) max(abs(sem.u.Data)) max(abs(sem_kc.u.Data))]
+
+pico_u =
+
+       5.6961       15.823       4.8349
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pico_iq = [max(abs(com.iq.Data)) max(abs(sem.iq.Data)) max(abs(sem_kc.iq.Data))]
+
+pico_iq =
+
+       45.091          121        50.57
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pico_vq = [max(abs(com.vq.Data)) max(abs(sem.vq.Data)) max(abs(sem_kc.vq.Data))]
+
+pico_vq =
+
+        56.04       166.83       62.672
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> erro_ao_fim = abs(100-[com.y.Data(end) sem.y.Data(end) sem_kc.y.Data(end)])
+
+erro_ao_fim =
+
+   1.4933e-05   1.2022e-05   1.1581e-09
+\end{ComandosMATLAB}
+
+O efeito do pré-filtro pode ser isolado pelas duas primeiras colunas de
+resultados da Tabela 1, nas quais o ganho de corrente é o mesmo.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2600}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1900}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1800}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1800}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1900}}@{}}
+\caption{Desempenho do PMSM no degrau de 100 rad/s.}\tabularnewline
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Especificação
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(K_c\) e pré-filtro
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(K_c\) sem pré-filtro
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pré-filtro e \(K_c=0\)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Especificação
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(K_c\) e pré-filtro
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(K_c\) sem pré-filtro
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pré-filtro e \(K_c=0\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\zeta\) do par & \(\text{0,707}\) & \(\text{0,707}\) &
+\(\text{0,707}\) & --- \\
+Erro estacionário analítico & \(0\) & \(0\) & \(0\) & \(0\) \\
+Sobressinal & Reduzir com pré-filtro & \(\text{4,31}\%\) &
+\(\text{23,40}\%\) & \(\text{0,49}\%\) \\
+Acomodação a 2\% (s) & --- & \(\text{0,4070}\) & \(\text{0,3340}\) &
+\(\text{0,2367}\) \\
+Subida de 10\% a 90\% (s) & --- & \(\text{0,1438}\) & \(\text{0,0540}\)
+& \(\text{0,1421}\) \\
+Pico de \(\lvert I_{qs,r}\rvert\) (A) & --- & \(\text{5,696}\) &
+\(\text{15,823}\) & \(\text{4,835}\) \\
+Pico de \(\lvert I_{qs}\rvert\) (A) & --- & \(\text{45,091}\) &
+\(\text{121,000}\) & \(\text{50,570}\) \\
+Pico de \(\lvert V_q\rvert\) (V) & --- & \(\text{56,040}\) &
+\(\text{166,830}\) & \(\text{62,672}\) \\
+\end{longtable}
+
+O pré-filtro reduz o sobressinal e o pico de corrente do motor de 121,00
+para 45,09 A. A acomodação permanece abaixo de meio segundo no ensaio
+com o pré-filtro e a realimentação de corrente.
+
+\subsection{Conclusão da questão 1}\label{conclusuxe3o-da-questuxe3o-1}
+
+O controlador de velocidade atingiu o amortecimento de 0,707
+especificado para o par de polos dominante e apresentou erro
+estacionário nulo no modelo analítico. Ainda assim, com o PI sozinho na
+malha de velocidade, o motor atingiu 123,40 rad/s para uma referência de
+100 rad/s. Esse resultado motivou o uso do pré-filtro. O PI introduz um
+zero na função de transferência entre a referência e a velocidade. Ao
+compensar esse zero na entrada, pôde-se suavizar a aceleração mantendo
+os ganhos já projetados para as duas malhas.
+
+No Simulink, o pré-filtro reduziu o pico de velocidade para 104,31 rad/s
+e o sobressinal de 23,40\% para 4,31\%. O pico de corrente caiu de
+121,00 para 45,09 A, e o de tensão, de 166,83 para 56,04 V. O tempo para
+a velocidade entrar e permanecer na faixa de 2\% passou de 0,334 para
+0,407 s. Para avaliar a aplicação em bancada, seria preciso comparar os
+picos de 45,09 A e 56,04 V com os limites do motor e do inversor e
+repetir o ensaio incluindo a saturação do acionamento.
+
+\clearpage
+
+\section{Questão 2 --- Controle hidráulico dos
+reservatórios}\label{questuxe3o-2-controle-hidruxe1ulico-dos-reservatuxf3rios}
+
+O projeto deve abastecer dois reservatórios e atender à demanda de um
+chuveiro, respeitando os limiares da boia e a disponibilidade de água na
+entrada da bomba. Para identificar qual restrição determina o
+desempenho, compara-se a mesma sequência de consumo em três
+configurações. A primeira usa gravidade com caixas abertas. A segunda
+isola o efeito da compressão do ar na caixa de jusante. A terceira
+acrescenta pressão por meio de uma bomba e permite avaliar a diferença
+entre atingir 12 mca em um ensaio local e sustentar o fornecimento ao
+longo de um dia.
+
+O modelo usa tempo em segundos, vazões em \(\mathrm{m^3/s}\) e cargas
+hidráulicas em metros de coluna d'água (mca). Com
+\(\rho=1000\ \mathrm{kg/m^3}\) e \(g=\text{9,81}\ \mathrm{m/s^2}\), a
+pressão SI em pascal é \(p=\rho gH\). Cada valor de resistência em
+\(\mathrm{mca/(m^3/min)}\) é multiplicado por 60 para uso com vazão em
+\(\mathrm{m^3/s}\). A base da caixa 2 e os pontos de consumo estão no
+nível de referência. A saída da caixa 1 está em
+\(h_1=\text{3,8}\ \mathrm m\) e o cano 1 descarrega no topo da caixa 2
+em \(H_2=\text{4,048}\ \mathrm m\).
+
+As dimensões da Tabela 2 determinam a conversão entre volume acumulado e
+altura, e as resistências determinam a vazão para uma dada diferença de
+carga.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2700}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2700}}@{}}
+\caption{Geometria dos reservatórios e resistência dos
+canos.}\tabularnewline
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Grandeza
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Caixa 1 ou cano 1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Caixa 2 ou cano 2
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Grandeza
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Caixa 1 ou cano 1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Caixa 2 ou cano 2
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Raio do reservatório (m) & \(\text{0,4525}\) & \(\text{0,0905}\) \\
+Área transversal (\(\mathrm{m^2}\)) & \(\text{0,643261}\) &
+\(\text{0,025730}\) \\
+Altura útil (m) & \(\text{1,55458}\) & \(\text{4,048}\) \\
+Bitola do cano & \(1\,\tfrac14\) pol. & \(\tfrac34\) pol. \\
+Comprimento (m) & \(\text{25,55}\) & \(\text{5,7333}\) \\
+Conexões \(\text{0,85}R\) e \(\text{1,2}R\) & \(39+39=78\) &
+\(12+13=25\) \\
+Resistência total (\(\mathrm{s/m^2}\)) & \(474750\) & \(94600\) \\
+\end{longtable}
+
+As áreas valem \(\pi R_i^2\). A caixa 1 armazena \(1\,\mathrm{m^3}\),
+logo sua altura útil é \(1\,\mathrm{m^3}/A_1\). A bomba de poço fornece
+\(Q_b=43\ \mathrm{L/min}=\text{7,1667}\times10^{-4}\ \mathrm{m^3/s}\).
+As resistências dos pontos de consumo são \(R_t=16500\ \mathrm{s/m^2}\)
+e \(R_c=10800\ \mathrm{s/m^2}\).
+
+\subsection{a) Caixas abertas e alimentação por
+gravidade}\label{a-caixas-abertas-e-alimentauxe7uxe3o-por-gravidade}
+
+Verifica-se se a alimentação por gravidade fornece carga suficiente para
+acionar o chuveiro e se a boia respeita os dois limiares.
+
+A conservação de volume dá
+
+\[A_1\dot x_1=Q_b u_b-q_{12},\qquad
+A_2\dot x_2=q_{12}-q_t-q_c .\]
+
+A carga disponível na descarga do cano 1 é \(h_1+x_1-H_2\). Assim,
+
+\[q_{12}=\frac{\max(0,h_1+x_1-H_2)}{R_{1h}}\]
+
+enquanto \(x_2<H_2\). No limite superior da caixa 2, a entrada cessa. A
+caixa 1 por gravidade começa a abastecer a caixa 2 quando
+\(x_1>\text{0,248}\ \mathrm m\). Os integradores dos níveis têm limites
+inferiores iguais a zero. A boia liga abaixo de \(\text{0,25}H_1\) e
+desliga acima de \(\text{0,90}H_1\).
+
+O cano 2 alimenta o nó de consumo. A queda sobre o cano 2 é
+\(R_{2h}(q_t+q_c)\) e a carga na base da caixa 2 aberta vale \(H=x_2\).
+O balanço resulta em
+
+\[H-P=R_{2h}(q_t+q_c),\qquad
+q_t=u_t\frac{P}{R_t},\qquad q_c=u_{c,\mathrm{ef}}\frac{P}{R_c}.\]
+
+Substituindo, obtém-se
+
+\[P=\frac{H}{1+R_{2h}\left(u_t/R_t+u_{c,\mathrm{ef}}/R_c\right)} .\]
+
+Quando há comando para o chuveiro, calcula-se primeiro a pressão de
+teste \(P_{\mathrm{teste}}\) com o chuveiro aberto. Se ela for inferior
+a 3,5 mca, adota-se \(u_{c,\mathrm{ef}}=0\) e recalcula-se o nó. Assim
+se evita aplicar o limiar sobre uma pressão correspondente ao próprio
+chuveiro fechado.
+
+A simulação usa 24 h. A torneira abre por 10 min a cada 2 h. O chuveiro
+tem a mesma duração e período, com primeiro acionamento em 1 h. As
+condições iniciais são \(x_1(0)=\text{0,2}H_1\) e \(x_2(0)=H_2\).
+Primeiro verifica-se a referência de 24 h com o chuveiro sem comando.
+
+\begin{ComandosMATLAB}
+>> addpath('simulink');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> rho = 1000;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> g = 9.81;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pa = 101325/(rho*g);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> npol = 1.2;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> A1 = pi*(0.4525)^2;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> A2 = pi*(0.0905)^2;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> H1 = 1/A1;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> H2 = 4.048;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> h1 = 3.8;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Qb = 43/60000;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> R1h = 474750;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> R2h = 94600;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Rt = 16500;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Rc = 10800;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Pg = @(x2) pa*((H2./(H2-x2)).^npol-1);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Pn = @(H,ut,uc) H./(1+R2h*(ut/Rt+uc/Rc));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Lh = 2e6*25.55/(rho*g);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Jb = 0.008;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Bb = 0.0012;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Kt = 0.25;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> eta = 0.72;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> a0 = 0.8;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> a2 = 1e9;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> format short g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> A1
+
+A1 =
+
+      0.64326
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> A2
+
+A2 =
+
+      0.02573
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> H1
+
+H1 =
+
+       1.5546
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> H2
+
+H2 =
+
+        4.048
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> R1h
+
+R1h =
+
+      474750
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> R2h
+
+R2h =
+
+       94600
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Qb
+
+Qb =
+
+   0.00071667
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p_torneira = Pn(H2,1,0)
+
+p_torneira =
+
+      0.60119
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p_chuveiro = Pn(H2,0,1)
+
+p_chuveiro =
+
+      0.41479
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p_ambos = Pn(H2,1,1)
+
+p_ambos =
+
+      0.26129
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> qt_max = 60000*p_torneira/Rt
+
+qt_max =
+
+       2.1861
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> q12_lim = 60000*max(0,h1+[0.25 0.9]*H1-H2)/R1h
+
+q12_lim =
+
+     0.017775      0.14548
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> tempo_reposicao_min = (0.9-0.25)*H1*A1/Qb/60
+
+tempo_reposicao_min =
+
+       15.116
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> mdl = 'q2a_boia'; load_system(mdl);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = Simulink.SimulationInput(mdl);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ref = sim(in.setBlockParameter([mdl '/Comando chuveiro'],'Amplitude','0'));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x1_final_ref = ref.y.Data(end)
+
+x1_final_ref =
+
+       1.1182
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x2_min_ref = min(ref.x2.Data)
+
+x2_min_ref =
+
+       2.5513
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> dif_24h = [x1_final_ref-1.115 x2_min_ref-2.54]
+
+dif_24h =
+
+    0.0032473     0.011304
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> exato_24h = [1.11824729156581 2.55131331616487]
+
+exato_24h =
+
+       1.1182       2.5513
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> dif_com_cheque = [x1_final_ref x2_min_ref]-exato_24h
+
+dif_com_cheque =
+
+     5.36e-11  -9.4713e-06
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> saida_aberta = sim(mdl); out = saida_aberta;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x1_faixa = [min(out.y.Data) max(out.y.Data)]
+
+x1_faixa =
+
+      0.31092       1.3991
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x2_faixa = [min(out.x2.Data) max(out.x2.Data)]
+
+x2_faixa =
+
+       2.5513        4.048
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pressao_ch_max = max(out.p_ch_teste.Data)
+
+pressao_ch_max =
+
+      0.40037
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> vazoes_max_Lmin = 60000*[max(out.q12.Data) max(out.qt.Data) max(out.qc.Data) max(out.u.Data)]
+
+vazoes_max_Lmin =
+
+      0.14548       2.1861            0           43
+\end{ComandosMATLAB}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+6. Modelo Simulink das caixas abertas com boia e trens de
+pulsos.}]{figs/q2a_simulink.png}
+\caption{Figura 6. Modelo Simulink das caixas abertas com boia e trens
+de pulsos.}
+\end{figure}
+
+A boia mede o nível do primeiro reservatório e comanda a bomba de poço
+(Figura 6). A torneira e o chuveiro retiram água do segundo reservatório
+em horários alternados.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+7. Balanço de vazões e nível da caixa 1 (Q2A).}]{figs/q2a_caixa_1.png}
+\caption{Figura 7. Balanço de vazões e nível da caixa 1 (Q2A).}
+\end{figure}
+
+Na Figura 7, o bloco integrador acumula a diferença entre o
+abastecimento do poço e a descarga no cano 1. A área de 0,643261 m²
+converte essa diferença em taxa de variação do nível.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+8. Balanço de vazões e nível da caixa 2 (Q2A).}]{figs/q2a_caixa_2.png}
+\caption{Figura 8. Balanço de vazões e nível da caixa 2 (Q2A).}
+\end{figure}
+
+Na Figura 8, a caixa 2 recebe a vazão do cano 1 e perde as vazões dos
+pontos em uso. Sua área de 0,025730 m² faz o mesmo volume retirado
+produzir uma queda de nível maior que na caixa 1.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+9. Cálculo da pressão no nó e repartição da vazão entre torneira e
+chuveiro (Q2A).}]{figs/q2a_rede_hidraulica.png}
+\caption{Figura 9. Cálculo da pressão no nó e repartição da vazão entre
+torneira e chuveiro (Q2A).}
+\end{figure}
+
+A abertura da torneira altera a resistência equivalente da rede (Figura
+9). O chuveiro só contribui para a vazão total quando a pressão
+calculada sob demanda alcança 3,5 mca.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+10. Carga disponível, retenção e vazão do cano 1
+(Q2A).}]{figs/q2a_rede_hidraulica_cano_1.png}
+\caption{Figura 10. Carga disponível, retenção e vazão do cano 1 (Q2A).}
+\end{figure}
+
+Na Figura 10, a retenção impede fluxo reverso quando a carga disponível
+se anula. O segundo bloqueio impede o enchimento da caixa aberta quando
+o nível já chegou ao topo.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+11. Níveis, vazões e pressão de teste do chuveiro para as caixas
+abertas.}]{figs/q2a_niveis_vazoes.png}
+\caption{Figura 11. Níveis, vazões e pressão de teste do chuveiro para
+as caixas abertas.}
+\end{figure}
+
+Na Figura 11, a retirada pela torneira aparece como quedas sucessivas no
+nível da caixa 2. A pressão disponível permanece abaixo de 3,5 mca e a
+vazão efetiva do chuveiro fica em zero.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+12. Scope do nível da caixa 1 e limiar superior da boia, em metros.
+Janela de 2.000 s.}]{figs/q2a_scope_real_ry.png}
+\caption{Figura 12. Scope do nível da caixa 1 e limiar superior da boia,
+em metros. Janela de 2.000 s.}
+\end{figure}
+
+A curva de nível parte de 20\% da altura útil e alcança o limiar de 90\%
+aos 978,491 s (Figura 12). A seguir, a drenagem por gravidade é lenta na
+escala de 2.000 s.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+13. Scope da vazão injetada pela bomba do poço, em m³/s. Janela de 2.000
+s.}]{figs/q2a_scope_real_u.png}
+\caption{Figura 13. Scope da vazão injetada pela bomba do poço, em m³/s.
+Janela de 2.000 s.}
+\end{figure}
+
+Na Figura 13, a vazão do poço forma um patamar de 43 L/min enquanto a
+boia solicita abastecimento. A queda para zero identifica o instante de
+desligamento.
+
+\subsubsection{Conferência independente de 24
+h}\label{conferuxeancia-independente-de-24-h}
+
+Durante o ensaio de referência, a descarga do cano 1 é positiva e o
+nível da caixa 2 fica abaixo de \(H_2\) após a abertura inicial da
+torneira. Entre duas transições de comando, expressa-se o balanço como
+uma equação linear para \([x_1,\ x_2,\ 1]^\mathsf{T}\). Propaga-se esse
+vetor pela exponencial da matriz em cada intervalo, com comutação da
+boia calculada em \(\text{978,49}\ \mathrm{s}\). A próxima religação
+calculada da boia ocorre fora da janela de 24 h.
+
+A solução por intervalos da Tabela 3 permite verificar o integrador
+numérico por um caminho independente.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3700}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2100}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1900}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2300}}@{}}
+\caption{Conferência dos níveis ao fim do primeiro dia.}\tabularnewline
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Referência aproximada
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Simulink
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Solução por intervalos
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Referência aproximada
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Simulink
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Solução por intervalos
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Nível final da caixa 1 (m) & \(\text{1,115}\) & \(\text{1,118247}\) &
+\(\text{1,118247}\) \\
+Nível mínimo da caixa 2 (m) & \(\text{2,54}\) & \(\text{2,551304}\) &
+\(\text{2,551313}\) \\
+\end{longtable}
+
+A diferença entre a simulação e a solução por intervalos é inferior a
+\(10^{-5}\ \mathrm m\) nos dois indicadores. A avaliação utiliza esses
+níveis, calculados com os parâmetros e as equações da rede original.
+Mesmo com a caixa 2 cheia, o chuveiro aberto só receberia
+\(\text{0,4148}\ \mathrm{mca}\), abaixo dos \(\text{3,5}\ \mathrm{mca}\)
+necessários.
+
+\begin{ComandosMATLAB}
+>> format long g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> lambda = 1/(A1*R1h)
+
+lambda =
+
+      3.27452255957742e-06
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x1i = 0.2*H1;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hzero = H2-h1;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> h_eq = hzero+R1h*Qb;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_desliga = -log((h_eq-0.9*H1)/(h_eq-x1i))/lambda
+
+t_desliga =
+
+          978.490750028026
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_liga_seguinte = t_desliga-log((0.25*H1-hzero)/(0.9*H1-hzero))/lambda
+
+t_liga_seguinte =
+
+          642981.649263412
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t0 = 0:7200:79200;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> bordas = sort([t0 t0+600 t_desliga 86400]);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> estado = [x1i;H2;1];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> extremos = estado;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> M = @(ub,ut) [-1/(A1*R1h) 0 (Qb*ub+hzero/R1h)/A1; 1/(A2*R1h) -ut/(A2*(R2h+Rt)) -hzero/(A2*R1h); 0 0 0];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> for i = 1:numel(bordas)-1, tmid=mean(bordas(i:i+1)); estado=expm(M(tmid<t_desliga,mod(tmid,7200)<600)*diff(bordas(i:i+1)))*estado; extremos(:,end+1)=estado; end
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x1_final_exato = estado(1)
+
+x1_final_exato =
+
+          1.11824729156581
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x2_min_exato = min(extremos(2,:))
+
+x2_min_exato =
+
+          2.55131331616487
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x1_min_exato = min(extremos(1,:))
+
+x1_min_exato =
+
+         0.310915917031876
+\end{ComandosMATLAB}
+
+\subsection{b) Caixa 2 hermética}\label{b-caixa-2-hermuxe9tica}
+
+Avalia-se como a compressão do ar altera o enchimento e a pressão
+disponível, mantendo os mesmos pulsos de consumo.
+
+O volume de ar é \(V_a=A_2(H_2-x_2)\). A caixa 2 começa vazia com
+\(p_a=p_{\mathrm{atm}}\). Pela lei politrópica,
+
+\[p_{a,\mathrm{abs}}\,[A_2(H_2-x_2)]^{\text{1,2}}
+ =p_{\mathrm{atm}}\,(A_2H_2)^{\text{1,2}}.\]
+
+Dividindo por \(\rho g\) e subtraindo a pressão atmosférica, expressa-se
+a carga manométrica do ar
+
+\[P_g(x_2)=\frac{p_{\mathrm{atm}}}{\rho g}
+ \left[\left(\frac{H_2}{H_2-x_2}\right)^{\text{1,2}}-1\right].\]
+
+A pressão do ar atua contra a descarga do cano 1 e soma-se à coluna na
+caixa 2. As equações de balanço das duas caixas são as do item a), com
+
+\[q_{12}=\frac{\max(0,h_1+x_1-H_2-P_g)}{R_{1h}},\qquad H=x_2+P_g .\]
+
+Sem consumo, a primeira condição de equilíbrio positivo da caixa 2 é
+\(P_g=h_1+x_1-H_2\). Inverter a expressão politrópica dá
+\(x_2=H_2[1-(1+P_g/(p_{\mathrm{atm}}/\rho g))^{-1/\text{1,2}}]\). Os
+níveis obtidos com essa expressão coincidem com os obtidos com o zero da
+equação de pressão no MATLAB.
+
+\begin{ComandosMATLAB}
+>> format short g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pa
+
+pa =
+
+       10.329
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> npol
+
+npol =
+
+          1.2
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x1eq = [0.25 0.90]*H1
+
+x1eq =
+
+      0.38864       1.3991
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pg_eq = h1+x1eq-H2
+
+pg_eq =
+
+      0.14064       1.1511
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x2eq = arrayfun(@(p) fzero(@(h) Pg(h)-p,[0 0.99*H2]),pg_eq)
+
+x2eq =
+
+     0.045368       0.3412
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> xe_explicito = H2*(1-(1+pg_eq/pa).^(-1/npol))
+
+xe_explicito =
+
+     0.045368       0.3412
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> delta = x2eq-xe_explicito
+
+delta =
+
+  -1.5959e-16   5.5511e-17
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> volumes_L = 1000*A2*x2eq
+
+volumes_L =
+
+       1.1673       8.7792
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p_este = Pn(x2eq+pg_eq,0,1)
+
+p_este =
+
+      0.01906      0.15291
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> mdl = 'q2b_fechada'; saida_fechada = sim(mdl); out = saida_fechada;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x1_faixa = [min(out.y.Data) max(out.y.Data)]
+
+x1_faixa =
+
+      0.31092       1.3991
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x2_faixa = [min(out.x2.Data) max(out.x2.Data)]
+
+x2_faixa =
+
+            0      0.30836
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pressao_ch_max = max(out.p_ch_teste.Data)
+
+pressao_ch_max =
+
+      0.13709
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pg_max = Pg(max(out.x2.Data))
+
+pg_max =
+
+       1.0303
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> vazoes_max_Lmin = 60000*[max(out.q12.Data) max(out.qt.Data) max(out.qc.Data) max(out.u.Data)]
+
+vazoes_max_Lmin =
+
+      0.12959      0.72294            0           43
+\end{ComandosMATLAB}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+14. Modelo de caixas por gravidade com a pressão do ar na caixa
+2.}]{figs/q2b_simulink.png}
+\caption{Figura 14. Modelo de caixas por gravidade com a pressão do ar
+na caixa 2.}
+\end{figure}
+
+Na Figura 14, o fechamento da caixa 2 acrescenta a compressão do ar à
+rede hidráulica. O comando da boia continua dependente do nível da caixa
+1, o que permite comparar o efeito da vedação.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+15. Balanço de vazões e nível da caixa 1 (Q2B).}]{figs/q2b_caixa_1.png}
+\caption{Figura 15. Balanço de vazões e nível da caixa 1 (Q2B).}
+\end{figure}
+
+O balanço da caixa 1 conserva as duas vazões do caso aberto (Figura 15).
+A pressão do ar afeta esse nível indiretamente ao restringir a descarga
+no cano 1.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+16. Balanço de vazões e nível da caixa 2 (Q2B).}]{figs/q2b_caixa_2.png}
+\caption{Figura 16. Balanço de vazões e nível da caixa 2 (Q2B).}
+\end{figure}
+
+Na Figura 16, a caixa hermética inicia vazia, com ar à pressão
+atmosférica. Conforme a água entra, o volume de ar diminui e sua pressão
+aumenta.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+17. Cálculo da pressão no nó e repartição da vazão entre torneira e
+chuveiro (Q2B).}]{figs/q2b_rede_hidraulica.png}
+\caption{Figura 17. Cálculo da pressão no nó e repartição da vazão entre
+torneira e chuveiro (Q2B).}
+\end{figure}
+
+Na Figura 17, a carga na base combina a coluna de água com a
+sobrepressão do ar. Mesmo assim, a pressão máxima de teste no chuveiro
+chega a apenas 0,1372 mca.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+18. Carga disponível, retenção e vazão do cano 1
+(Q2B).}]{figs/q2b_rede_hidraulica_cano_1.png}
+\caption{Figura 18. Carga disponível, retenção e vazão do cano 1 (Q2B).}
+\end{figure}
+
+A sobrepressão do ar é subtraída da carga que move a água pelo cano 1
+(Figura 18). A vazão se anula quando a pressão a jusante equilibra a
+carga disponível.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+19. Níveis, vazões e pressão de teste para a caixa 2 hermética sob a
+mesma carga.}]{figs/q2b_niveis_vazoes.png}
+\caption{Figura 19. Níveis, vazões e pressão de teste para a caixa 2
+hermética sob a mesma carga.}
+\end{figure}
+
+Na Figura 19, a caixa 2 chega a 0,3084 m durante o primeiro dia. O nível
+oscila a cada consumo da torneira, enquanto o ar comprimido limita a
+reposição.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+20. Scope do nível da caixa 1 e limiar superior da boia, em metros.
+Janela de 2.000 s.}]{figs/q2b_scope_real_ry.png}
+\caption{Figura 20. Scope do nível da caixa 1 e limiar superior da boia,
+em metros. Janela de 2.000 s.}
+\end{figure}
+
+Na Figura 20, o primeiro desligamento ocorre em 978,370 s. A proximidade
+com os 978,491 s do caso aberto decorre do predomínio da vazão do poço
+no enchimento inicial.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+21. Scope da vazão injetada pela bomba do poço, em m³/s. Janela de 2.000
+s.}]{figs/q2b_scope_real_u.png}
+\caption{Figura 21. Scope da vazão injetada pela bomba do poço, em m³/s.
+Janela de 2.000 s.}
+\end{figure}
+
+O patamar inicial corresponde aos mesmos 43 L/min da configuração aberta
+(Figura 21). A descida para zero confirma que o relé interrompe o
+abastecimento quando a caixa 1 chega a 90\%.
+
+Com os mesmos pulsos da Q2a, a caixa 2 partiu vazia e atingiu
+\(\text{0,3084}\ \mathrm m\). A pressão máxima de teste foi
+\(\text{0,1372}\ \mathrm{mca}\). A compressão do ar limita o enchimento
+por gravidade, de modo que a vazão de pico na torneira caiu de
+\(\text{2,186}\) para \(\text{0,723}\ \mathrm{L/min}\). O chuveiro
+permaneceu sem vazão nos dois casos.
+
+\subsubsection{Desligamento e religação da
+boia}\label{desligamento-e-religauxe7uxe3o-da-boia}
+
+No início dos ensaios, a bomba de poço enche a caixa 1 até o limiar de
+90\% (1,39912 m). Na caixa aberta, a vazão no cano 1 varia de 0,0178 a
+0,1455 L/min entre os limiares de 25\% e 90\%. A esta vazão, a diferença
+de volume de 650 L leva dias para ser drenada. Na caixa hermética, o ar
+comprimido opõe-se à entrada de água e prolonga o intervalo de drenagem.
+
+A Tabela 4 usa como origem de tempo o início do ensaio, inclusive para a
+religação após vários dias.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2600}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1700}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1900}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1900}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1900}}@{}}
+\caption{Tempos de comutação da boia.}\tabularnewline
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Configuração
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Desligamento a 90\% (s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Religação prevista (s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Religação simulada (s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Religação simulada (dias)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Configuração
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Desligamento a 90\% (s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Religação prevista (s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Religação simulada (s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Religação simulada (dias)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Caixas abertas & 978,491 & 642.981,649 & 642.981,650 & 7,442 \\
+Caixa 2 hermética & 978,370 & 2.243.756,213 & 2.243.737,953 & 25,969 \\
+\end{longtable}
+
+Na configuração aberta, a religação simulada ocorreu a 0,388645 m e
+ficou a 0,001 s da solução analítica. Na configuração hermética,
+integrou-se o balanço em cada trecho do comando da torneira para prever
+a passagem pelo limiar de 25\%. O Simulink obteve a religação 18,26 s
+antes dessa estimativa.
+
+\begin{ComandosMATLAB}
+>> format long g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> limiares = [0.25 0.90]*H1
+
+limiares =
+
+         0.388644896289845          1.39912162664344
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> mdl = 'q2a_boia';
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> zoom = sim(mdl,'StopTime','2000');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_zoom = zoom.u.Time;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> boia_zoom = zoom.u.Data>0;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> desliga_zoom_s = t_zoom(find(diff(boia_zoom)<0,1)+1)
+
+desliga_zoom_s =
+
+          978.490752388456
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ciclo = sim(mdl,'StopTime','691200');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_boia = ciclo.u.Time;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> boia = ciclo.u.Data>0;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_desliga_s = t_boia(find(diff(boia)<0,1)+1)
+
+t_desliga_s =
+
+          978.490752388456
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_religa_s = t_boia(find(diff(boia)>0,1)+1)
+
+t_religa_s =
+
+          642981.650057312
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> lambda = 1/(A1*R1h); hzero = H2-h1;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_abastecimento_s = -log((Qb*R1h-0.90*H1+hzero)/(Qb*R1h-0.20*H1+hzero))/lambda;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_liga_seguinte = t_abastecimento_s-log((0.25*H1-hzero)/(0.9*H1-hzero))/lambda
+
+t_liga_seguinte =
+
+          642981.649263412
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> diferenca_percentual = 100*(t_religa_s-t_liga_seguinte)/t_liga_seguinte
+
+diferenca_percentual =
+
+      1.23471658775075e-07
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> nivel_nas_comutacoes = ciclo.y.Data([find(diff(boia)<0,1) find(diff(boia)>0,1)]+1)
+
+nivel_nas_comutacoes =
+
+          1.39912162664344
+         0.388644896289844
+\end{ComandosMATLAB}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.94\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+22. Níveis e comando da boia nos primeiros 2.000 s com caixas
+abertas.}]{figs/q2a_boia_zoom.png}
+\caption{Figura 22. Níveis e comando da boia nos primeiros 2.000 s com
+caixas abertas.}
+\end{figure}
+
+Na Figura 22, o corte na vazão coincide com a chegada da caixa 1 ao
+limiar superior. Nesse intervalo, a primeira abertura da torneira também
+produz uma queda visível no nível da caixa 2.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.94\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+23. Oito dias com caixas abertas, do primeiro desligamento à religação
+em 7,442 dias.}]{figs/q2a_boia_ciclo.png}
+\caption{Figura 23. Oito dias com caixas abertas, do primeiro
+desligamento à religação em 7,442 dias.}
+\end{figure}
+
+Na Figura 23, a inclinação do nível da caixa 1 diminui à medida que cai
+a carga disponível para drenar o reservatório. A passagem por 25\% no
+dia 7,442 aciona o poço e inicia novo enchimento.
+
+\begin{ComandosMATLAB}
+>> format long g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> limiares = [0.25 0.90]*H1
+
+limiares =
+
+         0.388644896289845          1.39912162664344
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> mdl = 'q2b_fechada';
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> zoom = sim(mdl,'StopTime','2000');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_zoom = zoom.u.Time;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> boia_zoom = zoom.u.Data>0;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> desliga_zoom_s = t_zoom(find(diff(boia_zoom)<0,1)+1)
+
+desliga_zoom_s =
+
+          978.370124167912
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> estado = [zoom.y.Data(end);zoom.x2.Data(end)]; t_atual=t_zoom(end);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> retencao = @(v) max(0,h1+v(1)-H2-Pg(v(2)))/R1h;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> balanco = @(v,ut) [-retencao(v)/A1; (retencao(v)-ut*Pn(v(2)+Pg(v(2)),ut,0)/Rt)/A2];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> opcoes = odeset('RelTol',1e-8,'AbsTol',1e-10);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> while estado(1)>limiares(1) && t_atual<365*86400, inicio=7200*floor(t_atual/7200); ut=mod(t_atual,7200)<600; fim=inicio+600*ut+7200*(1-ut); sol=ode45(@(t,x) balanco(x,ut),[t_atual fim],estado,opcoes); estado=sol.y(:,end); if estado(1)<=limiares(1), t_atual=fzero(@(t) deval(sol,t,1)-limiares(1),[t_atual fim]); estado=deval(sol,t_atual); else, t_atual=fim; end; end
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> estimativa_religa_s = t_atual
+
+estimativa_religa_s =
+
+          2243756.21320236
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> estimativa_religa_dias = t_atual/86400
+
+estimativa_religa_dias =
+
+           25.969400615768
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> nivel_estimado_religa = estado(1)
+
+nivel_estimado_religa =
+
+         0.388644896289845
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> segunda = sim(mdl,'StopTime','2288632');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_segunda = segunda.u.Time;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> boia_segunda = segunda.u.Data>0;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_religa_fechada_s = t_segunda(find(diff(boia_segunda)>0,1)+1)
+
+t_religa_fechada_s =
+
+           2243737.9529958
+\end{ComandosMATLAB}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.94\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+24. Níveis e comando da boia nos primeiros 2.000 s com a caixa 2
+hermética.}]{figs/q2b_boia_zoom.png}
+\caption{Figura 24. Níveis e comando da boia nos primeiros 2.000 s com a
+caixa 2 hermética.}
+\end{figure}
+
+A caixa 2 começa a acumular água enquanto a boia ainda está ligada
+(Figura 24). A curva de comando muda uma única vez no zoom, aos 978,370
+s.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.94\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+25. Ciclo da boia com caixa 2 hermética, incluindo a religação em 25,969
+dias.}]{figs/q2b_boia_ciclo.png}
+\caption{Figura 25. Ciclo da boia com caixa 2 hermética, incluindo a
+religação em 25,969 dias.}
+\end{figure}
+
+Na Figura 25, a menor descarga pelo cano 1 prolonga a drenagem até o dia
+25,969. O pulso final da boia coincide com a recuperação do nível na
+caixa 1.
+
+\subsection{c) Bomba pressurizadora e PIs em
+cascata}\label{c-bomba-pressurizadora-e-pis-em-cascata}
+
+Projeta-se a cascata de pressão e velocidade para 12 mca e verifica-se a
+disponibilidade de água na entrada da bomba.
+
+A bomba pressurizadora atua no cano 1. A entrada \(i\) é a corrente
+equivalente fornecida pelo inversor ideal. A vazão \(q=q_{12}\) e a
+velocidade \(\omega\) passam a ser estados, além dos níveis. A pressão
+da bomba em mca vale \(H_b=a_0\omega^2-a_2q^2\) e a potência hidráulica
+é \(\rho g H_b q\). Divide-se essa potência por \(\eta\omega\) para
+obter o torque resistivo. O modelo é
+
+\[\begin{gathered}
+\dot x_1=(Q_bu_b-q)/A_1,\\
+\dot x_2=(q-q_t-q_c)/A_2,\\
+L_t\dot q=h_1+x_1-H_2+H_b-P_g-R_{1h}q,\\
+J\dot\omega=K_t i-B\omega-T_h,\qquad
+T_h=\frac{\rho g H_b q}{\eta\max(\omega,\omega_{\min})}.
+\end{gathered}\]
+
+A inertância total em unidades de carga é
+\(L_t=\text{2,0}\times10^6\ell_1/(\rho g)=\text{5208,97}\ \mathrm{s^2/m^2}\).
+Adota-se \(\omega_{\min}=\text{0,1}\ \mathrm{rad/s}\) como proteção
+numérica na divisão. O limite inferior de \(q\) representa a válvula de
+retenção.
+
+\subsubsection{Ponto de operação e
+linearização}\label{ponto-de-operauxe7uxe3o-e-linearizauxe7uxe3o}
+
+Com o chuveiro aberto, a torneira fechada e \(P^*=12\ \mathrm{mca}\), a
+vazão necessária é \(q^*=P^*/R_c=\text{66,67}\ \mathrm{L/min}\). A carga
+na base é \(H^*=P^*(1+R_{2h}/R_c)=\text{117,111}\ \mathrm{mca}\).
+Determina-se \(x_2^*\) da equação \(x_2^*+P_g(x_2^*)=H^*\). Com
+\(x_1^*=\text{0,5}H_1\), a equação do cano fornece \(H_b^*\). A curva da
+bomba fornece \(\omega^*\) e o balanço de torque fornece \(i^*\).
+
+Na Tabela 5, a pressão requerida no ponto de consumo corresponde a um
+esforço muito maior no eixo da bomba devido às perdas no trajeto.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6600}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3400}}@{}}
+\caption{Ponto de operação da bomba com o chuveiro
+aberto.}\tabularnewline
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Grandeza
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Ponto de operação
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Grandeza
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Ponto de operação
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Nível da caixa 2 (m) & \(\text{3,53744}\) \\
+Carga manométrica do ar (mca) & \(\text{113,57367}\) \\
+Carga da bomba (mca) & \(\text{640,54438}\) \\
+Velocidade (rad/s) & \(\text{48,41374}\) \\
+Torque hidráulico (N·m) & \(\text{200,297}\) \\
+Corrente (A) & \(\text{801,421}\) \\
+\end{longtable}
+
+O ponto é de equilíbrio da dinâmica rápida \((x_2,q,\omega)\) com
+\(x_1\) congelado. Como \(q^*>Q_b\), a caixa 1 descarrega sob demanda
+contínua, mesmo com a bomba de poço ligada. Por isso, o ensaio não
+linear mantém \(x_1\) como estado e usa uma janela finita para o degrau
+e consumo intermitente no ensaio de 24 h.
+
+Na condição de projeto, \(q_c=(x_2+P_g)/(R_{2h}+R_c)\). Com
+\(D_g=P_g'(x_2^*)=\text{1,2}(p_{\mathrm{atm}}/\rho g+P_g^*)/(H_2-x_2^*)\),
+\(T_q=\partial T_h/\partial q\) e
+\(T_\omega=\partial T_h/\partial\omega\), a linearização em torno do
+ponto é
+
+\[\begin{gathered}
+\delta \dot x_2 = \frac{1}{A_2}\delta q-
+     \frac{1+D_g}{A_2(R_{2h}+R_c)}\delta x_2,\\
+L_t\delta\dot q = \delta x_1-D_g\delta x_2-
+     (R_{1h}+2a_2q^*)\delta q+2a_0\omega^*\delta\omega,\\
+J\delta\dot\omega = K_t\delta i-T_q\delta q-(B+T_\omega)\delta\omega,\\
+\delta P = \frac{1+D_g}{1+R_{2h}/R_c}\delta x_2 .
+\end{gathered}\]
+
+Os termos de torque são
+
+\[T_q=\frac{\rho g}{\eta\omega^*}(H_b^*-2a_2q^{*2}),\qquad
+T_\omega=\frac{\rho gq^*}{\eta}\left(2a_0-\frac{H_b^*}{\omega^{*2}}\right).\]
+
+Com \(\delta x_1=0\) para a sintonia, essas equações dão a realização
+\(A,B,C_\omega,C_P\). O Jacobiano por diferenças centradas da dinâmica
+não linear confirmou a realização analítica com erro relativo inferior a
+\(3\times10^{-10}\).
+
+\begin{ComandosMATLAB}
+>> format long g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x1s = 0.5*H1
+
+x1s =
+
+         0.777289792579691
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pref = 12
+
+pref =
+
+    12
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Mq = 1 + R2h/Rc
+
+Mq =
+
+          9.75925925925926
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> qs = pref/Rc
+
+qs =
+
+       0.00111111111111111
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Hts = pref*Mq
+
+Hts =
+
+          117.111111111111
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x2s = fzero(@(x) x+Pg(x)-Hts,[0 0.99*H2])
+
+x2s =
+
+          3.53743972073745
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pgs = Pg(x2s)
+
+pgs =
+
+          113.573671390374
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Hbs = pgs - (h1+x1s-H2) + R1h*qs
+
+Hbs =
+
+          640.544381597794
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ws = sqrt((Hbs+a2*qs^2)/a0)
+
+ws =
+
+          48.4137413710245
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Ts = rho*g*Hbs*qs/(eta*ws)
+
+Ts =
+
+          200.297063329519
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> is = (Ts+Bb*ws)/Kt
+
+is =
+
+          801.420639276657
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Lh
+
+Lh =
+
+          5208.97043832824
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> q_poco_relativo = qs/Qb
+
+q_poco_relativo =
+
+          1.55038759689922
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pgp = npol*(pa+pgs)/(H2-x2s)
+
+pgp =
+
+          291.215175015276
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Tq = rho*g*(Hbs-2*a2*qs^2)/(eta*ws)
+
+Tq =
+
+         -514617.490898634
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Tw = rho*g*qs*(2*a0-Hbs/ws^2)/eta
+
+Tw =
+
+          20.0850277469075
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> A = [-(1+pgp)/(A2*(R2h+Rc)) 1/A2 0; -pgp/Lh -(R1h+2*a2*qs)/Lh 2*a0*ws/Lh; 0 -Tq/Jb -(Bb+Tw)/Jb]
+
+A =
+
+        -0.107749465263882          38.8644896289846                         0
+       -0.0559064748904083         -517.755332681018        0.0148708822810098
+                         0          64327186.3623292         -2510.77846836344
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> B = [0;0;Kt/Jb]
+
+B =
+
+                         0
+                         0
+                     31.25
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Cw = [0 0 1]
+
+Cw =
+
+     0     0     1
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Cp = [(1+pgp)/Mq 0 0]
+
+Cp =
+
+          29.9423518990985                         0                         0
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> polos_planta = eig(A)
+
+polos_planta =
+
+         -0.12365387381594
+         -117.956964668444
+         -2910.56093196746
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> s = tf('s');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> H = @(x) a0*x(3)^2-a2*x(2)^2;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> f = @(x,i) [(x(2)-(x(1)+Pg(x(1)))/(R2h+Rc))/A2; (h1+x1s-H2+H(x)-Pg(x(1))-R1h*x(2))/Lh; (Kt*i-Bb*x(3)-rho*g*H(x)*x(2)/(eta*x(3)))/Jb];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> xs = [x2s;qs;ws];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> residuo_operacao = f(xs,is)
+
+residuo_operacao =
+
+      8.42739281765708e-18
+     -4.36504061858729e-17
+       1.4210854715202e-11
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> passos = [1e-6 1e-9 1e-5];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> E = diag(passos);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Afd = [(f(xs+E(:,1),is)-f(xs-E(:,1),is))/(2*passos(1)), (f(xs+E(:,2),is)-f(xs-E(:,2),is))/(2*passos(2)), (f(xs+E(:,3),is)-f(xs-E(:,3),is))/(2*passos(3))];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Bfd = (f(xs,is+1e-4)-f(xs,is-1e-4))/(2e-4);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> erro_lin = [norm(A-Afd,inf)/norm(A,inf) norm(B-Bfd,inf)/norm(B,inf)]
+
+erro_lin =
+
+      1.49050799107529e-10      2.51020537689328e-10
+\end{ComandosMATLAB}
+
+\subsubsection{Projeto sequencial das
+malhas}\label{projeto-sequencial-das-malhas}
+
+As duas funções de transferência da planta linearizada são
+\(G_{\omega i}=C_\omega(sI-A)^{-1}B\) e \(G_{Pi}=C_P(sI-A)^{-1}B\). Para
+a malha interna, o LGR do PI de rotação é
+
+\[C_W(s)=K_{p,\omega}\frac{s+100}{s},\qquad
+1+K_{p,\omega}\left[\frac{s+100}{s}G_{\omega i}(s)\right]=0 .\]
+
+Seleciona-se \(s_{d,\omega}=-15\ \mathrm{s^{-1}}\) no eixo real. Essa
+taxa é muito mais rápida que a escala escolhida para a pressão. O modo
+hidráulico mais lento permanece acoplado e é incluído também no projeto
+da malha externa.
+
+Fechada a malha de velocidade, substitui-se
+\(\delta i=C_W(\delta\omega_r-G_{\omega i}\delta i)\) na expressão
+\(\delta P=G_{Pi}\delta i\). A planta externa e a equação de seu LGR são
+
+\[G_{P\omega_r}(s)=\frac{C_W(s)G_{Pi}(s)}{1+C_W(s)G_{\omega i}(s)},\qquad
+1+K_{p,P}\left[\frac{s+z_P}{s}G_{P\omega_r}(s)\right]=0.\]
+
+Para o par de pressão, adotam-se \(\zeta_P=\text{0,85}\) e
+\(\omega_{n,P}=\text{0,22}\ \mathrm{rad/s}\). No ponto \(s_{d,P}\),
+calcula-se \(Q=-s_{d,P}/G_{P\omega_r}(s_{d,P})\). Igualando
+\(K_{p,P}s_{d,P}+K_{i,P}=Q\), obtém-se
+\(K_{p,P}=\operatorname{Im}(Q)/\operatorname{Im}(s_{d,P})\) e
+\(z_P=[\operatorname{Re}(Q)-K_{p,P}\operatorname{Re}(s_{d,P})]/K_{p,P}\).
+O LGR confirma a fase, o ganho e os polos selecionados. O integrador da
+malha externa garante ganho DC unitário no modelo local estável.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+26. LGRs de velocidade e pressão sobrepostos e detalhe da seleção do
+polo de pressão.}]{figs/q2c_lgr.png}
+\caption{Figura 26. LGRs de velocidade e pressão sobrepostos e detalhe
+da seleção do polo de pressão.}
+\end{figure}
+
+Na Figura 26, o polo da malha de velocidade foi escolhido em −15 s⁻¹. A
+ampliação à direita permite distinguir o par da pressão em −0,187 ±
+j0,11589 s⁻¹ e verificar a separação entre as escalas de tempo.
+
+\subsubsection{Realização não
+linear}\label{realizauxe7uxe3o-nuxe3o-linear}
+
+Na cascata, a velocidade de referência e a corrente incluem as
+polarizações do ponto de operação. O modelo limita esses dois comandos a
+valores não negativos. Em cada PI, realimenta-se a diferença entre a
+saída limitada e a saída calculada para evitar o acúmulo do integrador
+durante a saturação. A malha externa usa a carga da caixa 2 dividida por
+\(1+R_{2h}/R_c\). Essa grandeza coincide com a pressão efetiva quando só
+o chuveiro está aberto. Fora desse período, ela indica a pressão
+disponível para a próxima abertura. A pressão real do nó e as vazões
+usam a configuração instantânea das válvulas.
+
+A proteção monitora o nível da caixa 1. Abaixo de 10\% da altura útil
+(0,15546 m), o relé zera a referência de rotação, a corrente e as
+derivadas dos dois integradores. Os estados integrais ficam retidos até
+o nível ultrapassar 25\% (0,38865 m). A separação entre os limiares
+permite que a bomba de poço reponha o volume antes da partida seguinte.
+
+Primeiro aplica-se um degrau de \(\text{11,5}\) para
+\(12\ \mathrm{mca}\) com o chuveiro aberto. Depois aplicam-se os mesmos
+trens de pulsos da Q2a por 24 h com a caixa pressurizada no início.
+
+\begin{ComandosMATLAB}
+>> format short g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Gwi = ss(A,B,Cw,0);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Gpi = ss(A,B,Cp,0);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> zw = 100
+
+zw =
+
+   100
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sdw = -15
+
+sdw =
+
+   -15
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Pw = Gwi*(s+zw)/s;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> fase_w = rad2deg(angle(evalfr(Pw,sdw)))
+
+fase_w =
+
+   180
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [Kpw,polos_w] = rlocfind(Pw,sdw)
+
+Kpw =
+
+       3.3459
+
+
+polos_w =
+
+      -2997.6
+      -120.49
+          -15
+     -0.11186
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Kiw = Kpw*zw
+
+Kiw =
+
+       334.59
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> C_W = Kpw*(s+zw)/s;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Tw = feedback(C_W*Gwi,1);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> dominantes_w = pole(Tw)
+
+dominantes_w =
+
+      -2997.6
+      -120.49
+          -15
+     -0.11186
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Canais = ss(A,B,[Cw;Cp],[0;0]); Tduas = feedback(series(C_W,Canais),1,1,1);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Gpw = minreal(Tduas(2,1));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> wteste = [0.01 0.1 1 10];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> rw = freqresp(C_W,wteste);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> resp_ind = rw.*freqresp(Gpi,wteste)./(1+rw.*freqresp(Gwi,wteste));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> erro_FT = max([max(abs(resp_ind-freqresp(Gpw,wteste)),[],'all') abs(dcgain(Gpw)-dcgain(Gpi)/dcgain(Gwi))])
+
+erro_FT =
+
+   6.5033e-16
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> zeta_p = 0.85
+
+zeta_p =
+
+         0.85
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> wnp = 0.22
+
+wnp =
+
+         0.22
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sdp = wnp*(-zeta_p+1i*sqrt(1-zeta_p^2))
+
+sdp =
+
+       -0.187 +    0.11589i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> alvo = -sdp/evalfr(Gpw,sdp)
+
+alvo =
+
+    -0.025211 +    0.89835i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> kpalvo = imag(alvo)/imag(sdp)
+
+kpalvo =
+
+       7.7516
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> kialvo = real(alvo)-kpalvo*real(sdp)
+
+kialvo =
+
+       1.4243
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> zp = kialvo/kpalvo
+
+zp =
+
+      0.18375
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Pp = Gpw*(s+zp)/s;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> fase_p = rad2deg(angle(evalfr(Pp,sdp)))
+
+fase_p =
+
+   180
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [Kpp,polos_p] = rlocfind(Pp,sdp)
+
+Kpp =
+
+       7.7516
+
+
+polos_p =
+
+      -2997.6 +          0i
+      -120.48 +          0i
+      -14.744 +          0i
+       -0.187 +    0.11589i
+       -0.187 -    0.11589i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Kip = Kpp*zp
+
+Kip =
+
+       1.4243
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> C_P = Kpp*(s+zp)/s;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Tp = feedback(C_P*Gpw,1);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ess_linear = abs(1-dcgain(Tp))
+
+ess_linear =
+
+   1.1102e-16
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> info_linear = stepinfo(Tp,'SettlingTimeThreshold',0.02)
+
+info_linear = 
+
+  struct with fields:
+
+         RiseTime: 5.8078
+    TransientTime: 21.951
+     SettlingTime: 21.951
+      SettlingMin: 0.90808
+      SettlingMax: 1.0523
+        Overshoot: 5.2335
+       Undershoot: 0
+             Peak: 1.0523
+         PeakTime: 13.298
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> mdl = 'q2c_bomba'; load_system(mdl);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = Simulink.SimulationInput(mdl);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setModelParameter('StopTime','150','MaxStep','0.15');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Comando torneira'],'Amplitude','0');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PhaseDelay','0');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PulseWidth','99');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Referencia'],'Before','11.5');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ql = 11.5/Rc;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x2l = fzero(@(x) x+Pg(x)-11.5*(1+R2h/Rc),[0 0.99*H2]);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hl = Pg(x2l)-(h1+x1s-H2)+R1h*ql;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> wl = sqrt((hl+a2*ql^2)/a0);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> il = (rho*g*hl*ql/(eta*wl)+Bb*wl)/Kt;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sub = [mdl '/Planta hidropneumatica'];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([sub '/Nivel caixa 2'],'InitialCondition',num2str(x2l,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([sub '/Vazao no cano 1'],'InitialCondition',num2str(ql,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([sub '/Rotacao da bomba'],'InitialCondition',num2str(wl,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/PI de pressao/Integral'],'InitialCondition',num2str(wl-ws,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/PI de velocidade/Integral'],'InitialCondition',num2str(il-is,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> local = sim(in);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p_inicial_local = local.y.Data(1)
+
+p_inicial_local =
+
+         11.5
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> info_local = stepinfo(local.y.Data-11.5,local.y.Time,0.5,'SettlingTimeThreshold',0.02)
+
+info_local = 
+
+  struct with fields:
+
+         RiseTime: 5.8172
+    TransientTime: 22.365
+     SettlingTime: 22.365
+      SettlingMin: 0.45253
+      SettlingMax: 0.52903
+        Overshoot: 5.8059
+       Undershoot: 3.5527e-13
+             Peak: 0.52903
+         PeakTime: 13.218
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p_fim_local = local.y.Data(end)
+
+p_fim_local =
+
+           12
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> erro_fim_local = abs(12-p_fim_local)
+
+erro_fim_local =
+
+   1.5654e-05
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> corrente_pico_local = max(local.u.Data)
+
+corrente_pico_local =
+
+       843.86
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> q_final_local_Lmin = 60000*local.qc.Data(end)
+
+q_final_local_Lmin =
+
+       66.667
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> nivel_min_local = min(local.x1.Data)
+
+nivel_min_local =
+
+      0.51767
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> saida_pressurizada = sim(mdl); out = saida_pressurizada;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pulsos = mod(out.y.Time,7200)>=3600 & mod(out.y.Time,7200)<4200;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> trecho_estavel = mod(out.y.Time,7200)>=3900 & mod(out.y.Time,7200)<4200;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p_min_pulso = min(out.p_no.Data(pulsos))
+
+p_min_pulso =
+
+          3.5
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p_estavel_faixa = [min(out.p_no.Data(trecho_estavel)) max(out.p_no.Data(trecho_estavel))]
+
+p_estavel_faixa =
+
+          3.5       34.157
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> lim_x1_pulsos = [min(out.x1.Data) max(out.x1.Data)]
+
+lim_x1_pulsos =
+
+      0.15546       1.3991
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> lim_x2_pulsos = [min(out.x2.Data) max(out.x2.Data)]
+
+lim_x2_pulsos =
+
+       2.7829       3.7022
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> corrente_pico_pulsos = max(out.u.Data)
+
+corrente_pico_pulsos =
+
+       2408.2
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pico_omega = max(out.omega.Data)
+
+pico_omega =
+
+       128.78
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> tempo = out.habilitada.Time;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> libera = out.habilitada.Data;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> bloqueios = find(diff(libera)<0)+1;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> quantidade_bloqueios = numel(bloqueios)
+
+quantidade_bloqueios =
+
+    11
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> tempo_bloqueado_s = sum(diff(tempo).*(libera(1:end-1)==0))
+
+tempo_bloqueado_s =
+
+       2302.5
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> menor_nivel_m = min(out.x1.Data)
+
+menor_nivel_m =
+
+      0.15546
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pressao_min_chuveiro_mca = min(out.y.Data(pulsos))
+
+pressao_min_chuveiro_mca =
+
+          3.5
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> volume_chuveiro_L = 1000*out.volume.Data(end)
+
+volume_chuveiro_L =
+
+       5783.5
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> i_max_bloqueada = max(abs(out.u.Data(libera==0)))
+
+i_max_bloqueada =
+
+     0
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> omega_ref_max_bloqueada = max(abs(out.omega_ref.Data(libera==0)))
+
+omega_ref_max_bloqueada =
+
+     0
+\end{ComandosMATLAB}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+27. Dois controladores PI em cascata e a planta hidropneumática no
+Simulink.}]{figs/q2c_simulink.png}
+\caption{Figura 27. Dois controladores PI em cascata e a planta
+hidropneumática no Simulink.}
+\end{figure}
+
+A saída do PI de pressão fornece a referência ao PI de velocidade
+(Figura 27). O nível da caixa 1 habilita os dois controladores,
+permitindo interromper a bomba durante a reposição de água.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+28. Detalhe da planta com quatro estados e lógica
+hidráulica.}]{figs/q2c_planta.png}
+\caption{Figura 28. Detalhe da planta com quatro estados e lógica
+hidráulica.}
+\end{figure}
+
+Na Figura 28, os integradores preservam a continuidade dos níveis, da
+vazão no cano e da rotação. A pressão no nó varia com o estado das
+válvulas, inclusive quando a vazão do chuveiro é zero.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+29. Realimentação de pressão e estado integral do controlador
+(Q2C).}]{figs/q2c_pi_de_pressao.png}
+\caption{Figura 29. Realimentação de pressão e estado integral do
+controlador (Q2C).}
+\end{figure}
+
+Na Figura 29, o erro entre pressão disponível e referência altera a
+rotação solicitada. Durante o bloqueio por nível, o comando é zerado e o
+estado integral permanece retido.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+30. Ação proporcional, limite inferior e realimentação de saturação do
+PI de pressão (Q2C).}]{figs/q2c_pi_de_pressao_ganho_e_limitacao.png}
+\caption{Figura 30. Ação proporcional, limite inferior e realimentação
+de saturação do PI de pressão (Q2C).}
+\end{figure}
+
+A saturação limita a referência de rotação a valores não negativos
+(Figura 30). O resíduo da saturação realimenta a ação integral para
+reduzir seu acúmulo quando o comando alcança o limite.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+31. Realimentação de velocidade e estado integral do controlador
+(Q2C).}]{figs/q2c_pi_de_velocidade.png}
+\caption{Figura 31. Realimentação de velocidade e estado integral do
+controlador (Q2C).}
+\end{figure}
+
+Na Figura 31, o controlador de velocidade compara a referência do PI
+externo com a rotação da bomba. Durante os 11 bloqueios, a proteção
+impôs corrente nula.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+32. Ação proporcional, limite inferior e realimentação de saturação do
+PI de velocidade
+(Q2C).}]{figs/q2c_pi_de_velocidade_ganho_e_limitacao.png}
+\caption{Figura 32. Ação proporcional, limite inferior e realimentação
+de saturação do PI de velocidade (Q2C).}
+\end{figure}
+
+Na Figura 32, o ganho proporcional reage de imediato ao erro de rotação.
+A ação integral compensa o torque resistente em regime e a realimentação
+de saturação limita o acúmulo durante a atuação da restrição.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+33. Balanços hidráulicos e mecânicos que alimentam os quatro
+integradores
+(Q2C).}]{figs/q2c_planta_hidropneumatica_balancos_e_bomba.png}
+\caption{Figura 33. Balanços hidráulicos e mecânicos que alimentam os
+quatro integradores (Q2C).}
+\end{figure}
+
+O torque motor acelera a bomba e o torque hidráulico se opõe à
+aceleração (Figura 33). A rotação resultante determina a carga que
+impulsiona a água pelo cano 1.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+34. Carga e torque hidráulico da bomba centrífuga
+(Q2C).}]{figs/q2c_planta_hidropneumatica_balancos_e_bomba_bomba.png}
+\caption{Figura 34. Carga e torque hidráulico da bomba centrífuga
+(Q2C).}
+\end{figure}
+
+Na Figura 34, a carga da bomba cresce com o quadrado da rotação e
+diminui com o quadrado da vazão. No ponto de projeto, o equilíbrio exige
+640,54 mca.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+35. Balanço de carga e inércia da coluna de água no cano 1
+(Q2C).}]{figs/q2c_planta_hidropneumatica_balancos_e_bomba_cano_1.png}
+\caption{Figura 35. Balanço de carga e inércia da coluna de água no cano
+1 (Q2C).}
+\end{figure}
+
+Na Figura 35, a inércia da coluna de água impede variações instantâneas
+da vazão. A diferença entre carga motriz, contrapressão e perda por
+atrito determina sua derivada.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+36. Variação do nível da caixa 1 em função do abastecimento e da
+descarga
+(Q2C).}]{figs/q2c_planta_hidropneumatica_balancos_e_bomba_caixa_1.png}
+\caption{Figura 36. Variação do nível da caixa 1 em função do
+abastecimento e da descarga (Q2C).}
+\end{figure}
+
+Quando a retirada excede os 43 L/min do poço, o nível da caixa 1 cai
+(Figura 36). A proteção interrompe o bombeamento próximo de 0,15546 m.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+37. Variação do nível da caixa 2 em função das vazões de entrada e de
+consumo
+(Q2C).}]{figs/q2c_planta_hidropneumatica_balancos_e_bomba_caixa_2.png}
+\caption{Figura 37. Variação do nível da caixa 2 em função das vazões de
+entrada e de consumo (Q2C).}
+\end{figure}
+
+Na Figura 37, o nível da caixa 2 cresce quando a vazão da bomba supera a
+soma dos consumos. A compressão do ar transforma essa variação de nível
+em variação de pressão.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+38. Pressão do ar comprimido, pressão no nó e vazões de consumo
+(Q2C).}]{figs/q2c_planta_hidropneumatica_rede_de_consumo.png}
+\caption{Figura 38. Pressão do ar comprimido, pressão no nó e vazões de
+consumo (Q2C).}
+\end{figure}
+
+Na Figura 38, o cálculo do nó usa a configuração instantânea da torneira
+e do chuveiro. A carga equivalente com o chuveiro aberto fornece ao
+controlador uma medida comparável à referência de 12 mca.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+39. Scope do degrau de pressão do chuveiro, em mca. Tempo em
+segundos.}]{figs/q2c_scope_real_ry.png}
+\caption{Figura 39. Scope do degrau de pressão do chuveiro, em mca.
+Tempo em segundos.}
+\end{figure}
+
+No degrau de 11,5 para 12 mca, o sobressinal corresponde a 5,81\% da
+variação de 0,5 mca (Figura 39). A acomodação dentro da faixa de 2\%
+ocorre em 22,37 s.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+40. Scope da corrente da bomba pressurizadora, em ampères. Tempo em
+segundos.}]{figs/q2c_scope_real_u.png}
+\caption{Figura 40. Scope da corrente da bomba pressurizadora, em
+ampères. Tempo em segundos.}
+\end{figure}
+
+Na Figura 40, o esforço alcança 843,86 A no degrau local. A corrente
+elevada em regime decorre da carga hidráulica de 640,54 mca exigida pela
+rede.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.93\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+41. Níveis, pressão, vazões, corrente e intervalos de bloqueio da bomba
+pressurizadora ao longo de 24 h.}]{figs/q2c_pulsos.png}
+\caption{Figura 41. Níveis, pressão, vazões, corrente e intervalos de
+bloqueio da bomba pressurizadora ao longo de 24 h.}
+\end{figure}
+
+Na Figura 41, os 11 pulsos de bloqueio coincidem com níveis baixos na
+caixa 1. Durante esses intervalos a corrente comandada é zero, e o pico
+ao longo das 24 horas chega a 2.408,2 A.
+
+A Tabela 6 identifica os ganhos de cada PI para que a malha interna
+possa ser reproduzida antes de fechar a externa.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3100}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2200}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2100}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2600}}@{}}
+\caption{Sintonia das duas malhas do pressurizador.}\tabularnewline
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Malha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Ganho proporcional
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Ganho integral
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Polo selecionado (\(\mathrm{s^{-1}}\))
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Malha
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Ganho proporcional
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Ganho integral
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Polo selecionado (\(\mathrm{s^{-1}}\))
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Velocidade & \(\text{3,3459}\) & \(\text{334,59}\) & \(-15\) \\
+Pressão & \(\text{7,7516}\) & \(\text{1,4243}\) &
+\(-\text{0,187}\pm j\text{0,11589}\) \\
+\end{longtable}
+
+A malha não linear do degrau atingiu 12 mca com erro absoluto de
+\(\text{1,57}\times 10^{-5}\ \mathrm{mca}\) em 150 s. A vazão final foi
+de \(\text{66,67}\ \mathrm{L/min}\). O sobressinal e a faixa de
+acomodação foram calculados em relação à variação de 0,5 mca.
+
+A comparação na Tabela 7 usa a amplitude da variação de pressão, 0,5
+mca, como base para o sobressinal e a faixa de acomodação.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3900}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1800}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2300}}@{}}
+\caption{Rastreamento do degrau local de pressão.}\tabularnewline
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Métrica do degrau de pressão
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Especificação
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Modelo linear
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Simulink não linear
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Métrica do degrau de pressão
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Especificação
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Modelo linear
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Simulink não linear
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pressão final (mca) & \(12\) & \(12\) & \(\text{12,0000}\) \\
+Amortecimento do par dominante & --- & \(\text{0,85}\) & --- \\
+Erro estacionário analítico (mca) & --- & \(0\) & --- \\
+Erro absoluto em 150 s (mca) & --- & --- &
+\(\text{1,57}\times10^{-5}\) \\
+Acomodação a 2\% (s) & --- & \(\text{21,95}\) & \(\text{22,37}\) \\
+Subida de 10\% a 90\% (s) & --- & \(\text{5,81}\) & \(\text{5,82}\) \\
+Sobressinal na variação de 0,5 mca & --- & \(\text{5,23}\%\) &
+\(\text{5,81}\%\) \\
+Pico de corrente (A) & --- & --- & \(\text{843,86}\) \\
+\end{longtable}
+
+Com as saídas fechadas, a bomba reduz a vazão e a pressão fica retida no
+reservatório. Sem consumo, o sistema modelado não tem um caminho de
+descarga para reduzir a carga até a referência. Na abertura seguinte, há
+um transitório de pressão e vazão. Em 24 h, a proteção bloqueou a bomba
+11 vezes, por um total de 2.302,5 s. O nível mínimo foi de 0,15546 m.
+Durante os bloqueios, a corrente e a referência de rotação ficaram em
+zero. O pico de corrente no ciclo com proteção chegou a 2.408,2 A.
+
+\subsection{d) Comparação de
+desempenho}\label{d-comparauxe7uxe3o-de-desempenho}
+
+Comparam-se pressão, vazão e volume entregue sob o mesmo comando de
+consumo durante 24 h.
+
+A Tabela 8 distingue o desempenho durante o consumo da proteção do nível
+de sucção.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4800}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1700}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1700}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1800}}@{}}
+\caption{Comparação das três redes durante 24 h.}\tabularnewline
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador de 24 h
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Caixas abertas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Caixa 2 hermética
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pressurização
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador de 24 h
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Caixas abertas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Caixa 2 hermética
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Pressurização
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pressão máxima de teste no trecho central dos pulsos do chuveiro (mca) &
+\(\text{0,372}\) & \(\text{0,118}\) & \(\text{12,862}\) \\
+Vazão máxima do chuveiro (L/min) & \(0\) & \(0\) & \(\text{82,70}\) \\
+Vazão máxima da torneira (L/min) & \(\text{2,186}\) & \(\text{0,723}\) &
+\(\text{103,21}\) \\
+Volume entregue ao chuveiro (L) & \(0\) & \(0\) & \(\text{5783,5}\) \\
+Nível mínimo da caixa 1 com proteção (m) & --- & --- &
+\(\text{0,15546}\) \\
+Acionamentos da proteção & --- & --- & \(11\) \\
+Tempo total bloqueado (s) & --- & --- & \(\text{2302,5}\) \\
+Corrente máxima do pressurizador (A) & --- & --- & \(\text{2408,2}\) \\
+\end{longtable}
+
+A faixa central exclui o primeiro e o último segundo de cada pulso. Com
+a bomba protegida, a pressão disponível no chuveiro chegou ao limiar de
+3,5 mca. Nos últimos cinco minutos dos pulsos, houve tanto interrupção
+do fornecimento (0 L/min) quanto atendimento à referência (66,67 L/min a
+12 mca). No instante em que o chuveiro fecha, a pressão estática do nó
+pode subir. Por isso se distingue a pressão no nó da pressão disponível
+sob vazão. Nos dois casos por gravidade, a pressão disponível permaneceu
+abaixo do limiar funcional.
+
+\begin{ComandosMATLAB}
+>> format short g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> a = saida_aberta; b = saida_fechada; c = saida_pressurizada;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> tA = a.y.Time; tB = b.y.Time; tC = c.y.Time;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> teste_a = mod(tA,7200)>3601 & mod(tA,7200)<4199;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> teste_b = mod(tB,7200)>3601 & mod(tB,7200)<4199;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> teste_c = mod(tC,7200)>3601 & mod(tC,7200)<4199;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> estavel_c = mod(tC,7200)>3900 & mod(tC,7200)<4199;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p_ch_max = [max(a.p_ch_teste.Data(teste_a)) max(b.p_ch_teste.Data(teste_b)) max(c.y.Data(teste_c))]
+
+p_ch_max =
+
+      0.37185      0.11801       12.862
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p_ch_min_c = min(c.y.Data(teste_c))
+
+p_ch_min_c =
+
+          3.5
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p_ch_faixa_regime = [min(c.y.Data(estavel_c)) max(c.y.Data(estavel_c))]
+
+p_ch_faixa_regime =
+
+          3.5           12
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> q_ch_pico = 60000*[max(a.qc.Data) max(b.qc.Data) max(c.qc.Data)]
+
+q_ch_pico =
+
+            0            0       82.695
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> q_t_pico = 60000*[max(a.qt.Data) max(b.qt.Data) max(c.qt.Data)]
+
+q_t_pico =
+
+       2.1861      0.72294       103.21
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> vol_ch_L = 1000*[trapz(tA,a.qc.Data) trapz(tB,b.qc.Data) c.volume.Data(end)]
+
+vol_ch_L =
+
+            0            0       5783.5
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> q_ch_faixa_regime = 60000*[min(c.qc.Data(estavel_c)) max(c.qc.Data(estavel_c))]
+
+q_ch_faixa_regime =
+
+            0       66.667
+\end{ComandosMATLAB}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+42. Comparação da pressão disponível e da vazão no primeiro pulso do
+chuveiro.}]{figs/q2d_comparacao.png}
+\caption{Figura 42. Comparação da pressão disponível e da vazão no
+primeiro pulso do chuveiro.}
+\end{figure}
+
+No primeiro pulso, somente a configuração pressurizada alcança a pressão
+de serviço (Figura 42). Nas duas configurações por gravidade, o limiar
+de 3,5 mca impede o fornecimento ao chuveiro.
+
+A vazão de \(\text{66,67}\ \mathrm{L/min}\) excede os 43 L/min da bomba
+de poço. O reservatório mantém a diferença durante os pulsos, e a boia
+repõe água nos períodos de menor consumo. O funcionamento contínuo a 12
+mca exigiria mais abastecimento. Ademais, as resistências fornecidas
+exigem cerca de 640,5 mca na bomba pressurizadora e mais de 800 A mesmo
+em regime. A pressão foi atingida no modelo ideal. O esforço e a carga
+calculados são incompatíveis com uma instalação residencial típica.
+
+\subsubsection{Verificação da realização em
+blocos}\label{verificauxe7uxe3o-da-realizauxe7uxe3o-em-blocos}
+
+Antes da inclusão da proteção por nível, foram comparados os modelos com
+as mesmas entradas. Nas configurações por gravidade foram comparados os
+dois níveis, a vazão entre caixas e a pressão no nó em 86.401 instantes
+espaçados de 1 s. A maior diferença numérica foi de
+\(\text{2,39}\times10^{-7}\) m na caixa 2 aberta. No degrau
+pressurizado, o tempo de acomodação foi de 22,365 s nas duas
+realizações. Os volumes calculados por trapézios nos passos internos do
+solver dependiam dos instantes registrados nas bordas dos pulsos. A
+integração contínua da vazão nos dois modelos, com a mesma grade de
+leitura, produziu 7.964,6432 L e 7.964,6430 L em 24 h. O balanço de
+volume da simulação usa a saída desse integrador.
+
+\begin{ComandosMATLAB}
+>> rmpath('simulink');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> antigo_dir = fullfile('simulink','comparacao','antes'); novo_dir = fullfile('simulink','comparacao','depois');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> format long g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> casos = {'q2a_boia','q2b_fechada'};
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> for k=1:2, mdl=casos{k}; nomes={fullfile(antigo_dir,[mdl '.slx']),fullfile('simulink',[mdl '.slx'])}; resultados=cell(1,2); for i=1:2, if bdIsLoaded(mdl), close_system(mdl,0); end; load_system(nomes{i}); in=Simulink.SimulationInput(mdl); registros=find_system(mdl,'SearchDepth',1,'BlockType','ToWorkspace'); for j=1:numel(registros), in=in.setBlockParameter(registros{j},'SampleTime','1'); end; resultados{i}=sim(in); end; antigo_out=resultados{1}; novo_out=resultados{2}; erros{k}=[max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]; assert(isequal(antigo_out.y.Time,novo_out.y.Time) && all(erros{k}<1e-6)); end
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> erro_caixas_abertas = erros{1}
+
+erro_caixas_abertas =
+
+      1.66941183099567e-09      2.38843639976949e-07      3.51640264690113e-15      1.93876709797536e-07
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> erro_caixa_hermetica = erros{2}
+
+erro_caixa_hermetica =
+
+      8.53005222012371e-10       9.8672142123668e-09      7.28512851020708e-14      4.40585202765575e-08
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> amostras = numel(novo_out.y.Time)
+
+amostras =
+
+       86401
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> if bdIsLoaded('q2c_bomba'), close_system('q2c_bomba',0); end;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> mdl = 'q2c_bomba';
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> load_system(fullfile(antigo_dir,[mdl '.slx']));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = Simulink.SimulationInput(mdl);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setModelParameter('StopTime','150','MaxStep','0.15');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Comando torneira'],'Amplitude','0');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PhaseDelay','0');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PulseWidth','99');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Referencia'],'Before','11.5');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ql = 11.5/Rc;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x2l = fzero(@(x) x+Pg(x)-11.5*(1+R2h/Rc),[0 0.99*H2]);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hl = Pg(x2l)-(h1+x1s-H2)+R1h*ql;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> wl = sqrt((hl+a2*ql^2)/a0);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> il = (rho*g*hl*ql/(eta*wl)+Bb*wl)/Kt;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sub = [mdl '/Planta hidropneumatica'];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([sub '/Nivel caixa 2'],'InitialCondition',num2str(x2l,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([sub '/Vazao no cano 1'],'InitialCondition',num2str(ql,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([sub '/Rotacao da bomba'],'InitialCondition',num2str(wl,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/PI de pressao/Integral'],'InitialCondition',num2str(wl-ws,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/PI de velocidade/Integral'],'InitialCondition',num2str(il-is,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> antigo_local = sim(in);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> close_system(mdl,0);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> load_system(fullfile(novo_dir,[mdl '.slx']));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> novo_local = sim(in);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> degrau_antigo = stepinfo(antigo_local.y.Data-11.5,antigo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
+
+degrau_antigo = 
+
+  struct with fields:
+
+         RiseTime: 5.8171714042572
+    TransientTime: 22.3651432430686
+     SettlingTime: 22.3651432430686
+      SettlingMin: 0.452532592483962
+      SettlingMax: 0.529029305805157
+        Overshoot: 5.80586116103134
+       Undershoot: 3.5527136788005e-13
+             Peak: 0.529029305805157
+         PeakTime: 13.2181808434752
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> degrau_novo = stepinfo(novo_local.y.Data-11.5,novo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
+
+degrau_novo = 
+
+  struct with fields:
+
+         RiseTime: 5.81717140437816
+    TransientTime: 22.3651432428201
+     SettlingTime: 22.3651432428201
+      SettlingMin: 0.452532591974357
+      SettlingMax: 0.529029305804034
+        Overshoot: 5.80586116080681
+       Undershoot: 3.5527136788005e-13
+             Peak: 0.529029305804034
+         PeakTime: 13.2181808189814
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> dif_picos_A = max(novo_local.u.Data)-max(antigo_local.u.Data)
+
+dif_picos_A =
+
+     -2.02362571144477e-11
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> close_system(mdl,0);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> format long g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> nomes = {fullfile(antigo_dir,[mdl '.slx']),fullfile(novo_dir,[mdl '.slx'])};
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> for i=1:2, load_system(nomes{i}); if i==1, add_block('simulink/Continuous/Integrator',[mdl '/Volume do chuveiro']); add_block('simulink/Sinks/To Workspace',[mdl '/Registro_volume'],'VariableName','volume','SaveFormat','Timeseries'); add_line(mdl,'Planta hidropneumatica/7','Volume do chuveiro/1'); add_line(mdl,'Volume do chuveiro/1','Registro_volume/1'); end; in=Simulink.SimulationInput(mdl); registros=find_system(mdl,'SearchDepth',1,'BlockType','ToWorkspace'); for j=1:numel(registros), in=in.setBlockParameter(registros{j},'SampleTime','1'); end; resultados{i}=sim(in); close_system(mdl,0); end
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> a = resultados{1}; b = resultados{2}; pulsos = mod(a.y.Time,7200)>=3600 & mod(a.y.Time,7200)<4200;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> grade_igual = isequal(a.qc.Time,b.qc.Time)
+
+grade_igual =
+
+  logical
+
+   1
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> amostras = numel(a.qc.Time)
+
+amostras =
+
+       86401
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> max_dif_qc_m3s = max(abs(a.qc.Data-b.qc.Data))
+
+max_dif_qc_m3s =
+
+      1.91591430025694e-09
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> volume_integrado_L = 1000*[a.volume.Data(end) b.volume.Data(end)]
+
+volume_integrado_L =
+
+          7964.64319551818          7964.64302882401
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> volume_trapezios_L = 1000*[trapz(a.qc.Time,a.qc.Data) trapz(b.qc.Time,b.qc.Data)]
+
+volume_trapezios_L =
+
+          7966.45433431324           7966.4543271922
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> met_24h = [min(a.x1.Data) min(a.p_no.Data(pulsos)) max(a.u.Data) volume_integrado_L(1); min(b.x1.Data) min(b.p_no.Data(pulsos)) max(b.u.Data) volume_integrado_L(2)]
+
+met_24h =
+
+         0.034117062262649          9.15915789957796          889.769653903274          7964.64319551818
+        0.0341170573308224          9.15916104376797          889.769258081434          7964.64302882401
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> desvios = diff(met_24h)
+
+desvios =
+
+     -4.93182655131319e-09      3.14419000879695e-06     -0.000395821839788368     -0.000166694168910908
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> addpath('simulink');
+\end{ComandosMATLAB}
+
+\subsection{Conclusão da questão 2}\label{conclusuxe3o-da-questuxe3o-2}
+
+A boia cumpriu a função de manter uma reserva de água na caixa 1. A
+religação demorou 7,442 dias com caixas abertas e 25,969 dias com a
+segunda caixa hermética. Cobrir esse intervalo foi necessário para
+demonstrar as duas transições da boia. A vedação também limitou a
+entrada de água na segunda caixa. A pressão de teste do chuveiro
+permaneceu abaixo de 3,5 mca nas duas configurações por gravidade, com
+volume entregue igual a zero.
+
+A pressurização resolveu o problema de carga no ensaio local, que
+atingiu 12 mca em regime. No ciclo diário, porém, a demanda de 66,67
+L/min em regime excedeu os 43 L/min do poço. Para preservar a entrada da
+bomba, o controle interrompeu seu funcionamento 11 vezes. O nível mínimo
+ficou em 0,15546 m e o chuveiro recebeu 5.783,5 L no dia. As 78 conexões
+em 25,55 m ajudam a explicar por que a referência exige 640,54 mca na
+bomba. Antes de dimensionar um acionamento para esse esforço, caberia
+comparar o efeito de aumentar a bitola, reduzir o número de conexões e
+aproximar a pressurização do ponto de consumo.
+
+\clearpage
+
+\section{Questão 3 --- Compensação e realimentação de
+estados}\label{questuxe3o-3-compensauxe7uxe3o-e-realimentauxe7uxe3o-de-estados}
+
+A mesma planta de terceira ordem permite comparar dois projetos de
+rastreamento. No primeiro, procura-se um compensador que posicione o par
+de polos com amortecimento de 0,5 e mantenha o erro ao degrau em até
+4\%. No segundo, acrescenta-se ação integral à realimentação de estados
+para atingir amortecimento de 0,707 e erro estacionário nulo. A
+comparação entre estados medidos e estimados usa a mesma condição
+inicial da planta, de modo que a diferença observada entre as
+trajetórias possa ser atribuída ao observador.
+
+A planta fornecida tem realimentação unitária. Com \(a=(p_1+p_3)/p_2\) e
+\(b=p_4/8\), a expansão do denominador fornece
+
+\[G(s)=\frac{50s+50p_1}
+ {s^3+(a+b)s^2+(p_1+ab)s+bp_1}.\]
+
+Os polos da planta são \(-\text{0,953203}\pm j\text{2,894598}\) e
+\(-\text{0,760593}\). O zero está em \(-\text{9,287293}\) e o ganho
+estático é 65,73816. A reconstrução por espaço de estados reproduziu o
+numerador e o denominador com erro absoluto máximo de
+\(\text{1,14}\times10^{-13}\).
+
+\begin{ComandosMATLAB}
+>> addpath('simulink');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> mat = [22250362 22251336 22252624 22250359];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> D = mod(mat,100);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> C = mod(mat,1000);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p = arrayfun(@(i) sum(C(i:end))/sum(D(i:end)),1:numel(mat));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> JL = sum(C)/(80*sum(D));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p1 = p(1); p2 = p(2); p3 = p(3); p4 = p(4);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> a = (p1+p3)/p2;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> s = tf('s');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> G = 50*(s+p1)/((s+p4/8)*(s^2+a*s+p1));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [num,den] = tfdata(G,'v');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> s = tf('s');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> G = 50*(s+p1)/((s+p4/8)*(s^2+((p1+p3)/p2)*s+p1))
+
+G =
+ 
+            50 s + 464.4
+  ---------------------------------
+  s^3 + 2.667 s^2 + 10.74 s + 7.064
+ 
+Continuous-time transfer function.
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [num,den] = tfdata(G,'v')
+
+num =
+
+                         0                         0                        50          464.364640883978
+
+
+den =
+
+                         1          2.66699905133747          10.7372921679517             7.06385195243
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pG = cplxpair(pole(G))
+
+pG =
+
+         -0.953202915499241 -      2.89459790291559i
+         -0.953202915499241 +      2.89459790291559i
+         -0.760593220338983 +                     0i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> zG = zero(G)
+
+zG =
+
+         -9.28729281767956
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> g0 = dcgain(G)
+
+g0 =
+
+          65.7381615598886
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> refs = [-0.953203-2.894598i; -0.953203+2.894598i; -0.760593; -9.287293; 65.7382]
+
+refs =
+
+                  -0.953203 -              2.894598i
+                  -0.953203 +              2.894598i
+                  -0.760593 +                     0i
+                  -9.287293 +                     0i
+                    65.7382 +                     0i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> delta = [pG; zG; g0] - refs
+
+delta =
+
+        8.4500758612549e-08 +  9.70844133973969e-08i
+        8.4500758612549e-08 -  9.70844133973969e-08i
+      -2.20338983059065e-07 +                     0i
+       1.82320441410866e-07 +                     0i
+      -3.84401114246202e-05 +                     0i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [A,B,Cm,Dm] = tf2ss(num,den)
+
+A =
+
+         -2.66699905133747         -10.7372921679517            -7.06385195243
+                         1                         0                         0
+                         0                         1                         0
+
+
+B =
+
+     1
+     0
+     0
+
+
+Cm =
+
+                         0                        50          464.364640883978
+
+
+Dm =
+
+     0
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [num2,den2] = ss2tf(A,B,Cm,Dm)
+
+num2 =
+
+                         0                         0                        50          464.364640883978
+
+
+den2 =
+
+                         1          2.66699905133747          10.7372921679517          7.06385195243001
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> max(abs(num2 - [zeros(1,numel(den)-numel(num)) num]))
+
+ans =
+
+      1.13686837721616e-13
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> max(abs(den2 - den))
+
+ans =
+
+      5.32907051820075e-15
+\end{ComandosMATLAB}
+
+\subsection{a) Compensador de avanço em dois
+estágios}\label{a-compensador-de-avanuxe7o-em-dois-estuxe1gios}
+
+Busca-se um par dominante com amortecimento de 0,5 e erro estacionário
+de até 4\% ao degrau unitário.
+
+O LGR com ganho puro obedece a \(1+K G(s)=0\). Para verificar se o par
+com \(\zeta=\text{0,5}\) é dominante, sejam os polos
+\(-\sigma\pm j\sqrt3\,\sigma\) e \(-r\). Denotando os três coeficientes
+do denominador de \(G\) por \(d_2,d_1,d_0\), a equação característica é
+
+\[\begin{gathered}
+(s+r)(s^2+2\sigma s+4\sigma^2)
+ = s^3+d_2s^2+(d_1+50K)s+d_0+50p_1K,\\
+r = d_2-2\sigma,\qquad K=\frac{2d_2\sigma-d_1}{50},\\
+0 = 8\sigma^3-4d_2\sigma^2+2p_1d_2\sigma+d_0-p_1d_1.
+\end{gathered}\]
+
+A única solução com \(\sigma>0\) exige \(K=-\text{0,033432}\) e deixa o
+terceiro polo em \(+\text{0,73222}\). O ramo de ganho positivo não
+fornece o par desejado.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+43. LGR da planta v2 e retas de amortecimento de
+0,5.}]{figs/q3a_lgr_planta.png}
+\caption{Figura 43. LGR da planta v2 e retas de amortecimento de 0,5.}
+\end{figure}
+
+Na Figura 43, o lugar de ganho positivo da planta não fornece o par
+estável desejado sobre a reta de amortecimento 0,5. A solução algébrica
+que toca essa reta exige ganho −0,033432 e deixa um polo no semiplano
+direito.
+
+Escolheu-se \(s_d=-5+j\text{8,6603}\) (\(\omega_n=10\),
+\(\zeta=\text{0,5}\)). O avanço necessário é
+\(\arg[-1/G(s_d)]=\text{106,79}^\circ\). Dividiu-se essa fase igualmente
+entre dois estágios com zero em \(-\text{10,75}\). A condição
+\(\arg(s_d+\text{10,75})-\arg(s_d+h)=\text{53,395}^\circ\) determina
+\(h=\text{168,91}\). A combinação posiciona os demais polos à esquerda
+do par escolhido.
+\[C(s)=K\left(\frac{s+\text{10,75}}{s+\text{168,91}}\right)^2,\qquad 1+K\left(\frac{s+\text{10,75}}{s+\text{168,91}}\right)^2 G(s)=0.\]
+O ganho encontrado com \texttt{rlocfind} é 429,08. Os demais polos são
+\(-\text{162,71}\pm j\text{139,17}\) e \(-\text{5,0668}\). A proximidade
+do polo real exige avaliar a resposta completa. Com
+\(C(0)G(0)=\text{114,25}\), o erro estacionário é
+\(100/(1+\text{114,25})=\text{0,868}\%\), inferior aos 4\% permitidos.
+
+\begin{ComandosMATLAB}
+>> format short g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> polo = pole(G)
+
+polo =
+
+      -0.9532 +     2.8946i
+      -0.9532 -     2.8946i
+     -0.76059 +          0i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sigma_todos = roots([8 -4*den(2) 2*p1*den(2) den(4)-p1*den(3)])
+
+sigma_todos =
+
+     -0.18306 +      2.604i
+     -0.18306 -      2.604i
+       1.6996 +          0i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sigma = sort(real(sigma_todos(abs(imag(sigma_todos)) < 1e-9 & real(sigma_todos)>0)))
+
+sigma =
+
+       1.6996
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ganho_puro = (2*den(2)*sigma - den(3))/50
+
+ganho_puro =
+
+    -0.033432
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> terceiro_polo = -den(2)+2*sigma
+
+terceiro_polo =
+
+      0.73222
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ganhos_admissiveis = ganho_puro(ganho_puro>=0 & terceiro_polo<0)
+
+ganhos_admissiveis =
+
+     []
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> zeta = 0.5
+
+zeta =
+
+          0.5
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> wn = 10
+
+wn =
+
+    10
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pd = wn*(-zeta+1i*sqrt(1-zeta^2))
+
+pd =
+
+           -5 +     8.6603i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> fase_falta = mod(rad2deg(angle(-1/evalfr(G,pd))),360)
+
+fase_falta =
+
+       106.79
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> z = 10.75
+
+z =
+
+        10.75
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ang_p = rad2deg(angle(pd+z))-fase_falta/2
+
+ang_p =
+
+       3.0244
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> h = -real(pd)+imag(pd)/tand(ang_p)
+
+h =
+
+       168.91
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Cforma = ((s+z)/(s+h))^2;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> P = Cforma*G;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> fase = rad2deg(angle(evalfr(P,pd)))
+
+fase =
+
+   180
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [K,polos] = rlocfind(P,pd)
+
+K =
+
+       429.08
+
+
+polos =
+
+      -162.71 +     139.17i
+      -162.71 -     139.17i
+           -5 +     8.6603i
+           -5 -     8.6603i
+      -5.0668 +          0i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> min(abs(polos-pd))
+
+ans =
+
+   9.2729e-15
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> zeta_obtido = -real(pd)/abs(pd)
+
+zeta_obtido =
+
+          0.5
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> C3 = K*Cforma;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> polos_sem_cancelar = pole(feedback(C3*G,1))
+
+polos_sem_cancelar =
+
+      -162.71 +     139.17i
+      -162.71 -     139.17i
+           -5 +     8.6603i
+           -5 -     8.6603i
+      -5.0668 +          0i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Kp = dcgain(C3*G)
+
+Kp =
+
+       114.25
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ess_percentual = 100/(1+Kp)
+
+ess_percentual =
+
+      0.86767
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> T3 = feedback(K*P,1);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> stepinfo(T3,'SettlingTimeThreshold',0.02)
+
+ans = 
+
+  struct with fields:
+
+         RiseTime: 0.074605
+    TransientTime: 0.70292
+     SettlingTime: 0.70292
+      SettlingMin: 0.89392
+      SettlingMax: 1.1497
+        Overshoot: 15.973
+       Undershoot: 0
+             Peak: 1.1497
+         PeakTime: 0.20944
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> out = sim('q3a');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ts = out.y.Time; rr = out.r.Data; yy = out.y.Data; uu = out.u.Data;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> stepinfo(yy,ts,dcgain(T3),'SettlingTimeThreshold',0.02)
+
+ans = 
+
+  struct with fields:
+
+         RiseTime: 0.07461
+    TransientTime: 0.70295
+     SettlingTime: 0.70295
+      SettlingMin: 0.90838
+      SettlingMax: 1.1495
+        Overshoot: 15.958
+       Undershoot: 0
+             Peak: 1.1495
+         PeakTime: 0.21347
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> max(abs(uu))
+
+ans =
+
+       429.08
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> erro_sim_percentual = 100*abs(rr(end)-yy(end))
+
+erro_sim_percentual =
+
+      0.86767
+\end{ComandosMATLAB}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+44. LGR compensado e polos escolhidos.}]{figs/q3a_lgr.png}
+\caption{Figura 44. LGR compensado e polos escolhidos.}
+\end{figure}
+
+Na Figura 44, com dois estágios de avanço, o lugar passa por −5 ±
+j8,6603. O polo real em −5,0668 também participa do transitório e
+justifica simular a função completa.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.9\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+45. Modelo da Q3a com compensador e planta implementados
+separadamente.}]{figs/q3a_simulink.png}
+\caption{Figura 45. Modelo da Q3a com compensador e planta implementados
+separadamente.}
+\end{figure}
+
+O compensador atua sobre a diferença entre a referência e a saída
+(Figura 45). A realimentação unitária permite verificar o erro estático
+diretamente pela separação entre as duas curvas em regime.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+46. Scope da Q3a com referência em amarelo e saída em azul. Tempo em
+segundos.}]{figs/q3a_scope_real_ry.png}
+\caption{Figura 46. Scope da Q3a com referência em amarelo e saída em
+azul. Tempo em segundos.}
+\end{figure}
+
+Na Figura 46, a saída atinge um pico de 1,1495 para a referência
+unitária. Em regime permanece um erro de 0,868\%, dentro da tolerância
+de 4\%.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+47. Scope do esforço de controle, em unidades arbitrárias. Tempo em
+segundos.}]{figs/q3a_scope_real_u.png}
+\caption{Figura 47. Scope do esforço de controle, em unidades
+arbitrárias. Tempo em segundos.}
+\end{figure}
+
+Na Figura 47, o pico de comando chega a 429,08 unidades no início do
+degrau. Esse valor evidencia o esforço inicial associado ao ganho dos
+estágios de avanço.
+
+Na Tabela 9, o amortecimento caracteriza o par escolhido no LGR e o
+tempo de acomodação caracteriza a resposta completa, incluindo o polo
+real próximo.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4900}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2400}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2700}}@{}}
+\caption{Resposta do compensador de avanço.}\tabularnewline
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Especificação
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Simulink
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Especificação
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Simulink
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Amortecimento do par \(\zeta\) & \(\text{0,5}\) & \(\text{0,5}\) \\
+Erro estacionário & \(\leq 4\%\) & \(\text{0,868}\%\) \\
+Sobressinal sobre o valor final & --- & \(\text{15,96}\%\) \\
+Acomodação a 2\% & --- & \(\text{0,70295}\) s \\
+Subida de 10\% a 90\% & --- & \(\text{0,07461}\) s \\
+Pico de \(\lvert u\rvert\) & --- & \(\text{429,08}\) u.a. \\
+\end{longtable}
+
+\subsection{b) Realimentação de estados e
+observador}\label{b-realimentauxe7uxe3o-de-estados-e-observador}
+
+A realimentação deve eliminar o erro ao degrau e estabelecer
+amortecimento de 0,707. O ensaio verifica se um observador entre duas e
+cinco vezes mais rápido recupera a condição inicial.
+
+Para \(D=0\), define-se o estado auxiliar
+\(X_3(s)=U(s)/(s^3+d_2s^2+d_1s+d_0)\). Com \(X_2=sX_3\) e \(X_1=sX_2\),
+segue a forma canônica controlável
+
+\[A=\begin{bmatrix}
+-d_2&-d_1&-d_0\\
+1&0&0\\
+0&1&0
+\end{bmatrix},\quad
+B=\begin{bmatrix}1\\0\\0\end{bmatrix},\quad
+C=\begin{bmatrix}0&50&50p_1\end{bmatrix}.\]
+
+A planta é controlável e observável. As matrizes
+\(\mathcal C=[B,AB,A^2B]\) e
+\(\mathcal O=[C^\mathsf{T},(CA)^\mathsf{T},(CA^2)^\mathsf{T}]^\mathsf{T}\)
+têm posto três. Para rastrear degraus, introduz-se \(\dot\xi=r-y\):
+
+\[\frac{d}{dt}\begin{bmatrix}x\\\xi\end{bmatrix}
+ =\underbrace{\begin{bmatrix}A&0\\-C&0\end{bmatrix}}_{A_a}
+ \begin{bmatrix}x\\\xi\end{bmatrix}
+ +\underbrace{\begin{bmatrix}B\\0\end{bmatrix}}_{B_a}u
+ +\begin{bmatrix}0\\0\\0\\1\end{bmatrix}r,\qquad
+ u=-K_x x+K_i\xi.\]
+
+O sistema aumentado tem posto quatro. A frequência escolhida de
+\(3\ \mathrm{rad/s}\) é próxima da frequência natural da planta, 3,048
+rad/s. A alocação em \(-\text{2,121}\pm j\text{2,122}\), \(-5\) e \(-6\)
+estabelece o amortecimento de 0,707 e coloca os polos reais pelo menos
+2,35 vezes mais à esquerda que o par. Os ganhos de estado e integral são
+discriminados na transcrição.
+
+O observador de ordem completa usa o mesmo \(u\) aplicado à planta e a
+inovação \(y-C\hat x\):
+
+\[\dot{\hat x}=A\hat x+Bu+L(y-C\hat x),\qquad
+\frac{d}{dt}(x-\hat x)=(A-LC)(x-\hat x).\]
+
+Os polos do observador em \(-\text{6,5}\), \(-\text{7,5}\) e
+\(-\text{8,5}\) dão taxas de convergência entre 3,06 e 4,01 vezes a taxa
+dominante. O ganho \(L\) foi obtido pela alocação de polos do sistema
+dual. No equilíbrio, \(\dot\xi=0\) implica \(y=r\).
+
+\begin{ComandosMATLAB}
+>> format short g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [A,B,Cm,Dm] = tf2ss(num,den)
+
+A =
+
+       -2.667      -10.737      -7.0639
+            1            0            0
+            0            1            0
+
+
+B =
+
+     1
+     0
+     0
+
+
+Cm =
+
+            0           50       464.36
+
+
+Dm =
+
+     0
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> nctr = rank(ctrb(A,B))
+
+nctr =
+
+     3
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> nobs = rank(obsv(A,Cm))
+
+nobs =
+
+     3
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Aa = [A zeros(3,1); -Cm 0]
+
+Aa =
+
+       -2.667      -10.737      -7.0639            0
+            1            0            0            0
+            0            1            0            0
+            0          -50      -464.36            0
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Ba = [B;0]
+
+Ba =
+
+     1
+     0
+     0
+     0
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> nctr_a = rank(ctrb(Aa,Ba))
+
+nctr_a =
+
+     4
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> zeta = 0.707
+
+zeta =
+
+        0.707
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> wn = 3
+
+wn =
+
+     3
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pd = wn*(-zeta+1i*sqrt(1-zeta^2))
+
+pd =
+
+       -2.121 +     2.1216i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p_desejados = [pd conj(pd) -5 -6]
+
+p_desejados =
+
+       -2.121 +     2.1216i       -2.121 -     2.1216i           -5 +          0i           -6 +          0i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> K = place(Aa,Ba,p_desejados)
+
+K =
+
+       12.575       74.925       190.12     -0.58144
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Kx = K(1:3)
+
+Kx =
+
+       12.575       74.925       190.12
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Ki = -K(4)
+
+Ki =
+
+      0.58144
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Acl = Aa-Ba*K;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> polos_controlador = eig(Acl)
+
+polos_controlador =
+
+           -6 +          0i
+           -5 +          0i
+       -2.121 +     2.1216i
+       -2.121 -     2.1216i
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> T = ss(Acl,[0;0;0;1],[Cm 0],0);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ess = abs(1-dcgain(T))
+
+ess =
+
+     0
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p_obs = [-6.5 -7.5 -8.5]
+
+p_obs =
+
+         -6.5         -7.5         -8.5
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> L = place(A',Cm',p_obs)'
+
+L =
+
+      0.11335
+      0.21201
+     0.019882
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> polos_observador = eig(A-L*Cm)
+
+polos_observador =
+
+         -6.5
+         -7.5
+         -8.5
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x0_planta = [0;0;0.001]
+
+x0_planta =
+
+            0
+            0
+        0.001
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x0_real = x0_planta
+
+x0_real =
+
+            0
+            0
+        0.001
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> y_inicial = Cm*x0_planta
+
+y_inicial =
+
+      0.46436
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x0_observador = zeros(3,1)
+
+x0_observador =
+
+     0
+     0
+     0
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> out = sim('q3b_obs'); t = out.y.Time;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> y_real = out.y_real.Data; u_real = out.u_real.Data;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> y_obs = out.y.Data; u_obs = out.u.Data;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> norma_e = vecnorm(out.erro_estado.Data,2,2);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> medidas_real = stepinfo(y_real,t,1,'SettlingTimeThreshold',0.02)
+
+medidas_real = 
+
+  struct with fields:
+
+         RiseTime: 1.4275
+    TransientTime: 2.5133
+     SettlingTime: 2.3611
+      SettlingMin: 0.90151
+      SettlingMax: 1.0242
+        Overshoot: 2.4227
+       Undershoot: 0
+             Peak: 1.0242
+         PeakTime: 2.1257
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> medidas_obs = stepinfo(y_obs,t,1,'SettlingTimeThreshold',0.02)
+
+medidas_obs = 
+
+  struct with fields:
+
+         RiseTime: 1.2918
+    TransientTime: 1.6572
+     SettlingTime: 1.6364
+      SettlingMin: 0.90156
+      SettlingMax: 1.0013
+        Overshoot: 0.13053
+       Undershoot: 0
+             Peak: 1.0013
+         PeakTime: 2.2807
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pico_u = [max(abs(u_real)) max(abs(u_obs))]
+
+pico_u =
+
+      0.19012      0.19589
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> erro_final = abs([1-y_real(end) 1-y_obs(end)])
+
+erro_final =
+
+   6.9857e-12   9.2593e-13
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> norma_inicio_e_fim = norma_e([1 end])
+
+norma_inicio_e_fim =
+
+        0.001
+   1.9728e-18
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> diferenca_max_saidas = max(abs(y_real-y_obs))
+
+diferenca_max_saidas =
+
+      0.14135
+\end{ComandosMATLAB}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.78\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+48. Modelo com os dois ensaios em paralelo.}]{figs/q3b_simulink.png}
+\caption{Figura 48. Modelo com os dois ensaios em paralelo.}
+\end{figure}
+
+Os dois ramos recebem o mesmo degrau e partem da mesma condição física,
+com saída inicial de 0,46436 (Figura 48). A diferença no transitório
+revela o efeito de inicializar o observador na origem.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+49. Ramo de realimentação de estados medidos.}]{figs/q3b_ramo_real.png}
+\caption{Figura 49. Ramo de realimentação de estados medidos.}
+\end{figure}
+
+Na Figura 49, o ramo medido aplica diretamente os três estados na lei de
+controle. O integrador acumula o erro de rastreamento e assegura erro
+estático nulo no equilíbrio estável.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+50. Ramo com observador e realimentação de estados
+estimados.}]{figs/q3b_ramo_estimado.png}
+\caption{Figura 50. Ramo com observador e realimentação de estados
+estimados.}
+\end{figure}
+
+Na Figura 50, a diferença entre a saída medida e a prevista corrige a
+estimativa dos estados. O sinal aplicado à planta também alimenta o
+observador, como exige a equação do erro de estimação.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+51. Referência e resposta do ramo com estados
+medidos.}]{figs/q3b_estados_reais_scope_ry.png}
+\caption{Figura 51. Referência e resposta do ramo com estados medidos.}
+\end{figure}
+
+Com estados medidos, o sobressinal é de 2,42\% (Figura 51). A acomodação
+em torno da referência unitária ocorre em 2,3611 s.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+52. Esforço de controle com estados
+medidos.}]{figs/q3b_estados_reais_scope_u.png}
+\caption{Figura 52. Esforço de controle com estados medidos.}
+\end{figure}
+
+Na Figura 52, a ação de controle responde de imediato à condição inicial
+conhecida. O maior módulo do comando nesse ramo é de 0,19012 unidade.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+53. Scope do ramo estimado. A referência está em amarelo e a saída em
+azul. Tempo em segundos.}]{figs/q3b_scope_real_ry.png}
+\caption{Figura 53. Scope do ramo estimado. A referência está em amarelo
+e a saída em azul. Tempo em segundos.}
+\end{figure}
+
+Na Figura 53, a saída inicialmente se afasta da referência enquanto o
+observador reconstrói o estado. A resposta retorna à faixa de 2\% em
+1,6364 s.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+54. Scope do esforço de controle no ramo estimado, em unidades
+arbitrárias. Tempo em segundos.}]{figs/q3b_scope_real_u.png}
+\caption{Figura 54. Scope do esforço de controle no ramo estimado, em
+unidades arbitrárias. Tempo em segundos.}
+\end{figure}
+
+O comando estimado atinge módulo de 0,19589 unidade (Figura 54). A
+diferença em relação ao pico de 0,19012 do ramo medido concentra-se no
+transitório de estimação.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.84\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+55. Respostas da mesma planta com realimentação medida e estimada nos
+primeiros quatro segundos.}]{figs/q3b_comparacao.png}
+\caption{Figura 55. Respostas da mesma planta com realimentação medida e
+estimada nos primeiros quatro segundos.}
+\end{figure}
+
+Na Figura 55, as duas saídas têm o mesmo valor inicial, mas chegam a
+diferir em 0,1414 unidade. A aproximação posterior acompanha a redução
+do erro do observador.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+56. Norma do erro do observador.}]{figs/q3b_erro_estimacao.png}
+\caption{Figura 56. Norma do erro do observador.}
+\end{figure}
+
+Na Figura 56, a norma do erro parte de 0,001 e chega a aproximadamente 2
+× 10⁻¹⁸ ao final do ensaio. Na curva, o patamar inferior decorre do
+limite numérico usado na escala logarítmica. O valor final indicado foi
+obtido diretamente do sinal registrado.
+
+As duas plantas começam em \(x(0)=[0,0,\text{0,001}]^\mathsf{T}\), o que
+corresponde a \(y(0)=\text{0,46436}\). O observador parte da origem. A
+maior diferença entre as saídas é de 0,1414 u.a. A norma inicial do erro
+é 0,001 e a tabela registra os erros de saída após 12 s.
+
+A Tabela 10 compara os dois ramos para a mesma saída inicial. Os tempos
+seguem a convenção de referência unitária usada no comando
+\texttt{stepinfo} transcrito.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3900}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1900}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2100}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2100}}@{}}
+\caption{Controle com estados medidos e estimados.}\tabularnewline
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Especificação
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estado medido
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estado estimado
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Especificação
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estado medido
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Estado estimado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Amortecimento do par \(\zeta\) & \(\text{0,707}\) & \(\text{0,707}\) &
+\(\text{0,707}\) \\
+Erro estacionário analítico & \(0\) & \(0\) & \(0\) \\
+Erro absoluto em \(12\ \mathrm{s}\) & --- &
+\(\text{6,99}\times10^{-12}\) & \(\text{9,26}\times10^{-13}\) \\
+Sobressinal & --- & \(\text{2,42}\%\) & \(\text{0,13}\%\) \\
+Acomodação a 2\% & --- & \(\text{2,3611}\) s & \(\text{1,6364}\) s \\
+Subida de 10\% a 90\% & --- & \(\text{1,4275}\) s & \(\text{1,2918}\)
+s \\
+Pico de \(\lvert u\rvert\) (u.a.) & --- & \(\text{0,19012}\) &
+\(\text{0,19589}\) \\
+\end{longtable}
+
+\subsection{Conclusão da questão 3}\label{conclusuxe3o-da-questuxe3o-3}
+
+A comparação entre as condições de ângulo e de ganho mostrou por que o
+projeto clássico exigiu dois estágios de avanço. O par da planta
+apresenta amortecimento próximo de 0,31, e a tentativa de obter 0,5
+apenas com ganho deixou um polo instável. Com a fase adicional de
+106,79° e o ganho de 429,08, o par passou para −5 ± j8,6603 e o erro
+estacionário caiu para 0,868\%, dentro do limite de 4\%. O esforço
+inicial de 429,08 unidades é uma limitação relevante se o atuador tiver
+saturação.
+
+Na realimentação de estados, a inclusão da integral do erro assegurou
+rastreamento em regime. A planta começou com saída de 0,46436 e o
+observador com estimativa nula. Essa hipótese tornou visível o período
+de reconstrução, durante o qual as saídas diferiram em até 0,1414
+unidade. Ao final de 12 s, a norma do erro de estimação chegou a
+aproximadamente 2 × 10⁻¹⁸. A escolha entre as duas estruturas depende,
+portanto, das medições disponíveis e do esforço admitido. Um ensaio com
+ruído na saída permitiria verificar a sensibilidade do observador à
+qualidade da medição.
+
+\clearpage
+
+\section{Questão 4 --- Portão pivotante
+robô}\label{questuxe3o-4-portuxe3o-pivotante-robuxf4}
+
+O controle do portão tem dois objetivos distintos. Durante o movimento,
+a coroa deve atingir 25 rpm e acomodar-se em até 4 s. No fim do
+percurso, o portão deve parar na posição prevista mesmo que o motor
+continue girando por um breve intervalo após o corte da tensão. Por
+isso, o primeiro ensaio regula a velocidade com um PI. O segundo usa os
+sensores de posição para comandar a parada e medir o deslocamento
+residual.
+
+\subsection{a) Modelo do portão e do
+motor}\label{a-modelo-do-portuxe3o-e-do-motor}
+
+Determina-se como a tensão do motor produz velocidade na coroa e
+deslocamento na ponta do portão.
+
+A opção é \(1+\operatorname{mod}(181,5)=2\). O portão gira em torno de
+um eixo vertical e o conjunto motor e redutor fica na ponta do portão, a
+\(a=3\ \mathrm{m}\) do eixo. O pneu tem raio adotado de
+\(r_w=\text{0,075}\ \mathrm{m}\) e a redução é \(N=40\). Com rolamento
+sem deslizamento,
+
+\[\omega_c=\omega_m/N,\qquad v=r_w\omega_c,\qquad
+\dot\theta=\frac{v}{a}=\frac{r_w}{aN}\omega_m=k\omega_m,\qquad
+x_{\mathrm{ponta}}=a\theta.\]
+
+A massa calculada pelas matrículas é
+\(M_p=\text{45,0532137}\ \mathrm{kg}\). Para uma placa uniforme girando
+em torno da borda, \(J_p=\int_0^a \ell^2(M_p/a)\,d\ell=M_pa^2/3\). Da
+energia cinética do portão,
+\(\tfrac12J_p\dot\theta^2=\tfrac12J_{\mathrm{ref}}\omega_m^2\), obtém-se
+\(J_{\mathrm{ref}}=J_p k^2\). A redução cinemática entre a rotação do
+motor e o pivô é de 1600:1. Resulta
+\(J_{\mathrm{eq}}=J_m+J_{\mathrm{ref}}=\text{0,02505280}\ \mathrm{kg\,m^2}\).
+O modelo despreza o atrito do pivô, o atrito de rolamento e a massa do
+conjunto sobre o portão. Como o eixo é vertical, a gravidade não produz
+torque de abertura.
+
+Com \(R_a=2\ \Omega\), \(L_a=\text{0,25}\ \mathrm{mH}\),
+\(K_b=\text{0,25}\ \mathrm{V\,s/rad}\), \(K_i=9\ \mathrm{N\,m/A}\) e
+\(B_m=\text{1,2}\ \mathrm{N\,m\,s/rad}\), as equações do motor são
+
+\[L_a\dot i=V_a-R_ai-K_b\omega_m,\qquad
+J_{\mathrm{eq}}\dot\omega_m=K_i i-B_m\omega_m.\]
+
+Em Laplace, \(I=(J_{\mathrm{eq}}s+B_m)W_m/K_i\). Substituindo na equação
+elétrica,
+
+\[G_m(s)=\frac{W_m}{V_a}
+=\frac{K_i}{(R_a+L_as)(B_m+J_{\mathrm{eq}}s)+K_iK_b},\qquad
+\frac{\Theta}{V_a}=\frac{k}{s}G_m(s).\]
+
+O ganho \(K_i=9\ \mathrm{N\,m/A}\) desta equação é a constante de torque
+do motor. A função obtida pelas equações em espaço de estados coincide
+com \(G_m\) no teste em frequência. Os polos são \(-\text{7954,565}\) e
+\(-\text{93,334}\ \mathrm{s^{-1}}\) e o ganho DC é
+\(\text{1,93548}\ \mathrm{rad/(s\,V)}\).
+
+\begin{ComandosMATLAB}
+>> addpath('simulink');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> a = 3;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> rw = 0.075;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> N = 40;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> mat = [22250362 22251336 22252624 22250359];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> D = mod(mat,100);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> C = mod(mat,1000);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> p = arrayfun(@(i) sum(C(i:end))/sum(D(i:end)),1:numel(mat));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> JL = sum(C)/(80*sum(D));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Mp = 40 + p(1)*p(2)/(p(1)+p(2));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Ra = 2;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> La = 0.25e-3;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Ki_m = 9;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Kb = 0.25;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Jm = 0.025;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Bm = 1.2;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> k = rw/(a*N);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Jporta = Mp*a^2/3;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Jref = Jporta*k^2;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Jeq = Jm+Jref;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> s = tf('s');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Gm = Ki_m/((Ra+La*s)*(Jeq*s+Bm)+Ki_m*Kb);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Am = [-Ra/La -Kb/La; Ki_m/Jeq -Bm/Jeq];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Bm_in = [1/La;0];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Cm = [0 1];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> wref = 25*N*2*pi/60;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Vreg = wref/dcgain(Gm);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> format long g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> opcao = 1+mod(181,5)
+
+opcao =
+
+     2
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Mp
+
+Mp =
+
+          45.0532136980432
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> k
+
+k =
+
+                  0.000625
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Jporta
+
+Jporta =
+
+           135.15964109413
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Jref
+
+Jref =
+
+      5.27967348023944e-05
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Jeq
+
+Jeq =
+
+        0.0250527967348024
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pp = sort(pole(Gm))
+
+pp =
+
+         -7954.56475163814
+          -93.334092259513
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> g0 = dcgain(Gm)
+
+g0 =
+
+          1.93548387096774
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> dif_inercias = [Jref-5.279673e-5 Jeq-0.02505280]
+
+dif_inercias =
+
+      4.80239437626595e-12     -3.26519760535104e-09
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> dif_polos = pp-[-7954.565;-93.334]
+
+dif_polos =
+
+      0.000248361856392876
+     -9.22595129821957e-05
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> dif_ganho = g0-1.935484
+
+dif_ganho =
+
+     -1.29032258211481e-07
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [num_g,den_g] = tfdata(Gm,'v')
+
+num_g =
+
+     0     0     9
+
+
+den_g =
+
+       6.2631991837006e-06        0.0504055934696048                      4.65
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Gp_ss = tf(ss(Am,Bm_in,Cm,0));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> delta_f = max(abs(freqresp(Gp_ss,[0 1 10 1000])./freqresp(Gm,[0 1 10 1000])-1),[],'all')
+
+delta_f =
+
+      4.44092827597413e-16
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> wref
+
+wref =
+
+           104.71975511966
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Vreg
+
+Vreg =
+
+          54.1052068118242
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> v_ponta = a*k*wref
+
+v_ponta =
+
+         0.196349540849362
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> tempo_90 = (pi/2)/(k*wref)
+
+tempo_90 =
+
+    24
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> arco = a*pi/2
+
+arco =
+
+          4.71238898038469
+\end{ComandosMATLAB}
+
+\subsection{b) PI de velocidade}\label{b-pi-de-velocidade-1}
+
+Projeta-se o PI para atingir 25 rpm na coroa com erro estacionário nulo
+e acomodação em até 4 s.
+
+A referência de \(25\ \mathrm{rpm}\) na coroa equivale a
+\(1000\ \mathrm{rpm}=\text{104,7198}\ \mathrm{rad/s}\) no motor. Em
+regime, a ponta percorre \(\text{0,19635}\ \mathrm{m/s}\) e a inclinação
+nominal de \(\theta(t)\) é \(\text{0,06545}\ \mathrm{rad/s}\). Um quarto
+de volta corresponde a um arco de \(\text{4,7124}\ \mathrm{m}\) e leva
+cerca de 24 s.
+
+\[C(s)=K_p\frac{s+10}{s},\qquad
+1+K_p\left[\frac{s+10}{s}G_m(s)\right]=0 .\]
+
+Escolhe-se o polo dominante em \(-4\ \mathrm{s^{-1}}\), que dá uma
+escala de acomodação de aproximadamente 1 s. O zero em
+\(-10\ \mathrm{s^{-1}}\) coloca esse ponto no trecho real entre o zero e
+a origem. A fase é \(180^\circ\) e o módulo fornece
+\(K_p=\text{0,32952}\) e ganho integral \(\text{3,2952}\). Os demais
+polos são \(-\text{149,96}\) e \(-\text{7893,9}\ \mathrm{s^{-1}}\).
+
+\begin{ComandosMATLAB}
+>> format short g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> rpm_coroa = 25
+
+rpm_coroa =
+
+    25
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> wref
+
+wref =
+
+       104.72
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> z = 10
+
+z =
+
+    10
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pd = -4
+
+pd =
+
+    -4
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> P = Gm*(s+z)/s;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> fase = rad2deg(angle(evalfr(P,pd)))
+
+fase =
+
+   180
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [Kp,polos] = rlocfind(P,pd)
+
+Kp =
+
+      0.32952
+
+
+polos =
+
+      -7893.9
+      -149.96
+           -4
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> min(abs(polos-pd))
+
+ans =
+
+   4.4409e-16
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Ki = Kp*z
+
+Ki =
+
+       3.2952
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> PI = Kp*(s+z)/s;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> T = feedback(PI*Gm,1);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ess = abs(1-dcgain(T))
+
+ess =
+
+     0
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> stepinfo(wref*T,'SettlingTimeThreshold',0.02)
+
+ans = 
+
+  struct with fields:
+
+         RiseTime: 0.45279
+    TransientTime: 0.85719
+     SettlingTime: 0.85719
+      SettlingMin: 94.26
+      SettlingMax: 104.63
+        Overshoot: 0
+       Undershoot: 0
+             Peak: 104.63
+         PeakTime: 1.6331
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> out = sim('q4b_vel');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> info_b = stepinfo(out.y.Data,out.y.Time,wref,'SettlingTimeThreshold',0.02)
+
+info_b = 
+
+  struct with fields:
+
+         RiseTime: 0.4528
+    TransientTime: 0.8572
+     SettlingTime: 0.8572
+      SettlingMin: 94.28
+      SettlingMax: 104.72
+        Overshoot: 0
+       Undershoot: 0
+             Peak: 104.72
+         PeakTime: 4
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> rpm_coroa_final = out.y.Data(end)*60/(2*pi*N)
+
+rpm_coroa_final =
+
+           25
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> Va_max = max(abs(out.u.Data))
+
+Va_max =
+
+       54.105
+\end{ComandosMATLAB}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.76\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+57. Detalhe do LGR de velocidade com o polo dominante
+selecionado.}]{figs/q4b_lgr.png}
+\caption{Figura 57. Detalhe do LGR de velocidade com o polo dominante
+selecionado.}
+\end{figure}
+
+O polo escolhido em −4 s⁻¹ pertence ao trecho real do lugar entre o zero
+do PI e a origem (Figura 57). Os polos em −149,96 e −7.893,9 s⁻¹ decaem
+mais depressa e permitem regular o transitório pelo polo dominante.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.94\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+58. Diagrama do PI de velocidade do motor.}]{figs/q4b_simulink.png}
+\caption{Figura 58. Diagrama do PI de velocidade do motor.}
+\end{figure}
+
+Na Figura 58, a realimentação mede a rotação do motor. A transmissão
+converte a referência de 25 rpm na coroa em 104,72 rad/s no eixo do
+motor.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+59. Scope de velocidade do eixo do motor, em rad/s. A referência está em
+amarelo e a resposta em azul.}]{figs/q4b_scope_real_ry.png}
+\caption{Figura 59. Scope de velocidade do eixo do motor, em rad/s. A
+referência está em amarelo e a resposta em azul.}
+\end{figure}
+
+Na Figura 59, a velocidade aproxima-se da referência sem ultrapassá-la
+no ensaio. A acomodação em 0,8572 s atende ao limite de 4 s.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+60. Scope da tensão de armadura, em volts. Tempo em
+segundos.}]{figs/q4b_scope_real_u.png}
+\caption{Figura 60. Scope da tensão de armadura, em volts. Tempo em
+segundos.}
+\end{figure}
+
+O PI ajusta a tensão à medida que a velocidade aumenta (Figura 60). O
+pico de 54,11 V quantifica o esforço elétrico a confrontar com os
+limites do acionamento.
+
+A Tabela 11 expressa a velocidade na coroa e o esforço elétrico nos
+terminais do motor.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5100}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2300}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2600}}@{}}
+\caption{Regulação da velocidade na coroa.}\tabularnewline
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Especificação
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Simulink
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicador
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Especificação
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Simulink
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Velocidade na coroa (rpm) & \(25\) & \(25\) \\
+Erro estacionário analítico & \(0\) & \(0\) \\
+Acomodação a 2\% (s) & \(\leq 4\) & \(\text{0,8572}\) \\
+Subida de 10\% a 90\% (s) & --- & \(\text{0,4528}\) \\
+Sobressinal & --- & \(0\%\) \\
+Pico de \(\lvert V_a\rvert\) (V) & --- & \(\text{54,11}\) \\
+\end{longtable}
+
+Os três polos são reais. A resposta é aperiódica na simulação, então não
+há um par oscilatório para medir \(\zeta\).
+
+\subsection{c) Controle on/off e ciclo do
+portão}\label{c-controle-onoff-e-ciclo-do-portuxe3o}
+
+Verifica-se se os relés comandam um ciclo completo de abertura e
+fechamento e mede-se a posição atingida após o corte da tensão.
+
+O comando solicita abertura em \(t=0\) e fechamento em
+\(t=30\ \mathrm{s}\). Para abrir, o atuador recebe
+\(+\text{54,105}\ \mathrm{V}\) até que o relé do sensor de abertura
+comute. Para fechar, recebe \(-\text{54,105}\ \mathrm{V}\) até a
+comutação do outro relé. Em cada parada a tensão comandada vai a zero. O
+integrador de \(k\omega_m\) fornece a posição angular e o ganho \(a\)
+fornece a distância percorrida em arco.
+
+\begin{ComandosMATLAB}
+>> mdl = 'q4c_fimcurso'; load_system(mdl);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = Simulink.SimulationInput(mdl);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Fim aberto'],'OnSwitchValue',num2str(pi/2,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Fim aberto'],'OffSwitchValue',num2str(pi/2-1e-5,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Fim fechado'],'OnSwitchValue','0');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Fim fechado'],'OffSwitchValue','-1e-5');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> no_batente = sim(in);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> theta_c = no_batente.y.Data;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_c = no_batente.y.Time;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> extremos_nominais_graus = rad2deg([min(theta_c) max(theta_c)])
+
+extremos_nominais_graus =
+
+     -0.04065       90.041
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> arco_nominal = [min(no_batente.arco_ponta.Data) max(no_batente.arco_ponta.Data)]
+
+arco_nominal =
+
+   -0.0021284       4.7145
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> off = find(abs(diff(no_batente.u.Data)) > Vreg/2)+1;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> instantes_comutacao_nominal = t_c(off)
+
+instantes_comutacao_nominal =
+
+       24.011
+           30
+       54.022
+\end{ComandosMATLAB}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+61. Modelo do ciclo com os dois relés e registros de posição e
+tensão.}]{figs/q4c_simulink.png}
+\caption{Figura 61. Modelo do ciclo com os dois relés e registros de
+posição e tensão.}
+\end{figure}
+
+Na Figura 61, cada relé observa uma extremidade do percurso e desliga o
+motor ao atingir o limiar correspondente. A posição angular resulta da
+integração da velocidade do motor após a redução de 1600:1.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.84\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+62. Posições angular e translacional e tensão ao longo do
+ciclo.}]{figs/q4c_ciclo.png}
+\caption{Figura 62. Posições angular e translacional e tensão ao longo
+do ciclo.}
+\end{figure}
+
+Na Figura 62, os trechos inclinados correspondem ao deslocamento do
+portão e os patamares à espera. A ponta percorre 4,7124 m em um quarto
+de volta de 90°.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+63. Scope de referência e posição em radianos. Tempo em
+segundos.}]{figs/q4c_scope_real_ry.png}
+\caption{Figura 63. Scope de referência e posição em radianos. Tempo em
+segundos.}
+\end{figure}
+
+O comando de fechamento entra aos 30 s (Figura 63). O portão retorna à
+vizinhança de zero depois de ter alcançado a abertura total.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+64. Scope de tensão de armadura durante o ciclo, em
+volts.}]{figs/q4c_scope_real_u.png}
+\caption{Figura 64. Scope de tensão de armadura durante o ciclo, em
+volts.}
+\end{figure}
+
+Na Figura 64, a inversão entre +54,105 V e −54,105 V estabelece o
+sentido do movimento. Os trechos de tensão nula separam o acionamento da
+parada.
+
+\subsection{d) Ajuste dos sensores de fim de
+curso}\label{d-ajuste-dos-sensores-de-fim-de-curso}
+
+Calcula-se a antecipação dos sensores necessária para compensar o
+movimento residual nos dois sentidos.
+
+Após \(V_a=0\), o estado eletromecânico \(x_m=[i,\omega_m]^\mathsf{T}\)
+decai por \(\dot x_m=A_m x_m\). Adota-se a condição anterior ao
+desligamento em regime. O movimento residual é
+
+\[\Delta\theta=k\int_0^\infty \omega_m(t)\,dt
+=-k[\,0\ \ 1\,]A_m^{-1}x_m(0).\]
+
+A integração numérica e a expressão analítica dão
+\(\Delta\theta=\text{0,00070947}\ \mathrm{rad}=\text{0,04065}^\circ\),
+ou \(\text{2,128}\ \mathrm{mm}\) no arco da ponta. O sensor de abertura
+comuta a \(\text{89,95935}^\circ\) e o de fechamento a
+\(\text{0,04065}^\circ\). A transmissão por sem fim evita que um torque
+no portão retroacione o motor depois da parada. No mecanismo robô, o
+elemento móvel é o pneu. O ajuste protege o fim do percurso e os
+batentes.
+
+\begin{ComandosMATLAB}
+>> x_reg = -(Am\(Bm_in*Vreg))
+
+x_reg =
+
+       13.963
+       104.72
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> tempo_freio = (0:1e-5:0.3)';
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> motor_freio = ss(Am,[0;0],Cm,0);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> wf = initial(motor_freio,x_reg,tempo_freio);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> delta_theta = -k*Cm*(Am\x_reg)
+
+delta_theta =
+
+   0.00070947
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> delta_sim = k*trapz(tempo_freio,wf)
+
+delta_sim =
+
+   0.00070947
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> delta_m = a*delta_theta
+
+delta_m =
+
+    0.0021284
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> theta_abre = pi/2-delta_theta
+
+theta_abre =
+
+       1.5701
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> theta_fecha = delta_theta
+
+theta_fecha =
+
+   0.00070947
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sensores_graus = rad2deg([theta_abre theta_fecha])
+
+sensores_graus =
+
+       89.959      0.04065
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ajustado = sim('q4c_fimcurso');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> theta_d = ajustado.y.Data;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_d = ajustado.y.Time;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> theta_pos_abertura = theta_d(find(t_d<30,1,'last'))
+
+theta_pos_abertura =
+
+       1.5708
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> theta_pos_fechamento = theta_d(end)
+
+theta_pos_fechamento =
+
+   1.0538e-12
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> erros_terminais_graus = rad2deg([theta_pos_abertura-pi/2 theta_pos_fechamento])
+
+erros_terminais_graus =
+
+   3.3968e-12   6.0376e-11
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> arco_ajustado = [min(ajustado.arco_ponta.Data) max(ajustado.arco_ponta.Data)]
+
+arco_ajustado =
+
+  -6.9947e-12       4.7124
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pico_tensao = max(abs(ajustado.u.Data))
+
+pico_tensao =
+
+       54.105
+\end{ComandosMATLAB}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.84\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+65. Ampliação do movimento após a comutação nos dois
+batentes.}]{figs/q4d_batentes.png}
+\caption{Figura 65. Ampliação do movimento após a comutação nos dois
+batentes.}
+\end{figure}
+
+Na Figura 65, com sensores nos batentes, a ponta avança mais 2,128 mm
+após o corte. Antecipar ambos os sensores por esse deslocamento corrige
+as duas posições terminais no modelo nominal.
+
+A Tabela 12 compara as posições efetivamente atingidas depois que cessa
+o movimento.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3700}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2200}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2200}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1900}}@{}}
+\caption{Efeito da antecipação dos fins de curso.}\tabularnewline
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Configuração
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Posição após abrir
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Posição após fechar
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Arco máximo
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Configuração
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Posição após abrir
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Posição após fechar
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Arco máximo
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Sensores alinhados nos batentes & \(\text{90,04065}^\circ\) &
+\(-\text{0,04065}^\circ\) & \(\text{4,7145}\ \mathrm{m}\) \\
+Sensores antecipados & \(\text{90,00000}^\circ\) &
+\(\text{0,00000}^\circ\) & \(\text{4,7124}\ \mathrm{m}\) \\
+\end{longtable}
+
+O maior desvio terminal no ensaio ajustado foi de
+\(\text{6,04}\times10^{-11}\) grau. A antecipação indicada corresponde
+ao deslocamento residual no modelo nominal.
+
+\subsection{Conclusão da questão 4}\label{conclusuxe3o-da-questuxe3o-4}
+
+O modelo do portão relacionou a rotação do motor ao deslocamento da
+ponta sob as hipóteses de rolamento sem deslizamento, eixo vertical e
+redução ideal. A relação de 1600:1 reduziu a inércia refletida para
+aproximadamente 0,0000528 kg·m². Com essa dinâmica, o PI levou a coroa a
+25 rpm sem sobressinal e com acomodação em 0,8572 s. O resultado atende
+ao limite de 4 s com margem superior a 3 s no ensaio nominal.
+
+A precisão de parada dependeu de um fenômeno diferente da regulação de
+velocidade. Mesmo com tensão comandada nula, o movimento residual
+acrescentou 2,128 mm ao percurso da ponta. A antecipação dos sensores em
+0,04065° permitiu terminar o ciclo nas posições de 90° e 0° na precisão
+apresentada. A irreversibilidade admitida para o sem-fim mantém a
+posição após a parada. Para uma instalação real, seria necessário medir
+o avanço residual com diferentes cargas e condições de aderência. Um
+sensor antiesmagamento complementaria os fins de curso ao detectar
+obstáculos antes de o portão alcançar os batentes.
+
+\section{Conclusão geral}\label{conclusuxe3o-geral}
+
+O desempenho no domínio do tempo depende tanto da posição dos polos
+quanto das grandezas que o atuador precisa fornecer para seguir a
+referência. No motor de ímãs permanentes, a realimentação de corrente
+permitiu projetar a malha de velocidade com amortecimento de 0,707. O
+pré-filtro reduziu o pico de corrente de 121,00 A para 45,09 A porque
+suavizou a solicitação inicial de torque. O aumento no tempo de subida
+foi aceitável para o objetivo de reduzir o sobressinal. Para usar esse
+projeto em bancada, ainda seria necessário confrontar o esforço
+calculado com os limites elétricos do acionamento.
+
+Nos reservatórios, o teste diário revelou uma restrição que o degrau
+local, por si só, não mostrava. A bomba pode levar a pressão a 12 mca
+quando há água suficiente, mas o consumo de 66,67 L/min excede a vazão
+de reposição de 43 L/min. A consequência aparece nos 11 bloqueios
+registrados em 24 h. Uma revisão da rede deveria começar pela perda de
+carga nas tubulações e conexões. Reduzir essa perda alteraria a potência
+necessária para fornecer água à pressão desejada.
+
+Na planta de terceira ordem, o lugar das raízes permitiu relacionar o
+avanço de fase ao amortecimento e ao erro de regime. A realimentação de
+estados acrescentou a possibilidade de recuperar os estados a partir da
+saída medida e eliminar o erro constante com um integrador. A
+convergência observada depende do modelo usado pelo observador. A
+presença de ruído e de erros nos parâmetros seria uma condição relevante
+para comparar novamente as duas estratégias.
+
+No portão, regular a velocidade e acertar a posição final exigiu ensaios
+distintos. A antecipação dos sensores compensou os 2,128 mm de avanço
+residual da ponta. Esse ajuste depende das hipóteses de aderência e
+atrito adotadas. A medição do percurso após o corte de tensão, nos dois
+sentidos, seria o ensaio apropriado para ajustar o mecanismo físico.
+
+A Tabela 13 reúne os requisitos de projeto e identifica a condição em
+que o abastecimento pressurizado foi interrompido.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3700}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3600}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2700}}@{}}
+\caption{Atendimento das especificações nas quatro
+questões.}\tabularnewline
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Questão e requisito
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado obtido
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Avaliação
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\CabecalhoTabela
+\begin{minipage}[b]{\linewidth}\raggedright
+Questão e requisito
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado obtido
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Avaliação
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Q1 · Selecionar a realimentação de corrente e obter ζ = 0,707 e erro
+nulo na velocidade & Ganho de corrente 0,030760, ζ = 0,707 e erro
+estacionário analítico zero & \MarcaAtendido{} Atendido \\
+Q1 · Reduzir o sobressinal com pré-filtro & 23,40\% sem filtro e 4,31\%
+com filtro no degrau de 100 rad/s & \MarcaAtendido{} Atendido \\
+Q2a/b · Comutar a boia a 90\% e 25\%, com o mesmo consumo nas duas redes
+& Desligamento próximo de 978 s e religação após 7,442 e 25,969 dias & \MarcaAtendido{}
+Atendido \\
+Q2a/b · Aplicar o limiar de funcionamento do chuveiro de 3,5 mca &
+Chuveiro fechado nas duas redes por gravidade & \MarcaAtendido{} Regra atendida \\
+Q2c · Regular a pressão a 12 mca e proteger a entrada da bomba & 12 mca
+no ensaio local e nível mínimo de 0,15546 m no ensaio diário & \MarcaAtendido{}
+Regulação local e proteção atendidas \\
+Q2d · Avaliar o atendimento durante o consumo & Gravidade forneceu 0 L
+ao chuveiro. Com pressão, foram 5.783,5 L e houve interrupções & \MarcaAtendido{}
+Comparação realizada. O fornecimento a 12 mca foi interrompido nos
+bloqueios \\
+Q3a · ζ = 0,5 e erro de até 4\% & ζ = 0,5 e erro de 0,868\% & \MarcaAtendido{}
+Atendido \\
+Q3b · ζ = 0,707, erro estacionário nulo e observador 2 a 5 vezes mais
+rápido & ζ = 0,707, erro analítico zero e taxas de convergência 3,06 a
+4,01 vezes maiores & \MarcaAtendido{} Atendido \\
+Q4b · Coroa a 25 rpm, erro estacionário nulo e acomodação em até 4 s &
+25 rpm, erro analítico zero e acomodação em 0,8572 s & \MarcaAtendido{} Atendido \\
+Q4c/d · Completar o ciclo e ajustar os fins de curso & Posições finais
+de 90° e 0° na precisão exibida, com antecipação de 0,04065° & \MarcaAtendido{}
+Atendido no modelo nominal \\
+\end{longtable}
+
+\clearpage
+
+\section{Apêndice --- Command Window do
+MATLAB}\label{apuxeandice-command-window-do-matlab}
+
+As capturas mostram trechos da execução no MATLAB R2024a. As
+transcrições completas dos comandos e resultados estão nas questões
+correspondentes.
+
+\subsection{Questão 1 --- Controle de velocidade do
+PMSM}\label{questuxe3o-1-controle-de-velocidade-do-pmsm-1}
+
+\begin{figure}
+\centering
+\includegraphics[width=16.2cm,height=.77\textheight,keepaspectratio,alt={Figura
+66. Ganho e polos obtidos com rlocfind, ganho integral e erro
+estacionário ao degrau.}]{figs/q1_command_window.png}
+\caption{Figura 66. Ganho e polos obtidos com \protect\texttt{rlocfind},
+ganho integral e erro estacionário ao degrau.}
+\end{figure}
+
+O ganho proporcional e o ganho integral determinam a resposta da malha
+de velocidade (Figura 66). O erro estacionário analítico verifica o
+rastreamento de uma referência constante.
+
+\subsection{Questão 2 --- Proteção da bomba
+pressurizadora}\label{questuxe3o-2-proteuxe7uxe3o-da-bomba-pressurizadora}
+
+\begin{figure}
+\centering
+\includegraphics[width=16.2cm,height=.77\textheight,keepaspectratio,alt={Figura
+67. Nível mínimo, número de bloqueios e volume entregue ao chuveiro em
+24 h.}]{figs/q2_command_window.png}
+\caption{Figura 67. Nível mínimo, número de bloqueios e volume entregue
+ao chuveiro em 24 h.}
+\end{figure}
+
+Na Figura 67, o nível mínimo de 0,15546 m confirma a proteção da entrada
+da bomba. Os 11 bloqueios limitaram o volume entregue a 5.783,5 L no
+ensaio diário.
+
+\clearpage
+
+\section{Apêndice --- Command Window do MATLAB
+(continuação)}\label{apuxeandice-command-window-do-matlab-continuauxe7uxe3o}
+
+\subsection{Questão 3 --- Compensador por
+LGR}\label{questuxe3o-3-compensador-por-lgr}
+
+\begin{figure}
+\centering
+\includegraphics[width=16.2cm,height=.77\textheight,keepaspectratio,alt={Figura
+68. Ganho e polos do compensador, amortecimento e erro estacionário
+percentual.}]{figs/q3_command_window.png}
+\caption{Figura 68. Ganho e polos do compensador, amortecimento e erro
+estacionário percentual.}
+\end{figure}
+
+Na Figura 68, a condição de módulo fornece o ganho no ponto escolhido do
+LGR. A leitura conjunta do amortecimento e do erro estacionário permite
+verificar as duas exigências da Q3a.
+
+\subsection{Questão 4 --- Controle de velocidade do
+portão}\label{questuxe3o-4-controle-de-velocidade-do-portuxe3o}
+
+\begin{figure}
+\centering
+\includegraphics[width=16.2cm,height=.77\textheight,keepaspectratio,alt={Figura
+69. Velocidade final na coroa em rpm, tempo de acomodação em segundos e
+tensão máxima em volts.}]{figs/q4_command_window.png}
+\caption{Figura 69. Velocidade final na coroa em rpm, tempo de
+acomodação em segundos e tensão máxima em volts.}
+\end{figure}
+
+A rotação final na coroa verifica o rastreamento de 25 rpm (Figura 69).
+O tempo de acomodação permite confrontar o ensaio com o limite de 4 s.
+
+\end{document}
