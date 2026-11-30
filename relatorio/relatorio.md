@@ -638,6 +638,82 @@ erro_analitico =
 
 Na Figura 2, os ganhos proporcional e integral são 0,15179 e 1,5142. O erro analítico ao degrau é zero.
 
+~~~text
+>> fig=figure('Visible','off','Color','w');
+~~~
+
+~~~text
+>> rlocus(Pkc)
+~~~
+
+~~~text
+>> hold on
+~~~
+
+~~~text
+>> rlocus(Ppi)
+~~~
+
+~~~text
+>> sgrid([0.9 0.707],[])
+~~~
+
+~~~text
+>> [rkc,~]=rlocus(Pkc);
+~~~
+
+~~~text
+>> hkc=plot(real(rkc.'),imag(rkc.'),'b-');
+~~~
+
+~~~text
+>> [rpi,~]=rlocus(Ppi);
+~~~
+
+~~~text
+>> hpi=plot(real(rpi.'),imag(rpi.'),'r-');
+~~~
+
+~~~text
+>> legend([hkc(1) hpi(1)],{'Corrente','Velocidade'},'Location','southwest','AutoUpdate','off')
+~~~
+
+~~~text
+>> plot(real(pd_e),[imag(pd_e) -imag(pd_e)],'bx','MarkerSize',12,'LineWidth',2)
+~~~
+
+~~~text
+>> plot(real(pd),[imag(pd) -imag(pd)],'rx','MarkerSize',12,'LineWidth',2)
+~~~
+
+~~~text
+>> text(real(pd_e)+8,imag(pd_e)+8,sprintf('K_c = %.5g',Kc))
+~~~
+
+~~~text
+>> text(real(pd)+8,imag(pd)+8,sprintf('K_p = %.5g',Kp))
+~~~
+
+~~~text
+>> title('Q1 - LGR da corrente e da velocidade')
+~~~
+
+~~~text
+>> xlabel('Parte real (s^{-1})')
+~~~
+
+~~~text
+>> ylabel('Parte imaginaria (s^{-1})')
+~~~
+
+~~~text
+>> xlim([-270 40])
+~~~
+
+~~~text
+>> ylim([-145 145])
+~~~
+
 ![Figura 3. LGRs da realimentação de corrente e do PI de velocidade, sobrepostos com os pontos selecionados.](figs/q1_lgr.png){width=92%}
 
 Na Figura 3, os pontos marcados correspondem aos ganhos de corrente e de velocidade. A parte real do par elétrico chega a −196,19 s⁻¹, bem à esquerda do par de velocidade em −10,605 ± j10,608 s⁻¹.
@@ -1893,6 +1969,134 @@ $$
 
 Para o par de pressão, adotam-se $\zeta_P=\text{0,85}$ e $\omega_{n,P}=\text{0,22}\ \mathrm{rad/s}$. No ponto $s_{d,P}$, calcula-se $Q=-s_{d,P}/G_{P\omega_r}(s_{d,P})$. Igualando $K_{p,P}s_{d,P}+K_{i,P}=Q$, obtém-se $K_{p,P}=\operatorname{Im}(Q)/\operatorname{Im}(s_{d,P})$ e $z_P=[\operatorname{Re}(Q)-K_{p,P}\operatorname{Re}(s_{d,P})]/K_{p,P}$. O LGR confirma a fase, o ganho e os polos selecionados. O integrador da malha externa garante ganho DC unitário no modelo local estável.
 
+~~~text
+>> fig=figure('Visible','off','Color','w','Position',[50 50 980 430]);
+~~~
+
+~~~text
+>> subplot(1,2,1)
+~~~
+
+~~~text
+>> rlocus(Pw)
+~~~
+
+~~~text
+>> hold on
+~~~
+
+~~~text
+>> rlocus(Pp)
+~~~
+
+~~~text
+>> sgrid([0.85 0.9],[])
+~~~
+
+~~~text
+>> [rw,~]=rlocus(Pw);
+~~~
+
+~~~text
+>> hw=plot(real(rw.'),imag(rw.'),'b-');
+~~~
+
+~~~text
+>> [rp,~]=rlocus(Pp);
+~~~
+
+~~~text
+>> hp=plot(real(rp.'),imag(rp.'),'r-');
+~~~
+
+~~~text
+>> legend([hw(1) hp(1)],{'Velocidade','Pressao'},'Location','southwest','AutoUpdate','off')
+~~~
+
+~~~text
+>> plot(sdw,0,'bx','MarkerSize',12,'LineWidth',2)
+~~~
+
+~~~text
+>> text(sdw-10,4,sprintf('K_{p,w} = %.4g',Kpw))
+~~~
+
+~~~text
+>> title('LGRs sobrepostos')
+~~~
+
+~~~text
+>> xlabel('Parte real (s^{-1})')
+~~~
+
+~~~text
+>> ylabel('Parte imaginaria (s^{-1})')
+~~~
+
+~~~text
+>> xlim([-40 4])
+~~~
+
+~~~text
+>> ylim([-13 13])
+~~~
+
+~~~text
+>> subplot(1,2,2)
+~~~
+
+~~~text
+>> rlocus(Pw)
+~~~
+
+~~~text
+>> hold on
+~~~
+
+~~~text
+>> rlocus(Pp)
+~~~
+
+~~~text
+>> sgrid(0.85,[])
+~~~
+
+~~~text
+>> plot(real(rw.'),imag(rw.'),'b-')
+~~~
+
+~~~text
+>> plot(real(rp.'),imag(rp.'),'r-')
+~~~
+
+~~~text
+>> plot(real(sdp),[imag(sdp) -imag(sdp)],'rx','MarkerSize',11,'LineWidth',2)
+~~~
+
+~~~text
+>> text(real(sdp)-0.30,imag(sdp)+0.06,sprintf('K_{p,p} = %.4g',Kpp))
+~~~
+
+~~~text
+>> title('Detalhe do polo de pressao')
+~~~
+
+~~~text
+>> xlabel('Parte real (s^{-1})')
+~~~
+
+~~~text
+>> ylabel('Parte imaginaria (s^{-1})')
+~~~
+
+~~~text
+>> xlim([-0.62 0.06])
+~~~
+
+~~~text
+>> ylim([-0.33 0.33])
+~~~
+
 ![Figura 34. LGRs de velocidade e pressão sobrepostos e detalhe da seleção do polo de pressão.](figs/q2c_lgr.png){width=100%}
 
 Na Figura 34, o polo da malha de velocidade foi escolhido em −15 s⁻¹. A ampliação à direita permite distinguir o par da pressão em −0,187 ± j0,11589 s⁻¹ e verificar a separação entre as escalas de tempo.
@@ -2910,6 +3114,54 @@ $$
 
 A única solução com $\sigma>0$ exige $K=-\text{0,033432}$ e deixa o terceiro polo em $+\text{0,73222}$. O ramo de ganho positivo não fornece o par desejado.
 
+~~~text
+>> fig=figure('Visible','off','Color','w');
+~~~
+
+~~~text
+>> rlocus(G)
+~~~
+
+~~~text
+>> hold on
+~~~
+
+~~~text
+>> sgrid(0.5,[])
+~~~
+
+~~~text
+>> [rg,~]=rlocus(G);
+~~~
+
+~~~text
+>> plot(real(rg.'),imag(rg.'),'b-')
+~~~
+
+~~~text
+>> plot([-5 0 -5],sqrt(3)*[5 0 -5],'k:')
+~~~
+
+~~~text
+>> title('Q3a - LGR da planta e amortecimento 0,5')
+~~~
+
+~~~text
+>> xlabel('Parte real (s^{-1})')
+~~~
+
+~~~text
+>> ylabel('Parte imaginaria (s^{-1})')
+~~~
+
+~~~text
+>> xlim([-11 2])
+~~~
+
+~~~text
+>> ylim([-9 9])
+~~~
+
 ![Figura 53. LGR da planta v2 e retas de amortecimento de 0,5.](figs/q3a_lgr_planta.png){width=80%}
 
 Na Figura 53, o lugar de ganho positivo da planta não fornece o par estável desejado sobre a reta de amortecimento 0,5. A solução algébrica que toca essa reta exige ganho −0,033432 e deixa um polo no semiplano direito.
@@ -3182,6 +3434,62 @@ erro_sim_percentual =
 ![Figura 54. Command Window do MATLAB. Ganho, polos em malha fechada e erro do compensador de avanço.](figs/cw_etapa_q3a.png){width=88%}
 
 Na Figura 54, o compensador posiciona o par em −5 ± j8,6603 e mantém o erro abaixo de 4%.
+
+~~~text
+>> fig=figure('Visible','off','Color','w');
+~~~
+
+~~~text
+>> rlocus(P)
+~~~
+
+~~~text
+>> hold on
+~~~
+
+~~~text
+>> sgrid(0.5,[])
+~~~
+
+~~~text
+>> [rc,~]=rlocus(P);
+~~~
+
+~~~text
+>> plot(real(rc.'),imag(rc.'),'b-')
+~~~
+
+~~~text
+>> plot([-9 0 -9],sqrt(3)*[9 0 -9],'k:')
+~~~
+
+~~~text
+>> plot(real(pd),[imag(pd) -imag(pd)],'rx','MarkerSize',14,'LineWidth',2)
+~~~
+
+~~~text
+>> text(real(pd)+0.4,imag(pd)+0.7,sprintf('K = %.4f',K))
+~~~
+
+~~~text
+>> title('Q3a - LGR com dois estagios de avanco')
+~~~
+
+~~~text
+>> xlabel('Parte real (s^{-1})')
+~~~
+
+~~~text
+>> ylabel('Parte imaginaria (s^{-1})')
+~~~
+
+~~~text
+>> xlim([-13 3])
+~~~
+
+~~~text
+>> ylim([-13 13])
+~~~
 
 ![Figura 55. LGR compensado e polos escolhidos.](figs/q3a_lgr.png){width=80%}
 
@@ -4087,6 +4395,58 @@ Va_max =
 ![Figura 70. Command Window do MATLAB. Ganho do PI, velocidade da coroa e tempo de acomodação.](figs/cw_etapa_q4b.png){width=88%}
 
 Na Figura 70, os 25 rpm são atingidos com acomodação em 0,8572 s, dentro do limite de 4 s.
+
+~~~text
+>> fig=figure('Visible','off','Color','w');
+~~~
+
+~~~text
+>> rlocus(P)
+~~~
+
+~~~text
+>> hold on
+~~~
+
+~~~text
+>> sgrid(0.707,[])
+~~~
+
+~~~text
+>> [rq,~]=rlocus(P);
+~~~
+
+~~~text
+>> plot(real(rq.'),imag(rq.'),'b-')
+~~~
+
+~~~text
+>> plot(pd,0,'rx','MarkerSize',12,'LineWidth',2)
+~~~
+
+~~~text
+>> text(pd-1.4,1.45,sprintf('K = %.6f',Kp))
+~~~
+
+~~~text
+>> title('Q4b - LGR do PI de velocidade')
+~~~
+
+~~~text
+>> xlabel('Parte real (s^{-1})')
+~~~
+
+~~~text
+>> ylabel('Parte imaginaria (s^{-1})')
+~~~
+
+~~~text
+>> xlim([-13 2])
+~~~
+
+~~~text
+>> ylim([-5 5])
+~~~
 
 ![Figura 71. Detalhe do LGR de velocidade com o polo dominante selecionado.](figs/q4b_lgr.png){width=76%}
 

@@ -1,0 +1,14 @@
+>> fig=figure('Visible','off','Color','w');
+>> rlocus(P)
+>> hold on
+>> sgrid(0.5,[])
+>> [rc,~]=rlocus(P);
+>> plot(real(rc.'),imag(rc.'),'b-')
+>> plot([-9 0 -9],sqrt(3)*[9 0 -9],'k:')
+>> plot(real(pd),[imag(pd) -imag(pd)],'rx','MarkerSize',14,'LineWidth',2)
+>> text(real(pd)+0.4,imag(pd)+0.7,sprintf('K = %.4f',K))
+>> title('Q3a - LGR com dois estagios de avanco')
+>> xlabel('Parte real (s^{-1})')
+>> ylabel('Parte imaginaria (s^{-1})')
+>> xlim([-13 3])
+>> ylim([-13 13])

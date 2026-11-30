@@ -1,0 +1,13 @@
+>> fig=figure('Visible','off','Color','w');
+>> rlocus(P)
+>> hold on
+>> sgrid(0.707,[])
+>> [rq,~]=rlocus(P);
+>> plot(real(rq.'),imag(rq.'),'b-')
+>> plot(pd,0,'rx','MarkerSize',12,'LineWidth',2)
+>> text(pd-1.4,1.45,sprintf('K = %.6f',Kp))
+>> title('Q4b - LGR do PI de velocidade')
+>> xlabel('Parte real (s^{-1})')
+>> ylabel('Parte imaginaria (s^{-1})')
+>> xlim([-13 2])
+>> ylim([-5 5])

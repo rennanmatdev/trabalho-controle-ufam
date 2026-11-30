@@ -65,3 +65,10 @@
 - [x] C-CW — quatro capturas v2 obtidas no MATLAB Desktop e inspecionadas.
 - [x] C7 — Word COM indisponível. DOCX com 429 equações nativas e PDF exportado pelo LibreOffice com as vírgulas decimais conferidas.
 - [x] C8 — PDF e DOCX finais conferidos. São 99 páginas, 69 figuras e 13 tabelas. Os logs finais passaram no MATLAB limpo para as quatro questões. As fontes de verdade v2 coincidem com o ZIP.
+
+## Correções v4
+- [x] Item 1 — revisão externa integrada nas fontes e PDF LaTeX compilado.
+- [x] Item 2 — comparação antecipada removida da Q2a.
+- [x] Item 3 — comparações com constantes digitadas removidas do corpo.
+- [x] Item 4 — verificações numéricas reunidas em apêndice.
+- [x] Item 5 — cinco LGRs refeitos com `rlocus`, `hold on` e registros `cw` antes das figuras.

@@ -909,6 +909,82 @@ e erro estacionário.}
 Na Figura 2, os ganhos proporcional e integral são 0,15179 e 1,5142. O
 erro analítico ao degrau é zero.
 
+\begin{ComandosMATLAB}
+>> fig=figure('Visible','off','Color','w');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> rlocus(Pkc)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hold on
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> rlocus(Ppi)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sgrid([0.9 0.707],[])
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [rkc,~]=rlocus(Pkc);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hkc=plot(real(rkc.'),imag(rkc.'),'b-');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [rpi,~]=rlocus(Ppi);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hpi=plot(real(rpi.'),imag(rpi.'),'r-');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> legend([hkc(1) hpi(1)],{'Corrente','Velocidade'},'Location','southwest','AutoUpdate','off')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> plot(real(pd_e),[imag(pd_e) -imag(pd_e)],'bx','MarkerSize',12,'LineWidth',2)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> plot(real(pd),[imag(pd) -imag(pd)],'rx','MarkerSize',12,'LineWidth',2)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> text(real(pd_e)+8,imag(pd_e)+8,sprintf('K_c = %.5g',Kc))
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> text(real(pd)+8,imag(pd)+8,sprintf('K_p = %.5g',Kp))
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> title('Q1 - LGR da corrente e da velocidade')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> xlabel('Parte real (s^{-1})')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ylabel('Parte imaginaria (s^{-1})')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> xlim([-270 40])
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ylim([-145 145])
+\end{ComandosMATLAB}
+
 \begin{figure}
 \centering
 \includegraphics[width=0.92\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
@@ -2740,6 +2816,134 @@ calcula-se \(Q=-s_{d,P}/G_{P\omega_r}(s_{d,P})\). Igualando
 O LGR confirma a fase, o ganho e os polos selecionados. O integrador da
 malha externa garante ganho DC unitário no modelo local estável.
 
+\begin{ComandosMATLAB}
+>> fig=figure('Visible','off','Color','w','Position',[50 50 980 430]);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> subplot(1,2,1)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> rlocus(Pw)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hold on
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> rlocus(Pp)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sgrid([0.85 0.9],[])
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [rw,~]=rlocus(Pw);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hw=plot(real(rw.'),imag(rw.'),'b-');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [rp,~]=rlocus(Pp);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hp=plot(real(rp.'),imag(rp.'),'r-');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> legend([hw(1) hp(1)],{'Velocidade','Pressao'},'Location','southwest','AutoUpdate','off')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> plot(sdw,0,'bx','MarkerSize',12,'LineWidth',2)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> text(sdw-10,4,sprintf('K_{p,w} = %.4g',Kpw))
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> title('LGRs sobrepostos')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> xlabel('Parte real (s^{-1})')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ylabel('Parte imaginaria (s^{-1})')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> xlim([-40 4])
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ylim([-13 13])
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> subplot(1,2,2)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> rlocus(Pw)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hold on
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> rlocus(Pp)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sgrid(0.85,[])
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> plot(real(rw.'),imag(rw.'),'b-')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> plot(real(rp.'),imag(rp.'),'r-')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> plot(real(sdp),[imag(sdp) -imag(sdp)],'rx','MarkerSize',11,'LineWidth',2)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> text(real(sdp)-0.30,imag(sdp)+0.06,sprintf('K_{p,p} = %.4g',Kpp))
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> title('Detalhe do polo de pressao')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> xlabel('Parte real (s^{-1})')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ylabel('Parte imaginaria (s^{-1})')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> xlim([-0.62 0.06])
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ylim([-0.33 0.33])
+\end{ComandosMATLAB}
+
 \begin{figure}
 \centering
 \includegraphics[width=1\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
@@ -4143,6 +4347,54 @@ A única solução com \(\sigma>0\) exige \(K=-\text{0,033432}\) e deixa o
 terceiro polo em \(+\text{0,73222}\). O ramo de ganho positivo não
 fornece o par desejado.
 
+\begin{ComandosMATLAB}
+>> fig=figure('Visible','off','Color','w');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> rlocus(G)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hold on
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sgrid(0.5,[])
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [rg,~]=rlocus(G);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> plot(real(rg.'),imag(rg.'),'b-')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> plot([-5 0 -5],sqrt(3)*[5 0 -5],'k:')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> title('Q3a - LGR da planta e amortecimento 0,5')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> xlabel('Parte real (s^{-1})')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ylabel('Parte imaginaria (s^{-1})')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> xlim([-11 2])
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ylim([-9 9])
+\end{ComandosMATLAB}
+
 \begin{figure}
 \centering
 \includegraphics[width=0.8\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
@@ -4449,6 +4701,62 @@ fechada e erro do compensador de avanço.}
 
 Na Figura 54, o compensador posiciona o par em −5 ± j8,6603 e mantém o
 erro abaixo de 4\%.
+
+\begin{ComandosMATLAB}
+>> fig=figure('Visible','off','Color','w');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> rlocus(P)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hold on
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sgrid(0.5,[])
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [rc,~]=rlocus(P);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> plot(real(rc.'),imag(rc.'),'b-')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> plot([-9 0 -9],sqrt(3)*[9 0 -9],'k:')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> plot(real(pd),[imag(pd) -imag(pd)],'rx','MarkerSize',14,'LineWidth',2)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> text(real(pd)+0.4,imag(pd)+0.7,sprintf('K = %.4f',K))
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> title('Q3a - LGR com dois estagios de avanco')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> xlabel('Parte real (s^{-1})')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ylabel('Parte imaginaria (s^{-1})')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> xlim([-13 3])
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ylim([-13 13])
+\end{ComandosMATLAB}
 
 \begin{figure}
 \centering
@@ -5634,6 +5942,58 @@ coroa e tempo de acomodação.}
 
 Na Figura 70, os 25 rpm são atingidos com acomodação em 0,8572 s, dentro
 do limite de 4 s.
+
+\begin{ComandosMATLAB}
+>> fig=figure('Visible','off','Color','w');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> rlocus(P)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hold on
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sgrid(0.707,[])
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> [rq,~]=rlocus(P);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> plot(real(rq.'),imag(rq.'),'b-')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> plot(pd,0,'rx','MarkerSize',12,'LineWidth',2)
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> text(pd-1.4,1.45,sprintf('K = %.6f',Kp))
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> title('Q4b - LGR do PI de velocidade')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> xlabel('Parte real (s^{-1})')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ylabel('Parte imaginaria (s^{-1})')
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> xlim([-13 2])
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ylim([-5 5])
+\end{ComandosMATLAB}
 
 \begin{figure}
 \centering

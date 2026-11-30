@@ -1,0 +1,19 @@
+>> fig=figure('Visible','off','Color','w');
+>> rlocus(Pkc)
+>> hold on
+>> rlocus(Ppi)
+>> sgrid([0.9 0.707],[])
+>> [rkc,~]=rlocus(Pkc);
+>> hkc=plot(real(rkc.'),imag(rkc.'),'b-');
+>> [rpi,~]=rlocus(Ppi);
+>> hpi=plot(real(rpi.'),imag(rpi.'),'r-');
+>> legend([hkc(1) hpi(1)],{'Corrente','Velocidade'},'Location','southwest','AutoUpdate','off')
+>> plot(real(pd_e),[imag(pd_e) -imag(pd_e)],'bx','MarkerSize',12,'LineWidth',2)
+>> plot(real(pd),[imag(pd) -imag(pd)],'rx','MarkerSize',12,'LineWidth',2)
+>> text(real(pd_e)+8,imag(pd_e)+8,sprintf('K_c = %.5g',Kc))
+>> text(real(pd)+8,imag(pd)+8,sprintf('K_p = %.5g',Kp))
+>> title('Q1 - LGR da corrente e da velocidade')
+>> xlabel('Parte real (s^{-1})')
+>> ylabel('Parte imaginaria (s^{-1})')
+>> xlim([-270 40])
+>> ylim([-145 145])
