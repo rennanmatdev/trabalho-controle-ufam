@@ -94,6 +94,26 @@ def preparar_documento(documento):
                 saida.append(latex(r"\clearpage"))
         saida.append(bloco)
     assert tabelas == len(LARGURAS) and legenda is None
+    saida.append(latex(r"""
+\clearpage
+\section*{Anexo A --- Enunciado original do professor}
+\addcontentsline{toc}{section}{Anexo A --- Enunciado original do professor}
+As nove páginas a seguir reproduzem o documento fornecido na disciplina, com os diagramas e os dados das quatro questões.
+\IfFileExists{enunciado.pdf}{\def\ArquivoEnunciado{enunciado.pdf}}{%
+  \def\ArquivoEnunciado{../enunciado.pdf}}
+\begin{center}
+\includegraphics[page=1,width=\textwidth,height=.79\textheight,keepaspectratio]{\ArquivoEnunciado}
+\end{center}
+\newcount\PaginaEnunciado
+\PaginaEnunciado=2
+\loop
+  \clearpage
+  \noindent\makebox[\textwidth]{%
+    \includegraphics[page=\the\PaginaEnunciado,width=\textwidth,height=.96\textheight,keepaspectratio]{\ArquivoEnunciado}}
+  \advance\PaginaEnunciado by 1
+\ifnum\PaginaEnunciado<10
+\repeat
+"""))
     documento["blocks"] = saida
 
 

@@ -148,7 +148,23 @@ diferenca =
      -2.04405381509787e-11      4.53770354624794e-11     -2.40962805264644e-11      1.18642873303543e-11      2.09944700513276e-11      2.09944839291154e-11
 ~~~
 
-# Questão 1 — Controle de velocidade do PMSM
+# Questão 1 — Controle em cascata do motor síncrono de ímãs permanentes
+
+## Enunciado e requisitos da questão
+
+A questão apresenta o diagrama FOC do motor síncrono de ímãs permanentes e os parâmetros do inversor, do motor e da carga.
+
+a) Determinar o ganho de realimentação de corrente $K_c$ para acelerar a malha interna.
+
+b) Projetar $C(s)$ para erro estacionário de velocidade zero ao degrau e amortecimento $\zeta=0{,}707$.
+
+c) Avaliar a compensação na entrada para reduzir o sobressinal causado pelo zero da função de transferência em malha fechada.
+
+d) Avaliar o desempenho do controlador.
+
+Os dados, as figuras e a formulação integral do professor estão no Anexo A (página 2 do original).
+
+## Desenvolvimento
 
 Para acelerar o motor síncrono de ímãs permanentes até 100 rad/s, é preciso produzir torque enquanto o rotor e a carga ganham velocidade. Como a carga está acoplada diretamente ao eixo, ambos giram à mesma velocidade e suas inércias se somam. A inércia total adotada foi de 0,12409 kg·m². No controle orientado a campo, admite-se que a corrente de eixo direto seja mantida em zero. Com essa hipótese, o torque é proporcional à corrente de eixo em quadratura. Primeiro ajusta-se a malha interna de corrente, responsável pela produção de torque. Em seguida, projeta-se o controlador proporcional-integral (PI) de velocidade para obter amortecimento de 0,707 e erro estacionário nulo. O ensaio final avalia quanto a velocidade ultrapassa a referência e quais picos de corrente e tensão acompanham a aceleração.
 
@@ -366,7 +382,7 @@ erro_rel_lgr =
      0
 ~~~
 
-## a) Realimentação de corrente
+## a) Sintonia da malha interna de corrente pelo lugar das raízes
 
 Seleciona-se o ganho que acelera a resposta elétrica sem introduzir oscilação excessiva na corrente.
 
@@ -528,7 +544,11 @@ den_int =
    4.1695e-06    0.0016387      0.19917       0.1265
 ~~~
 
-## b) PI de velocidade
+![Figura 1. Command Window do MATLAB. Ganho de realimentação da corrente e polos da malha interna.](figs/cw_etapa_q1a.png){width=88%}
+
+Na Figura 1, o MATLAB retorna o ganho de 0,03076 e mostra o par elétrico e o polo mecânico.
+
+## b) Sintonia do PI de velocidade
 
 Busca-se rastrear um degrau de velocidade com erro estacionário nulo e amortecimento de 0,707 no par dominante.
 
@@ -664,11 +684,15 @@ erro_analitico =
      0
 ~~~
 
-![Figura 1. LGRs da realimentação de corrente e do PI de velocidade, sobrepostos com os pontos selecionados.](figs/q1_lgr.png){width=92%}
+![Figura 2. Command Window do MATLAB. Ganhos do PI de velocidade e erro estacionário.](figs/cw_etapa_q1b.png){width=88%}
 
-Na Figura 1, os pontos marcados correspondem aos ganhos de corrente e de velocidade. A parte real do par elétrico chega a −196,19 s⁻¹, bem à esquerda do par de velocidade em −10,605 ± j10,608 s⁻¹.
+Na Figura 2, os ganhos proporcional e integral são 0,15179 e 1,5142. O erro analítico ao degrau é zero.
 
-## c) Pré-filtro de referência
+![Figura 3. LGRs da realimentação de corrente e do PI de velocidade, sobrepostos com os pontos selecionados.](figs/q1_lgr.png){width=92%}
+
+Na Figura 3, os pontos marcados correspondem aos ganhos de corrente e de velocidade. A parte real do par elétrico chega a −196,19 s⁻¹, bem à esquerda do par de velocidade em −10,605 ± j10,608 s⁻¹.
+
+## c) Redução do sobressinal com pré-filtro de referência
 
 O objetivo é reduzir o pico da velocidade mantendo a sintonia do PI.
 
@@ -734,27 +758,31 @@ med_com =
          PeakTime: 0.30397
 ~~~
 
-## d) Avaliação no Simulink
+![Figura 4. Command Window do MATLAB. Sobressinal e acomodação analíticos antes e depois do pré-filtro.](figs/cw_etapa_q1c.png){width=88%}
+
+Na Figura 4, o pré-filtro reduz o sobressinal de 23,40% para 4,30% na análise do modelo linear.
+
+## d) Resposta a 100 rad/s e esforço do acionamento
 
 Comparam-se três configurações para distinguir o efeito do pré-filtro do efeito da realimentação de corrente.
 
 Aplica-se um degrau de $100\ \mathrm{rad/s}$. Os ensaios usam o mesmo PI e variam apenas a seleção do pré-filtro ou o ganho de realimentação de corrente. O Scope de controle registra $I_{qs,r}$. Os registros adicionais medem a corrente $I_{qs}$ e a tensão $V_q$.
 
-![Figura 2. Diagrama FOC do Simulink com malhas de corrente e velocidade.](figs/q1_simulink.png){width=100%}
+![Figura 5. Diagrama FOC do Simulink com malhas de corrente e velocidade.](figs/q1_simulink.png){width=100%}
 
-Na Figura 2, a corrente fecha a malha interna e a velocidade fecha a externa. A chave de pré-filtro permite comparar os dois ensaios de 100 rad/s com os mesmos ganhos.
+Na Figura 5, a corrente fecha a malha interna e a velocidade fecha a externa. A chave de pré-filtro permite comparar os dois ensaios de 100 rad/s com os mesmos ganhos.
 
-![Figura 3. Scope com referência em amarelo e velocidade em azul, em rad/s. Tempo em segundos.](figs/q1_scope_real_ry.png){width=85%}
+![Figura 6. Scope com referência em amarelo e velocidade em azul, em rad/s. Tempo em segundos.](figs/q1_scope_real_ry.png){width=85%}
 
-A velocidade ultrapassa a referência até 104,31 rad/s (Figura 3). A partir de 0,407 s, permanece dentro da faixa de 2% em torno de 100 rad/s.
+A velocidade ultrapassa a referência até 104,31 rad/s (Figura 6). A partir de 0,407 s, permanece dentro da faixa de 2% em torno de 100 rad/s.
 
-![Figura 4. Scope de corrente de referência, em ampères. Tempo em segundos.](figs/q1_scope_real_u.png){width=85%}
+![Figura 7. Scope de corrente de referência, em ampères. Tempo em segundos.](figs/q1_scope_real_u.png){width=85%}
 
-Na Figura 4, o comando de corrente atinge 5,696 A na aceleração e diminui à medida que o erro de velocidade se reduz. O pico de corrente efetiva no motor é outra medição, obtida após a dinâmica do inversor e dos enrolamentos.
+Na Figura 7, o comando de corrente atinge 5,696 A na aceleração e diminui à medida que o erro de velocidade se reduz. O pico de corrente efetiva no motor é outra medição, obtida após a dinâmica do inversor e dos enrolamentos.
 
-![Figura 5. Velocidade do motor com e sem pré-filtro e realimentação de corrente.](figs/q1_comparacao.png){width=85%}
+![Figura 8. Velocidade do motor com e sem pré-filtro e realimentação de corrente.](figs/q1_comparacao.png){width=85%}
 
-Na Figura 5, o maior pico ocorre com o PI sem pré-filtro, quando a velocidade chega a 123,40 rad/s. Com o pré-filtro e a realimentação de corrente, o pico cai para 104,31 rad/s ao custo de uma subida mais lenta.
+Na Figura 8, o maior pico ocorre com o PI sem pré-filtro, quando a velocidade chega a 123,40 rad/s. Com o pré-filtro e a realimentação de corrente, o pico cai para 104,31 rad/s ao custo de uma subida mais lenta.
 
 ~~~text
 >> mdl = 'q1_pmsm'; load_system(mdl);
@@ -862,6 +890,10 @@ erro_ao_fim =
    1.4933e-05   1.2022e-05   1.1581e-09
 ~~~
 
+![Figura 9. Command Window do MATLAB. Picos de corrente e tensão para as três configurações do PMSM.](figs/cw_etapa_q1d.png){width=88%}
+
+Na Figura 9, as colunas seguem a ordem da Tabela 1. A coluna com realimentação e pré-filtro indica 45,091 A e 56,04 V.
+
 O efeito do pré-filtro pode ser isolado pelas duas primeiras colunas de resultados da Tabela 1, nas quais o ganho de corrente é o mesmo.
 
 Tabela 1. Desempenho do PMSM no degrau de 100 rad/s.
@@ -885,7 +917,23 @@ O controlador de velocidade atingiu o amortecimento de 0,707 especificado para o
 
 No Simulink, o pré-filtro reduziu o pico de velocidade para 104,31 rad/s e o sobressinal de 23,40% para 4,31%. O pico de corrente caiu de 121,00 para 45,09 A, e o de tensão, de 166,83 para 56,04 V. O tempo para a velocidade entrar e permanecer na faixa de 2% passou de 0,334 para 0,407 s. Para avaliar a aplicação em bancada, seria preciso comparar os picos de 45,09 A e 56,04 V com os limites do motor e do inversor e repetir o ensaio incluindo a saturação do acionamento.
 
-# Questão 2 — Controle hidráulico dos reservatórios
+# Questão 2 — Abastecimento, pressão de serviço e proteção da bomba
+
+## Enunciado e requisitos da questão
+
+A questão fornece a geometria de dois reservatórios, os dados da bomba, das tubulações, das conexões e dos pontos de consumo.
+
+a) Modelar em espaço de estados não linear as duas caixas abertas. Simular o desligamento da boia acima de 90% e a religação abaixo de 25%. Limitar os níveis para evitar extravasamento e proteger a bomba contra falta d’água. Aplicar trens de pulsos à torneira e ao chuveiro e apresentar níveis e vazões. O chuveiro exige pressão mínima de 3,5 mca.
+
+b) Repetir a modelagem e a simulação de consumo com a caixa 2 hermética, considerando a compressão e a expansão politrópicas do ar, com índice 1,2.
+
+c) Acrescentar uma bomba pressurizadora com inversor e projetar um PI de pressão e outro de velocidade para uma referência de 12 mca no chuveiro. Considerar as dinâmicas mecânica e hidráulica da bomba.
+
+d) Avaliar e comparar o desempenho das três configurações.
+
+Os dados, as figuras e a formulação integral do professor estão no Anexo A (páginas 3 e 4 do original).
+
+## Desenvolvimento
 
 O projeto deve abastecer dois reservatórios e atender à demanda de um chuveiro, respeitando os limiares da boia e a disponibilidade de água na entrada da bomba. Para identificar qual restrição determina o desempenho, compara-se a mesma sequência de consumo em três configurações. A primeira usa gravidade com caixas abertas. A segunda isola o efeito da compressão do ar na caixa de jusante. A terceira acrescenta pressão por meio de uma bomba e permite avaliar a diferença entre atingir 12 mca em um ensaio local e sustentar o fornecimento ao longo de um dia.
 
@@ -907,7 +955,7 @@ Tabela 2. Geometria dos reservatórios e resistência dos canos.
 
 As áreas valem $\pi R_i^2$. A caixa 1 armazena $1\,\mathrm{m^3}$, logo sua altura útil é $1\,\mathrm{m^3}/A_1$. A bomba de poço fornece $Q_b=43\ \mathrm{L/min}=\text{7,1667}\times10^{-4}\ \mathrm{m^3/s}$. As resistências dos pontos de consumo são $R_t=16500\ \mathrm{s/m^2}$ e $R_c=10800\ \mathrm{s/m^2}$.
 
-## a) Caixas abertas e alimentação por gravidade
+## a) Alimentação por gravidade com caixas abertas e controle por boia
 
 Verifica-se se a alimentação por gravidade fornece carga suficiente para acionar o chuveiro e se a boia respeita os dois limiares.
 
@@ -1235,37 +1283,41 @@ vazoes_max_Lmin =
       0.14548       2.1861            0           43
 ~~~
 
-![Figura 6. Modelo Simulink das caixas abertas com boia e trens de pulsos.](figs/q2a_simulink.png){width=100%}
+![Figura 10. Command Window do MATLAB. Níveis e pressão de teste para os reservatórios abertos.](figs/cw_etapa_q2a.png){width=88%}
 
-A boia mede o nível do primeiro reservatório e comanda a bomba de poço (Figura 6). A torneira e o chuveiro retiram água do segundo reservatório em horários alternados.
+Na Figura 10, a pressão de teste máxima de 0,40037 mca fica abaixo dos 3,5 mca exigidos pelo chuveiro.
 
-![Figura 7. Balanço de vazões e nível da caixa 1 (Q2A).](figs/q2a_caixa_1.png){width=98%}
+![Figura 11. Modelo Simulink das caixas abertas com boia e trens de pulsos.](figs/q2a_simulink.png){width=100%}
 
-Na Figura 7, o bloco integrador acumula a diferença entre o abastecimento do poço e a descarga no cano 1. A área de 0,643261 m² converte essa diferença em taxa de variação do nível.
+A boia mede o nível do primeiro reservatório e comanda a bomba de poço (Figura 11). A torneira e o chuveiro retiram água do segundo reservatório em horários alternados.
 
-![Figura 8. Balanço de vazões e nível da caixa 2 (Q2A).](figs/q2a_caixa_2.png){width=98%}
+![Figura 12. Balanço de vazões e nível da caixa 1 (Q2A).](figs/q2a_caixa_1.png){width=98%}
 
-Na Figura 8, a caixa 2 recebe a vazão do cano 1 e perde as vazões dos pontos em uso. Sua área de 0,025730 m² faz o mesmo volume retirado produzir uma queda de nível maior que na caixa 1.
+Na Figura 12, o bloco integrador acumula a diferença entre o abastecimento do poço e a descarga no cano 1. A área de 0,643261 m² converte essa diferença em taxa de variação do nível.
 
-![Figura 9. Cálculo da pressão no nó e repartição da vazão entre torneira e chuveiro (Q2A).](figs/q2a_rede_hidraulica.png){width=98%}
+![Figura 13. Balanço de vazões e nível da caixa 2 (Q2A).](figs/q2a_caixa_2.png){width=98%}
 
-A abertura da torneira altera a resistência equivalente da rede (Figura 9). O chuveiro só contribui para a vazão total quando a pressão calculada sob demanda alcança 3,5 mca.
+Na Figura 13, a caixa 2 recebe a vazão do cano 1 e perde as vazões dos pontos em uso. Sua área de 0,025730 m² faz o mesmo volume retirado produzir uma queda de nível maior que na caixa 1.
 
-![Figura 10. Carga disponível, retenção e vazão do cano 1 (Q2A).](figs/q2a_rede_hidraulica_cano_1.png){width=98%}
+![Figura 14. Cálculo da pressão no nó e repartição da vazão entre torneira e chuveiro (Q2A).](figs/q2a_rede_hidraulica.png){width=98%}
 
-Na Figura 10, a retenção impede fluxo reverso quando a carga disponível se anula. O segundo bloqueio impede o enchimento da caixa aberta quando o nível já chegou ao topo.
+A abertura da torneira altera a resistência equivalente da rede (Figura 14). O chuveiro só contribui para a vazão total quando a pressão calculada sob demanda alcança 3,5 mca.
 
-![Figura 11. Níveis, vazões e pressão de teste do chuveiro para as caixas abertas.](figs/q2a_niveis_vazoes.png){width=95%}
+![Figura 15. Carga disponível, retenção e vazão do cano 1 (Q2A).](figs/q2a_rede_hidraulica_cano_1.png){width=98%}
 
-Na Figura 11, a retirada pela torneira aparece como quedas sucessivas no nível da caixa 2. A pressão disponível permanece abaixo de 3,5 mca e a vazão efetiva do chuveiro fica em zero.
+Na Figura 15, a retenção impede fluxo reverso quando a carga disponível se anula. O segundo bloqueio impede o enchimento da caixa aberta quando o nível já chegou ao topo.
 
-![Figura 12. Scope do nível da caixa 1 e limiar superior da boia, em metros. Janela de 2.000 s.](figs/q2a_scope_real_ry.png){width=85%}
+![Figura 16. Níveis, vazões e pressão de teste do chuveiro para as caixas abertas.](figs/q2a_niveis_vazoes.png){width=95%}
 
-A curva de nível parte de 20% da altura útil e alcança o limiar de 90% aos 978,491 s (Figura 12). A seguir, a drenagem por gravidade é lenta na escala de 2.000 s.
+Na Figura 16, a retirada pela torneira aparece como quedas sucessivas no nível da caixa 2. A pressão disponível permanece abaixo de 3,5 mca e a vazão efetiva do chuveiro fica em zero.
 
-![Figura 13. Scope da vazão injetada pela bomba do poço, em m³/s. Janela de 2.000 s.](figs/q2a_scope_real_u.png){width=85%}
+![Figura 17. Scope do nível da caixa 1 e limiar superior da boia, em metros. Janela de 2.000 s.](figs/q2a_scope_real_ry.png){width=85%}
 
-Na Figura 13, a vazão do poço forma um patamar de 43 L/min enquanto a boia solicita abastecimento. A queda para zero identifica o instante de desligamento.
+A curva de nível parte de 20% da altura útil e alcança o limiar de 90% aos 978,491 s (Figura 17). A seguir, a drenagem por gravidade é lenta na escala de 2.000 s.
+
+![Figura 18. Scope da vazão injetada pela bomba do poço, em m³/s. Janela de 2.000 s.](figs/q2a_scope_real_u.png){width=85%}
+
+Na Figura 18, a vazão do poço forma um patamar de 43 L/min enquanto a boia solicita abastecimento. A queda para zero identifica o instante de desligamento.
 
 ### Conferência independente de 24 h
 
@@ -1370,7 +1422,7 @@ x1_min_exato =
          0.310915917031876
 ~~~
 
-## b) Caixa 2 hermética
+## b) Efeito da compressão do ar na caixa hermética
 
 Avalia-se como a compressão do ar altera o enchimento e a pressão disponível, mantendo os mesmos pulsos de consumo.
 
@@ -1516,41 +1568,45 @@ vazoes_max_Lmin =
       0.12959      0.72294            0           43
 ~~~
 
-![Figura 14. Modelo de caixas por gravidade com a pressão do ar na caixa 2.](figs/q2b_simulink.png){width=100%}
+![Figura 19. Command Window do MATLAB. Nível e pressão na caixa hermética durante o ensaio diário.](figs/cw_etapa_q2b.png){width=88%}
 
-Na Figura 14, o fechamento da caixa 2 acrescenta a compressão do ar à rede hidráulica. O comando da boia continua dependente do nível da caixa 1, o que permite comparar o efeito da vedação.
+Na Figura 19, a faixa de nível e a pressão de ar permitem verificar o efeito da vedação.
 
-![Figura 15. Balanço de vazões e nível da caixa 1 (Q2B).](figs/q2b_caixa_1.png){width=98%}
+![Figura 20. Modelo de caixas por gravidade com a pressão do ar na caixa 2.](figs/q2b_simulink.png){width=100%}
 
-O balanço da caixa 1 conserva as duas vazões do caso aberto (Figura 15). A pressão do ar afeta esse nível indiretamente ao restringir a descarga no cano 1.
+Na Figura 20, o fechamento da caixa 2 acrescenta a compressão do ar à rede hidráulica. O comando da boia continua dependente do nível da caixa 1, o que permite comparar o efeito da vedação.
 
-![Figura 16. Balanço de vazões e nível da caixa 2 (Q2B).](figs/q2b_caixa_2.png){width=98%}
+![Figura 21. Balanço de vazões e nível da caixa 1 (Q2B).](figs/q2b_caixa_1.png){width=98%}
 
-Na Figura 16, a caixa hermética inicia vazia, com ar à pressão atmosférica. Conforme a água entra, o volume de ar diminui e sua pressão aumenta.
+O balanço da caixa 1 conserva as duas vazões do caso aberto (Figura 21). A pressão do ar afeta esse nível indiretamente ao restringir a descarga no cano 1.
 
-![Figura 17. Cálculo da pressão no nó e repartição da vazão entre torneira e chuveiro (Q2B).](figs/q2b_rede_hidraulica.png){width=98%}
+![Figura 22. Balanço de vazões e nível da caixa 2 (Q2B).](figs/q2b_caixa_2.png){width=98%}
 
-Na Figura 17, a carga na base combina a coluna de água com a sobrepressão do ar. Mesmo assim, a pressão máxima de teste no chuveiro chega a apenas 0,1372 mca.
+Na Figura 22, a caixa hermética inicia vazia, com ar à pressão atmosférica. Conforme a água entra, o volume de ar diminui e sua pressão aumenta.
 
-![Figura 18. Carga disponível, retenção e vazão do cano 1 (Q2B).](figs/q2b_rede_hidraulica_cano_1.png){width=98%}
+![Figura 23. Cálculo da pressão no nó e repartição da vazão entre torneira e chuveiro (Q2B).](figs/q2b_rede_hidraulica.png){width=98%}
 
-A sobrepressão do ar é subtraída da carga que move a água pelo cano 1 (Figura 18). A vazão se anula quando a pressão a jusante equilibra a carga disponível.
+Na Figura 23, a carga na base combina a coluna de água com a sobrepressão do ar. Mesmo assim, a pressão máxima de teste no chuveiro chega a apenas 0,13709 mca.
 
-![Figura 19. Níveis, vazões e pressão de teste para a caixa 2 hermética sob a mesma carga.](figs/q2b_niveis_vazoes.png){width=95%}
+![Figura 24. Carga disponível, retenção e vazão do cano 1 (Q2B).](figs/q2b_rede_hidraulica_cano_1.png){width=98%}
 
-Na Figura 19, a caixa 2 chega a 0,3084 m durante o primeiro dia. O nível oscila a cada consumo da torneira, enquanto o ar comprimido limita a reposição.
+A sobrepressão do ar é subtraída da carga que move a água pelo cano 1 (Figura 24). A vazão se anula quando a pressão a jusante equilibra a carga disponível.
 
-![Figura 20. Scope do nível da caixa 1 e limiar superior da boia, em metros. Janela de 2.000 s.](figs/q2b_scope_real_ry.png){width=85%}
+![Figura 25. Níveis, vazões e pressão de teste para a caixa 2 hermética sob a mesma carga.](figs/q2b_niveis_vazoes.png){width=95%}
 
-Na Figura 20, o primeiro desligamento ocorre em 978,370 s. A proximidade com os 978,491 s do caso aberto decorre do predomínio da vazão do poço no enchimento inicial.
+Na Figura 25, a caixa 2 chega a 0,3084 m durante o primeiro dia. O nível oscila a cada consumo da torneira, enquanto o ar comprimido limita a reposição.
 
-![Figura 21. Scope da vazão injetada pela bomba do poço, em m³/s. Janela de 2.000 s.](figs/q2b_scope_real_u.png){width=85%}
+![Figura 26. Scope do nível da caixa 1 e limiar superior da boia, em metros. Janela de 2.000 s.](figs/q2b_scope_real_ry.png){width=85%}
 
-O patamar inicial corresponde aos mesmos 43 L/min da configuração aberta (Figura 21). A descida para zero confirma que o relé interrompe o abastecimento quando a caixa 1 chega a 90%.
+Na Figura 26, o primeiro desligamento ocorre em 978,370 s. A proximidade com os 978,491 s do caso aberto decorre do predomínio da vazão do poço no enchimento inicial.
 
-Com os mesmos pulsos da Q2a, a caixa 2 partiu vazia e atingiu $\text{0,3084}\ \mathrm m$. A pressão máxima de teste foi $\text{0,1372}\ \mathrm{mca}$. A compressão do ar limita o enchimento por gravidade, de modo que a vazão de pico na torneira caiu de $\text{2,186}$ para $\text{0,723}\ \mathrm{L/min}$. O chuveiro permaneceu sem vazão nos dois casos.
+![Figura 27. Scope da vazão injetada pela bomba do poço, em m³/s. Janela de 2.000 s.](figs/q2b_scope_real_u.png){width=85%}
 
-### Desligamento e religação da boia
+O patamar inicial corresponde aos mesmos 43 L/min da configuração aberta (Figura 27). A descida para zero confirma que o relé interrompe o abastecimento quando a caixa 1 chega a 90%.
+
+Com os mesmos pulsos da Q2a, a caixa 2 partiu vazia e atingiu $\text{0,3084}\ \mathrm m$. A pressão máxima de teste foi $\text{0,13709}\ \mathrm{mca}$. A compressão do ar limita o enchimento por gravidade, de modo que a vazão de pico na torneira caiu de $\text{2,186}$ para $\text{0,723}\ \mathrm{L/min}$. O chuveiro permaneceu sem vazão nos dois casos.
+
+### Ciclos de desligamento e religação da boia
 
 No início dos ensaios, a bomba de poço enche a caixa 1 até o limiar de 90% (1,39912 m). Na caixa aberta, a vazão no cano 1 varia de 0,0178 a 0,1455 L/min entre os limiares de 25% e 90%. A esta vazão, a diferença de volume de 650 L leva dias para ser drenada. Na caixa hermética, o ar comprimido opõe-se à entrada de água e prolonga o intervalo de drenagem.
 
@@ -1662,13 +1718,17 @@ nivel_nas_comutacoes =
          0.388644896289844
 ~~~
 
-![Figura 22. Níveis e comando da boia nos primeiros 2.000 s com caixas abertas.](figs/q2a_boia_zoom.png){width=94%}
+![Figura 28. Command Window do MATLAB. Tempos de desligamento e religação nas caixas abertas.](figs/cw_etapa_q2a_boia.png){width=88%}
 
-Na Figura 22, o corte na vazão coincide com a chegada da caixa 1 ao limiar superior. Nesse intervalo, a primeira abertura da torneira também produz uma queda visível no nível da caixa 2.
+Na Figura 28, o instante de religação simulado é comparado com a previsão analítica no mesmo painel.
 
-![Figura 23. Oito dias com caixas abertas, do primeiro desligamento à religação em 7,442 dias.](figs/q2a_boia_ciclo.png){width=94%}
+![Figura 29. Níveis e comando da boia nos primeiros 2.000 s com caixas abertas.](figs/q2a_boia_zoom.png){width=94%}
 
-Na Figura 23, a inclinação do nível da caixa 1 diminui à medida que cai a carga disponível para drenar o reservatório. A passagem por 25% no dia 7,442 aciona o poço e inicia novo enchimento.
+Na Figura 29, o corte na vazão coincide com a chegada da caixa 1 ao limiar superior. Nesse intervalo, a primeira abertura da torneira também produz uma queda visível no nível da caixa 2.
+
+![Figura 30. Oito dias com caixas abertas, do primeiro desligamento à religação em 7,442 dias.](figs/q2a_boia_ciclo.png){width=94%}
+
+Na Figura 30, a inclinação do nível da caixa 1 diminui à medida que cai a carga disponível para drenar o reservatório. A passagem por 25% no dia 7,442 aciona o poço e inicia novo enchimento.
 
 ~~~text
 >> format long g
@@ -1770,15 +1830,19 @@ t_religa_fechada_s =
            2243737.9529958
 ~~~
 
-![Figura 24. Níveis e comando da boia nos primeiros 2.000 s com a caixa 2 hermética.](figs/q2b_boia_zoom.png){width=94%}
+![Figura 31. Command Window do MATLAB. Previsão e simulação da religação com caixa hermética.](figs/cw_etapa_q2b_boia.png){width=88%}
 
-A caixa 2 começa a acumular água enquanto a boia ainda está ligada (Figura 24). A curva de comando muda uma única vez no zoom, aos 978,370 s.
+Na Figura 31, o ensaio simulado confirma a religação em aproximadamente 25,97 dias.
 
-![Figura 25. Ciclo da boia com caixa 2 hermética, incluindo a religação em 25,969 dias.](figs/q2b_boia_ciclo.png){width=94%}
+![Figura 32. Níveis e comando da boia nos primeiros 2.000 s com a caixa 2 hermética.](figs/q2b_boia_zoom.png){width=94%}
 
-Na Figura 25, a menor descarga pelo cano 1 prolonga a drenagem até o dia 25,969. O pulso final da boia coincide com a recuperação do nível na caixa 1.
+A caixa 2 começa a acumular água enquanto a boia ainda está ligada (Figura 32). A curva de comando muda uma única vez no zoom, aos 978,370 s.
 
-## c) Bomba pressurizadora e PIs em cascata
+![Figura 33. Ciclo da boia com caixa 2 hermética, incluindo a religação em 25,969 dias.](figs/q2b_boia_ciclo.png){width=94%}
+
+Na Figura 33, a menor descarga pelo cano 1 prolonga a drenagem até o dia 25,969. O pulso final da boia coincide com a recuperação do nível na caixa 1.
+
+## c) Pressurização com PIs em cascata e proteção por nível
 
 Projeta-se a cascata de pressão e velocidade para 12 mca e verifica-se a disponibilidade de água na entrada da bomba.
 
@@ -2085,9 +2149,9 @@ $$
 
 Para o par de pressão, adotam-se $\zeta_P=\text{0,85}$ e $\omega_{n,P}=\text{0,22}\ \mathrm{rad/s}$. No ponto $s_{d,P}$, calcula-se $Q=-s_{d,P}/G_{P\omega_r}(s_{d,P})$. Igualando $K_{p,P}s_{d,P}+K_{i,P}=Q$, obtém-se $K_{p,P}=\operatorname{Im}(Q)/\operatorname{Im}(s_{d,P})$ e $z_P=[\operatorname{Re}(Q)-K_{p,P}\operatorname{Re}(s_{d,P})]/K_{p,P}$. O LGR confirma a fase, o ganho e os polos selecionados. O integrador da malha externa garante ganho DC unitário no modelo local estável.
 
-![Figura 26. LGRs de velocidade e pressão sobrepostos e detalhe da seleção do polo de pressão.](figs/q2c_lgr.png){width=100%}
+![Figura 34. LGRs de velocidade e pressão sobrepostos e detalhe da seleção do polo de pressão.](figs/q2c_lgr.png){width=100%}
 
-Na Figura 26, o polo da malha de velocidade foi escolhido em −15 s⁻¹. A ampliação à direita permite distinguir o par da pressão em −0,187 ± j0,11589 s⁻¹ e verificar a separação entre as escalas de tempo.
+Na Figura 34, o polo da malha de velocidade foi escolhido em −15 s⁻¹. A ampliação à direita permite distinguir o par da pressão em −0,187 ± j0,11589 s⁻¹ e verificar a separação entre as escalas de tempo.
 
 ### Realização não linear
 
@@ -2605,65 +2669,69 @@ omega_ref_max_bloqueada =
      0
 ~~~
 
-![Figura 27. Dois controladores PI em cascata e a planta hidropneumática no Simulink.](figs/q2c_simulink.png){width=100%}
+![Figura 35. Command Window do MATLAB. Atuação da proteção da bomba e volume de água entregue.](figs/cw_etapa_q2c.png){width=88%}
 
-A saída do PI de pressão fornece a referência ao PI de velocidade (Figura 27). O nível da caixa 1 habilita os dois controladores, permitindo interromper a bomba durante a reposição de água.
+Na Figura 35, observa-se o resultado do ensaio. Em 24 h, houve 11 bloqueios, nível mínimo de 0,15546 m e volume entregue de 5.783,5 L.
 
-![Figura 28. Detalhe da planta com quatro estados e lógica hidráulica.](figs/q2c_planta.png){width=100%}
+![Figura 36. Dois controladores PI em cascata e a planta hidropneumática no Simulink.](figs/q2c_simulink.png){width=100%}
 
-Na Figura 28, os integradores preservam a continuidade dos níveis, da vazão no cano e da rotação. A pressão no nó varia com o estado das válvulas, inclusive quando a vazão do chuveiro é zero.
+A saída do PI de pressão fornece a referência ao PI de velocidade (Figura 36). O nível da caixa 1 habilita os dois controladores, permitindo interromper a bomba durante a reposição de água.
 
-![Figura 29. Realimentação de pressão e estado integral do controlador (Q2C).](figs/q2c_pi_de_pressao.png){width=98%}
+![Figura 37. Detalhe da planta com quatro estados e lógica hidráulica.](figs/q2c_planta.png){width=100%}
 
-Na Figura 29, o erro entre pressão disponível e referência altera a rotação solicitada. Durante o bloqueio por nível, o comando é zerado e o estado integral permanece retido.
+Na Figura 37, os integradores preservam a continuidade dos níveis, da vazão no cano e da rotação. A pressão no nó varia com o estado das válvulas, inclusive quando a vazão do chuveiro é zero.
 
-![Figura 30. Ação proporcional, limite inferior e realimentação de saturação do PI de pressão (Q2C).](figs/q2c_pi_de_pressao_ganho_e_limitacao.png){width=98%}
+![Figura 38. Realimentação de pressão e estado integral do controlador (Q2C).](figs/q2c_pi_de_pressao.png){width=98%}
 
-A saturação limita a referência de rotação a valores não negativos (Figura 30). O resíduo da saturação realimenta a ação integral para reduzir seu acúmulo quando o comando alcança o limite.
+Na Figura 38, o erro entre pressão disponível e referência altera a rotação solicitada. Durante o bloqueio por nível, o comando é zerado e o estado integral permanece retido.
 
-![Figura 31. Realimentação de velocidade e estado integral do controlador (Q2C).](figs/q2c_pi_de_velocidade.png){width=98%}
+![Figura 39. Ação proporcional, limite inferior e realimentação de saturação do PI de pressão (Q2C).](figs/q2c_pi_de_pressao_ganho_e_limitacao.png){width=98%}
 
-Na Figura 31, o controlador de velocidade compara a referência do PI externo com a rotação da bomba. Durante os 11 bloqueios, a proteção impôs corrente nula.
+A saturação limita a referência de rotação a valores não negativos (Figura 39). O resíduo da saturação realimenta a ação integral para reduzir seu acúmulo quando o comando alcança o limite.
 
-![Figura 32. Ação proporcional, limite inferior e realimentação de saturação do PI de velocidade (Q2C).](figs/q2c_pi_de_velocidade_ganho_e_limitacao.png){width=98%}
+![Figura 40. Realimentação de velocidade e estado integral do controlador (Q2C).](figs/q2c_pi_de_velocidade.png){width=98%}
 
-Na Figura 32, o ganho proporcional reage de imediato ao erro de rotação. A ação integral compensa o torque resistente em regime e a realimentação de saturação limita o acúmulo durante a atuação da restrição.
+Na Figura 40, o controlador de velocidade compara a referência do PI externo com a rotação da bomba. Durante os 11 bloqueios, a proteção impôs corrente nula.
 
-![Figura 33. Balanços hidráulicos e mecânicos que alimentam os quatro integradores (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba.png){width=98%}
+![Figura 41. Ação proporcional, limite inferior e realimentação de saturação do PI de velocidade (Q2C).](figs/q2c_pi_de_velocidade_ganho_e_limitacao.png){width=98%}
 
-O torque motor acelera a bomba e o torque hidráulico se opõe à aceleração (Figura 33). A rotação resultante determina a carga que impulsiona a água pelo cano 1.
+Na Figura 41, o ganho proporcional reage de imediato ao erro de rotação. A ação integral compensa o torque resistente em regime e a realimentação de saturação limita o acúmulo durante a atuação da restrição.
 
-![Figura 34. Carga e torque hidráulico da bomba centrífuga (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba_bomba.png){width=98%}
+![Figura 42. Balanços hidráulicos e mecânicos que alimentam os quatro integradores (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba.png){width=98%}
 
-Na Figura 34, a carga da bomba cresce com o quadrado da rotação e diminui com o quadrado da vazão. No ponto de projeto, o equilíbrio exige 640,54 mca.
+O torque motor acelera a bomba e o torque hidráulico se opõe à aceleração (Figura 42). A rotação resultante determina a carga que impulsiona a água pelo cano 1.
 
-![Figura 35. Balanço de carga e inércia da coluna de água no cano 1 (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba_cano_1.png){width=98%}
+![Figura 43. Carga e torque hidráulico da bomba centrífuga (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba_bomba.png){width=98%}
 
-Na Figura 35, a inércia da coluna de água impede variações instantâneas da vazão. A diferença entre carga motriz, contrapressão e perda por atrito determina sua derivada.
+Na Figura 43, a carga da bomba cresce com o quadrado da rotação e diminui com o quadrado da vazão. No ponto de projeto, o equilíbrio exige 640,54 mca.
 
-![Figura 36. Variação do nível da caixa 1 em função do abastecimento e da descarga (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba_caixa_1.png){width=98%}
+![Figura 44. Balanço de carga e inércia da coluna de água no cano 1 (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba_cano_1.png){width=98%}
 
-Quando a retirada excede os 43 L/min do poço, o nível da caixa 1 cai (Figura 36). A proteção interrompe o bombeamento próximo de 0,15546 m.
+Na Figura 44, a inércia da coluna de água impede variações instantâneas da vazão. A diferença entre carga motriz, contrapressão e perda por atrito determina sua derivada.
 
-![Figura 37. Variação do nível da caixa 2 em função das vazões de entrada e de consumo (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba_caixa_2.png){width=98%}
+![Figura 45. Variação do nível da caixa 1 em função do abastecimento e da descarga (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba_caixa_1.png){width=98%}
 
-Na Figura 37, o nível da caixa 2 cresce quando a vazão da bomba supera a soma dos consumos. A compressão do ar transforma essa variação de nível em variação de pressão.
+Quando a retirada excede os 43 L/min do poço, o nível da caixa 1 cai (Figura 45). A proteção interrompe o bombeamento próximo de 0,15546 m.
 
-![Figura 38. Pressão do ar comprimido, pressão no nó e vazões de consumo (Q2C).](figs/q2c_planta_hidropneumatica_rede_de_consumo.png){width=98%}
+![Figura 46. Variação do nível da caixa 2 em função das vazões de entrada e de consumo (Q2C).](figs/q2c_planta_hidropneumatica_balancos_e_bomba_caixa_2.png){width=98%}
 
-Na Figura 38, o cálculo do nó usa a configuração instantânea da torneira e do chuveiro. A carga equivalente com o chuveiro aberto fornece ao controlador uma medida comparável à referência de 12 mca.
+Na Figura 46, o nível da caixa 2 cresce quando a vazão da bomba supera a soma dos consumos. A compressão do ar transforma essa variação de nível em variação de pressão.
 
-![Figura 39. Scope do degrau de pressão do chuveiro, em mca. Tempo em segundos.](figs/q2c_scope_real_ry.png){width=85%}
+![Figura 47. Pressão do ar comprimido, pressão no nó e vazões de consumo (Q2C).](figs/q2c_planta_hidropneumatica_rede_de_consumo.png){width=98%}
 
-No degrau de 11,5 para 12 mca, o sobressinal corresponde a 5,81% da variação de 0,5 mca (Figura 39). A acomodação dentro da faixa de 2% ocorre em 22,37 s.
+Na Figura 47, o cálculo do nó usa a configuração instantânea da torneira e do chuveiro. A carga equivalente com o chuveiro aberto fornece ao controlador uma medida comparável à referência de 12 mca.
 
-![Figura 40. Scope da corrente da bomba pressurizadora, em ampères. Tempo em segundos.](figs/q2c_scope_real_u.png){width=85%}
+![Figura 48. Scope do degrau de pressão do chuveiro, em mca. Tempo em segundos.](figs/q2c_scope_real_ry.png){width=85%}
 
-Na Figura 40, o esforço alcança 843,86 A no degrau local. A corrente elevada em regime decorre da carga hidráulica de 640,54 mca exigida pela rede.
+No degrau de 11,5 para 12 mca, o sobressinal corresponde a 5,81% da variação de 0,5 mca (Figura 48). A acomodação dentro da faixa de 2% ocorre em 22,37 s.
 
-![Figura 41. Níveis, pressão, vazões, corrente e intervalos de bloqueio da bomba pressurizadora ao longo de 24 h.](figs/q2c_pulsos.png){width=93%}
+![Figura 49. Scope da corrente da bomba pressurizadora, em ampères. Tempo em segundos.](figs/q2c_scope_real_u.png){width=85%}
 
-Na Figura 41, os 11 pulsos de bloqueio coincidem com níveis baixos na caixa 1. Durante esses intervalos a corrente comandada é zero, e o pico ao longo das 24 horas chega a 2.408,2 A.
+Na Figura 49, o esforço alcança 843,86 A no degrau local. A corrente elevada em regime decorre da carga hidráulica de 640,54 mca exigida pela rede.
+
+![Figura 50. Níveis, pressão, vazões, corrente e intervalos de bloqueio da bomba pressurizadora ao longo de 24 h.](figs/q2c_pulsos.png){width=93%}
+
+Na Figura 50, os 11 pulsos de bloqueio coincidem com níveis baixos na caixa 1. Durante esses intervalos a corrente comandada é zero, e o pico ao longo das 24 horas chega a 2.408,2 A.
 
 A Tabela 6 identifica os ganhos de cada PI para que a malha interna possa ser reproduzida antes de fechar a externa.
 
@@ -2693,7 +2761,7 @@ Tabela 7. Rastreamento do degrau local de pressão.
 
 Com as saídas fechadas, a bomba reduz a vazão e a pressão fica retida no reservatório. Sem consumo, o sistema modelado não tem um caminho de descarga para reduzir a carga até a referência. Na abertura seguinte, há um transitório de pressão e vazão. Em 24 h, a proteção bloqueou a bomba 11 vezes, por um total de 2.302,5 s. O nível mínimo foi de 0,15546 m. Durante os bloqueios, a corrente e a referência de rotação ficaram em zero. O pico de corrente no ciclo com proteção chegou a 2.408,2 A.
 
-## d) Comparação de desempenho
+## d) Comparação de pressão, vazão e volume entregue
 
 Comparam-se pressão, vazão e volume entregue sob o mesmo comando de consumo durante 24 h.
 
@@ -2798,9 +2866,13 @@ q_ch_faixa_regime =
             0       66.667
 ~~~
 
-![Figura 42. Comparação da pressão disponível e da vazão no primeiro pulso do chuveiro.](figs/q2d_comparacao.png){width=98%}
+![Figura 51. Command Window do MATLAB. Comparação de pressão, vazão e volume nas três configurações.](figs/cw_etapa_q2d.png){width=88%}
 
-No primeiro pulso, somente a configuração pressurizada alcança a pressão de serviço (Figura 42). Nas duas configurações por gravidade, o limiar de 3,5 mca impede o fornecimento ao chuveiro.
+Na Figura 51, os vetores seguem a ordem caixas abertas, caixa hermética e pressurização. O volume do chuveiro é zero nos dois casos por gravidade.
+
+![Figura 52. Comparação da pressão disponível e da vazão no primeiro pulso do chuveiro.](figs/q2d_comparacao.png){width=98%}
+
+No primeiro pulso, somente a configuração pressurizada alcança a pressão de serviço (Figura 52). Nas duas configurações por gravidade, o limiar de 3,5 mca impede o fornecimento ao chuveiro.
 
 A vazão de $\text{66,67}\ \mathrm{L/min}$ excede os 43 L/min da bomba de poço. O reservatório mantém a diferença durante os pulsos, e a boia repõe água nos períodos de menor consumo. O funcionamento contínuo a 12 mca exigiria mais abastecimento. Ademais, as resistências fornecidas exigem cerca de 640,5 mca na bomba pressurizadora e mais de 800 A mesmo em regime. A pressão foi atingida no modelo ideal. O esforço e a carga calculados são incompatíveis com uma instalação residencial típica.
 
@@ -3081,7 +3153,19 @@ A boia cumpriu a função de manter uma reserva de água na caixa 1. A religaç�
 
 A pressurização resolveu o problema de carga no ensaio local, que atingiu 12 mca em regime. No ciclo diário, porém, a demanda de 66,67 L/min em regime excedeu os 43 L/min do poço. Para preservar a entrada da bomba, o controle interrompeu seu funcionamento 11 vezes. O nível mínimo ficou em 0,15546 m e o chuveiro recebeu 5.783,5 L no dia. As 78 conexões em 25,55 m ajudam a explicar por que a referência exige 640,54 mca na bomba. Antes de dimensionar um acionamento para esse esforço, caberia comparar o efeito de aumentar a bitola, reduzir o número de conexões e aproximar a pressurização do ponto de consumo.
 
-# Questão 3 — Compensação e realimentação de estados
+# Questão 3 — Rastreamento por compensação de fase e realimentação de estados
+
+## Enunciado e requisitos da questão
+
+A questão fornece uma planta de terceira ordem, com parâmetros definidos pelas matrículas, em malha de realimentação unitária.
+
+a) Projetar um compensador por avanço, atraso, cancelamento de polos e zeros ou combinação dessas técnicas. O erro ao degrau deve ser de até 4% e o amortecimento especificado é de 0,5.
+
+b) Projetar um observador e um controlador por realimentação de estados para erro nulo ao degrau e amortecimento de 0,707. Simular a realimentação com estados da planta e com estados estimados, adotando condições iniciais diferentes para a planta e o observador.
+
+Os dados, as figuras e a formulação integral do professor estão no Anexo A (página 5 do original).
+
+## Desenvolvimento
 
 A mesma planta de terceira ordem permite comparar dois projetos de rastreamento. No primeiro, procura-se um compensador que posicione o par de polos com amortecimento de 0,5 e mantenha o erro ao degrau em até 4%. No segundo, acrescenta-se ação integral à realimentação de estados para atingir amortecimento de 0,707 e erro estacionário nulo. A comparação entre estados medidos e estimados usa a mesma condição inicial da planta, de modo que a diferença observada entre as trajetórias possa ser atribuída ao observador.
 
@@ -3273,7 +3357,7 @@ ans =
       5.32907051820075e-15
 ~~~
 
-## a) Compensador de avanço em dois estágios
+## a) Projeto de dois estágios de avanço e verificação do erro ao degrau
 
 Busca-se um par dominante com amortecimento de 0,5 e erro estacionário de até 4% ao degrau unitário.
 
@@ -3290,9 +3374,9 @@ $$
 
 A única solução com $\sigma>0$ exige $K=-\text{0,033432}$ e deixa o terceiro polo em $+\text{0,73222}$. O ramo de ganho positivo não fornece o par desejado.
 
-![Figura 43. LGR da planta v2 e retas de amortecimento de 0,5.](figs/q3a_lgr_planta.png){width=80%}
+![Figura 53. LGR da planta v2 e retas de amortecimento de 0,5.](figs/q3a_lgr_planta.png){width=80%}
 
-Na Figura 43, o lugar de ganho positivo da planta não fornece o par estável desejado sobre a reta de amortecimento 0,5. A solução algébrica que toca essa reta exige ganho −0,033432 e deixa um polo no semiplano direito.
+Na Figura 53, o lugar de ganho positivo da planta não fornece o par estável desejado sobre a reta de amortecimento 0,5. A solução algébrica que toca essa reta exige ganho −0,033432 e deixa um polo no semiplano direito.
 
 Escolheu-se $s_d=-5+j\text{8,6603}$ ($\omega_n=10$, $\zeta=\text{0,5}$). O avanço necessário é $\arg[-1/G(s_d)]=\text{106,79}^\circ$. Dividiu-se essa fase igualmente entre dois estágios com zero em $-\text{10,75}$. A condição $\arg(s_d+\text{10,75})-\arg(s_d+h)=\text{53,395}^\circ$ determina $h=\text{168,91}$. A combinação posiciona os demais polos à esquerda do par escolhido.
 $$
@@ -3557,21 +3641,25 @@ erro_sim_percentual =
       0.86767
 ~~~
 
-![Figura 44. LGR compensado e polos escolhidos.](figs/q3a_lgr.png){width=80%}
+![Figura 54. Command Window do MATLAB. Ganho, polos em malha fechada e erro do compensador de avanço.](figs/cw_etapa_q3a.png){width=88%}
 
-Na Figura 44, com dois estágios de avanço, o lugar passa por −5 ± j8,6603. O polo real em −5,0668 também participa do transitório e justifica simular a função completa.
+Na Figura 54, o compensador posiciona o par em −5 ± j8,6603 e mantém o erro abaixo de 4%.
 
-![Figura 45. Modelo da Q3a com compensador e planta implementados separadamente.](figs/q3a_simulink.png){width=90%}
+![Figura 55. LGR compensado e polos escolhidos.](figs/q3a_lgr.png){width=80%}
 
-O compensador atua sobre a diferença entre a referência e a saída (Figura 45). A realimentação unitária permite verificar o erro estático diretamente pela separação entre as duas curvas em regime.
+Na Figura 55, com dois estágios de avanço, o lugar passa por −5 ± j8,6603. O polo real em −5,0668 também participa do transitório e justifica simular a função completa.
 
-![Figura 46. Scope da Q3a com referência em amarelo e saída em azul. Tempo em segundos.](figs/q3a_scope_real_ry.png){width=85%}
+![Figura 56. Modelo da Q3a com compensador e planta implementados separadamente.](figs/q3a_simulink.png){width=90%}
 
-Na Figura 46, a saída atinge um pico de 1,1495 para a referência unitária. Em regime permanece um erro de 0,868%, dentro da tolerância de 4%.
+O compensador atua sobre a diferença entre a referência e a saída (Figura 56). A realimentação unitária permite verificar o erro estático diretamente pela separação entre as duas curvas em regime.
 
-![Figura 47. Scope do esforço de controle, em unidades arbitrárias. Tempo em segundos.](figs/q3a_scope_real_u.png){width=85%}
+![Figura 57. Scope da Q3a com referência em amarelo e saída em azul. Tempo em segundos.](figs/q3a_scope_real_ry.png){width=85%}
 
-Na Figura 47, o pico de comando chega a 429,08 unidades no início do degrau. Esse valor evidencia o esforço inicial associado ao ganho dos estágios de avanço.
+Na Figura 57, a saída atinge um pico de 1,1495 para a referência unitária. Em regime permanece um erro de 0,868%, dentro da tolerância de 4%.
+
+![Figura 58. Scope do esforço de controle, em unidades arbitrárias. Tempo em segundos.](figs/q3a_scope_real_u.png){width=85%}
+
+Na Figura 58, o pico de comando chega a 429,08 unidades no início do degrau. Esse valor evidencia o esforço inicial associado ao ganho dos estágios de avanço.
 
 Na Tabela 9, o amortecimento caracteriza o par escolhido no LGR e o tempo de acomodação caracteriza a resposta completa, incluindo o polo real próximo.
 
@@ -3586,7 +3674,7 @@ Tabela 9. Resposta do compensador de avanço.
 | Subida de 10% a 90% | — | $\text{0,07461}$ s |
 | Pico de $\lvert u\rvert$ | — | $\text{429,08}$ u.a. |
 
-## b) Realimentação de estados e observador
+## b) Controle integral com estados medidos e estimados
 
 A realimentação deve eliminar o erro ao degrau e estabelecer amortecimento de 0,707. O ensaio verifica se um observador entre duas e cinco vezes mais rápido recupera a condição inicial.
 
@@ -3935,41 +4023,45 @@ diferenca_max_saidas =
       0.14135
 ~~~
 
-![Figura 48. Modelo com os dois ensaios em paralelo.](figs/q3b_simulink.png){width=78%}
+![Figura 59. Command Window do MATLAB. Polos do observador e erro de estimação no início e no fim do ensaio.](figs/cw_etapa_q3b.png){width=88%}
 
-Os dois ramos recebem o mesmo degrau e partem da mesma condição física, com saída inicial de 0,46436 (Figura 48). A diferença no transitório revela o efeito de inicializar o observador na origem.
+Na Figura 59, a comparação mostra a redução da norma do erro e quantifica a maior diferença entre as saídas dos dois ramos.
 
-![Figura 49. Ramo de realimentação de estados medidos.](figs/q3b_ramo_real.png){width=100%}
+![Figura 60. Modelo com os dois ensaios em paralelo.](figs/q3b_simulink.png){width=78%}
 
-Na Figura 49, o ramo medido aplica diretamente os três estados na lei de controle. O integrador acumula o erro de rastreamento e assegura erro estático nulo no equilíbrio estável.
+Os dois ramos recebem o mesmo degrau e partem da mesma condição física, com saída inicial de 0,46436 (Figura 60). A diferença no transitório revela o efeito de inicializar o observador na origem.
 
-![Figura 50. Ramo com observador e realimentação de estados estimados.](figs/q3b_ramo_estimado.png){width=100%}
+![Figura 61. Ramo de realimentação de estados medidos.](figs/q3b_ramo_real.png){width=100%}
 
-Na Figura 50, a diferença entre a saída medida e a prevista corrige a estimativa dos estados. O sinal aplicado à planta também alimenta o observador, como exige a equação do erro de estimação.
+Na Figura 61, o ramo medido aplica diretamente os três estados na lei de controle. O integrador acumula o erro de rastreamento e assegura erro estático nulo no equilíbrio estável.
 
-![Figura 51. Referência e resposta do ramo com estados medidos.](figs/q3b_estados_reais_scope_ry.png){width=80%}
+![Figura 62. Ramo com observador e realimentação de estados estimados.](figs/q3b_ramo_estimado.png){width=100%}
 
-Com estados medidos, o sobressinal é de 2,42% (Figura 51). A acomodação em torno da referência unitária ocorre em 2,3611 s.
+Na Figura 62, a diferença entre a saída medida e a prevista corrige a estimativa dos estados. O sinal aplicado à planta também alimenta o observador, como exige a equação do erro de estimação.
 
-![Figura 52. Esforço de controle com estados medidos.](figs/q3b_estados_reais_scope_u.png){width=80%}
+![Figura 63. Referência e resposta do ramo com estados medidos.](figs/q3b_estados_reais_scope_ry.png){width=80%}
 
-Na Figura 52, a ação de controle responde de imediato à condição inicial conhecida. O maior módulo do comando nesse ramo é de 0,19012 unidade.
+Com estados medidos, o sobressinal é de 2,42% (Figura 63). A acomodação em torno da referência unitária ocorre em 2,3611 s.
 
-![Figura 53. Scope do ramo estimado. A referência está em amarelo e a saída em azul. Tempo em segundos.](figs/q3b_scope_real_ry.png){width=85%}
+![Figura 64. Esforço de controle com estados medidos.](figs/q3b_estados_reais_scope_u.png){width=80%}
 
-Na Figura 53, a saída inicialmente se afasta da referência enquanto o observador reconstrói o estado. A resposta retorna à faixa de 2% em 1,6364 s.
+Na Figura 64, a ação de controle responde de imediato à condição inicial conhecida. O maior módulo do comando nesse ramo é de 0,19012 unidade.
 
-![Figura 54. Scope do esforço de controle no ramo estimado, em unidades arbitrárias. Tempo em segundos.](figs/q3b_scope_real_u.png){width=85%}
+![Figura 65. Scope do ramo estimado. A referência está em amarelo e a saída em azul. Tempo em segundos.](figs/q3b_scope_real_ry.png){width=85%}
 
-O comando estimado atinge módulo de 0,19589 unidade (Figura 54). A diferença em relação ao pico de 0,19012 do ramo medido concentra-se no transitório de estimação.
+Na Figura 65, a saída inicialmente se afasta da referência enquanto o observador reconstrói o estado. A resposta retorna à faixa de 2% em 1,6364 s.
 
-![Figura 55. Respostas da mesma planta com realimentação medida e estimada nos primeiros quatro segundos.](figs/q3b_comparacao.png){width=84%}
+![Figura 66. Scope do esforço de controle no ramo estimado, em unidades arbitrárias. Tempo em segundos.](figs/q3b_scope_real_u.png){width=85%}
 
-Na Figura 55, as duas saídas têm o mesmo valor inicial, mas chegam a diferir em 0,1414 unidade. A aproximação posterior acompanha a redução do erro do observador.
+O comando estimado atinge módulo de 0,19589 unidade (Figura 66). A diferença em relação ao pico de 0,19012 do ramo medido concentra-se no transitório de estimação.
 
-![Figura 56. Norma do erro do observador.](figs/q3b_erro_estimacao.png){width=80%}
+![Figura 67. Respostas da mesma planta com realimentação medida e estimada nos primeiros quatro segundos.](figs/q3b_comparacao.png){width=84%}
 
-Na Figura 56, a norma do erro parte de 0,001 e chega a aproximadamente 2 × 10⁻¹⁸ ao final do ensaio. Na curva, o patamar inferior decorre do limite numérico usado na escala logarítmica. O valor final indicado foi obtido diretamente do sinal registrado.
+Na Figura 67, as duas saídas têm o mesmo valor inicial, mas chegam a diferir em 0,1414 unidade. A aproximação posterior acompanha a redução do erro do observador.
+
+![Figura 68. Norma do erro do observador.](figs/q3b_erro_estimacao.png){width=80%}
+
+Na Figura 68, a norma do erro parte de 0,001 e chega a aproximadamente 2 × 10⁻¹⁸ ao final do ensaio. Na curva, o patamar inferior decorre do limite numérico usado na escala logarítmica. O valor final indicado foi obtido diretamente do sinal registrado.
 
 As duas plantas começam em $x(0)=[0,0,\text{0,001}]^\mathsf{T}$, o que corresponde a $y(0)=\text{0,46436}$. O observador parte da origem. A maior diferença entre as saídas é de 0,1414 u.a. A norma inicial do erro é 0,001 e a tabela registra os erros de saída após 12 s.
 
@@ -3993,11 +4085,27 @@ A comparação entre as condições de ângulo e de ganho mostrou por que o proj
 
 Na realimentação de estados, a inclusão da integral do erro assegurou rastreamento em regime. A planta começou com saída de 0,46436 e o observador com estimativa nula. Essa hipótese tornou visível o período de reconstrução, durante o qual as saídas diferiram em até 0,1414 unidade. Ao final de 12 s, a norma do erro de estimação chegou a aproximadamente 2 × 10⁻¹⁸. A escolha entre as duas estruturas depende, portanto, das medições disponíveis e do esforço admitido. Um ensaio com ruído na saída permitiria verificar a sensibilidade do observador à qualidade da medição.
 
-# Questão 4 — Portão pivotante robô
+# Questão 4 — Controle de velocidade e posição do portão pivotante robô
+
+## Enunciado e requisitos da questão
+
+O tipo de portão é escolhido pela regra das matrículas. A opção da equipe é o portão pivotante robô, acionado por motor de corrente contínua, redutor e pneu.
+
+a) Modelar matematicamente o sistema escolhido usando as características do portão e do motor fornecidas no enunciado.
+
+b) Projetar um controlador de velocidade com erro nulo ao degrau e tempo de acomodação de até 4 s. Usar 25 rpm para o portão pivotante e apresentar a resposta simulada.
+
+c) Propor controle de posição liga/desliga com sensores de fim de curso. Simular um ciclo e interpretar as posições angular e translacional.
+
+d) Ajustar os sensores para evitar posição entreaberta e esforço nos batentes e no acoplamento. No caso de transmissão por cremalheira, o ajuste também deve impedir a saída do pinhão.
+
+Os dados, as figuras e a formulação integral do professor estão no Anexo A (páginas 5 a 9 do original).
+
+## Desenvolvimento
 
 O controle do portão tem dois objetivos distintos. Durante o movimento, a coroa deve atingir 25 rpm e acomodar-se em até 4 s. No fim do percurso, o portão deve parar na posição prevista mesmo que o motor continue girando por um breve intervalo após o corte da tensão. Por isso, o primeiro ensaio regula a velocidade com um PI. O segundo usa os sensores de posição para comandar a parada e medir o deslocamento residual.
 
-## a) Modelo do portão e do motor
+## a) Modelo eletromecânico do motor, do redutor e do portão
 
 Determina-se como a tensão do motor produz velocidade na coroa e deslocamento na ponta do portão.
 
@@ -4295,7 +4403,11 @@ arco =
           4.71238898038469
 ~~~
 
-## b) PI de velocidade
+![Figura 69. Command Window do MATLAB. Massa, inércia equivalente e polos do motor do portão.](figs/cw_etapa_q4a.png){width=88%}
+
+Na Figura 69, os valores quantificam a dinâmica da planta usada na sintonia do controlador de velocidade.
+
+## b) Sintonia do PI de velocidade
 
 Projeta-se o PI para atingir 25 rpm na coroa com erro estacionário nulo e acomodação em até 4 s.
 
@@ -4459,21 +4571,25 @@ Va_max =
        54.105
 ~~~
 
-![Figura 57. Detalhe do LGR de velocidade com o polo dominante selecionado.](figs/q4b_lgr.png){width=76%}
+![Figura 70. Command Window do MATLAB. Ganho do PI, velocidade da coroa e tempo de acomodação.](figs/cw_etapa_q4b.png){width=88%}
 
-O polo escolhido em −4 s⁻¹ pertence ao trecho real do lugar entre o zero do PI e a origem (Figura 57). Os polos em −149,96 e −7.893,9 s⁻¹ decaem mais depressa e permitem regular o transitório pelo polo dominante.
+Na Figura 70, os 25 rpm são atingidos com acomodação em 0,8572 s, dentro do limite de 4 s.
 
-![Figura 58. Diagrama do PI de velocidade do motor.](figs/q4b_simulink.png){width=94%}
+![Figura 71. Detalhe do LGR de velocidade com o polo dominante selecionado.](figs/q4b_lgr.png){width=76%}
 
-Na Figura 58, a realimentação mede a rotação do motor. A transmissão converte a referência de 25 rpm na coroa em 104,72 rad/s no eixo do motor.
+O polo escolhido em −4 s⁻¹ pertence ao trecho real do lugar entre o zero do PI e a origem (Figura 71). Os polos em −149,96 e −7.893,9 s⁻¹ decaem mais depressa e permitem regular o transitório pelo polo dominante.
 
-![Figura 59. Scope de velocidade do eixo do motor, em rad/s. A referência está em amarelo e a resposta em azul.](figs/q4b_scope_real_ry.png){width=85%}
+![Figura 72. Diagrama do PI de velocidade do motor.](figs/q4b_simulink.png){width=94%}
 
-Na Figura 59, a velocidade aproxima-se da referência sem ultrapassá-la no ensaio. A acomodação em 0,8572 s atende ao limite de 4 s.
+Na Figura 72, a realimentação mede a rotação do motor. A transmissão converte a referência de 25 rpm na coroa em 104,72 rad/s no eixo do motor.
 
-![Figura 60. Scope da tensão de armadura, em volts. Tempo em segundos.](figs/q4b_scope_real_u.png){width=85%}
+![Figura 73. Scope de velocidade do eixo do motor, em rad/s. A referência está em amarelo e a resposta em azul.](figs/q4b_scope_real_ry.png){width=85%}
 
-O PI ajusta a tensão à medida que a velocidade aumenta (Figura 60). O pico de 54,11 V quantifica o esforço elétrico a confrontar com os limites do acionamento.
+Na Figura 73, a velocidade aproxima-se da referência sem ultrapassá-la no ensaio. A acomodação em 0,8572 s atende ao limite de 4 s.
+
+![Figura 74. Scope da tensão de armadura, em volts. Tempo em segundos.](figs/q4b_scope_real_u.png){width=85%}
+
+O PI ajusta a tensão à medida que a velocidade aumenta (Figura 74). O pico de 54,11 V quantifica o esforço elétrico a confrontar com os limites do acionamento.
 
 A Tabela 11 expressa a velocidade na coroa e o esforço elétrico nos terminais do motor.
 
@@ -4490,7 +4606,7 @@ Tabela 11. Regulação da velocidade na coroa.
 
 Os três polos são reais. A resposta é aperiódica na simulação, então não há um par oscilatório para medir $\zeta$.
 
-## c) Controle on/off e ciclo do portão
+## c) Movimento de abertura e fechamento com controle liga/desliga
 
 Verifica-se se os relés comandam um ciclo completo de abertura e fechamento e mede-se a posição atingida após o corte da tensão.
 
@@ -4562,23 +4678,27 @@ instantes_comutacao_nominal =
        54.022
 ~~~
 
-![Figura 61. Modelo do ciclo com os dois relés e registros de posição e tensão.](figs/q4c_simulink.png){width=100%}
+![Figura 75. Command Window do MATLAB. Posições extremas e instantes de comutação dos fins de curso.](figs/cw_etapa_q4c.png){width=88%}
 
-Na Figura 61, cada relé observa uma extremidade do percurso e desliga o motor ao atingir o limiar correspondente. A posição angular resulta da integração da velocidade do motor após a redução de 1600:1.
+Na Figura 75, o ensaio com sensores nos batentes mede o avanço residual nos dois sentidos.
 
-![Figura 62. Posições angular e translacional e tensão ao longo do ciclo.](figs/q4c_ciclo.png){width=84%}
+![Figura 76. Modelo do ciclo com os dois relés e registros de posição e tensão.](figs/q4c_simulink.png){width=100%}
 
-Na Figura 62, os trechos inclinados correspondem ao deslocamento do portão e os patamares à espera. A ponta percorre 4,7124 m em um quarto de volta de 90°.
+Na Figura 76, cada relé observa uma extremidade do percurso e desliga o motor ao atingir o limiar correspondente. A posição angular resulta da integração da velocidade do motor após a redução de 1600:1.
 
-![Figura 63. Scope de referência e posição em radianos. Tempo em segundos.](figs/q4c_scope_real_ry.png){width=85%}
+![Figura 77. Posições angular e translacional e tensão ao longo do ciclo.](figs/q4c_ciclo.png){width=84%}
 
-O comando de fechamento entra aos 30 s (Figura 63). O portão retorna à vizinhança de zero depois de ter alcançado a abertura total.
+Na Figura 77, os trechos inclinados correspondem ao deslocamento do portão e os patamares à espera. A ponta percorre 4,7124 m em um quarto de volta de 90°.
 
-![Figura 64. Scope de tensão de armadura durante o ciclo, em volts.](figs/q4c_scope_real_u.png){width=85%}
+![Figura 78. Scope de referência e posição em radianos. Tempo em segundos.](figs/q4c_scope_real_ry.png){width=85%}
 
-Na Figura 64, a inversão entre +54,105 V e −54,105 V estabelece o sentido do movimento. Os trechos de tensão nula separam o acionamento da parada.
+O comando de fechamento entra aos 30 s (Figura 78). O portão retorna à vizinhança de zero depois de ter alcançado a abertura total.
 
-## d) Ajuste dos sensores de fim de curso
+![Figura 79. Scope de tensão de armadura durante o ciclo, em volts.](figs/q4c_scope_real_u.png){width=85%}
+
+Na Figura 79, a inversão entre +54,105 V e −54,105 V estabelece o sentido do movimento. Os trechos de tensão nula separam o acionamento da parada.
+
+## d) Antecipação dos sensores para compensar o avanço residual
 
 Calcula-se a antecipação dos sensores necessária para compensar o movimento residual nos dois sentidos.
 
@@ -4712,9 +4832,13 @@ pico_tensao =
        54.105
 ~~~
 
-![Figura 65. Ampliação do movimento após a comutação nos dois batentes.](figs/q4d_batentes.png){width=84%}
+![Figura 80. Command Window do MATLAB. Deslocamento residual, antecipação dos sensores e erros terminais.](figs/cw_etapa_q4d.png){width=88%}
 
-Na Figura 65, com sensores nos batentes, a ponta avança mais 2,128 mm após o corte. Antecipar ambos os sensores por esse deslocamento corrige as duas posições terminais no modelo nominal.
+Na Figura 80, o ajuste compensa aproximadamente 2,128 mm de avanço residual no modelo nominal.
+
+![Figura 81. Ampliação do movimento após a comutação nos dois batentes.](figs/q4d_batentes.png){width=84%}
+
+Na Figura 81, com sensores nos batentes, a ponta avança mais 2,128 mm após o corte. Antecipar ambos os sensores por esse deslocamento corrige as duas posições terminais no modelo nominal.
 
 A Tabela 12 compara as posições efetivamente atingidas depois que cessa o movimento.
 
@@ -4766,26 +4890,26 @@ As capturas mostram trechos da execução no MATLAB R2024a. As transcrições co
 
 ## Questão 1 — Controle de velocidade do PMSM
 
-![Figura 66. Ganho e polos obtidos com `rlocfind`, ganho integral e erro estacionário ao degrau.](figs/q1_command_window.png){width=16.2cm}
+![Figura 82. Ganho e polos obtidos com `rlocfind`, ganho integral e erro estacionário ao degrau.](figs/q1_command_window.png){width=16.2cm}
 
-O ganho proporcional e o ganho integral determinam a resposta da malha de velocidade (Figura 66). O erro estacionário analítico verifica o rastreamento de uma referência constante.
+O ganho proporcional e o ganho integral determinam a resposta da malha de velocidade (Figura 82). O erro estacionário analítico verifica o rastreamento de uma referência constante.
 
 ## Questão 2 — Proteção da bomba pressurizadora
 
-![Figura 67. Nível mínimo, número de bloqueios e volume entregue ao chuveiro em 24 h.](figs/q2_command_window.png){width=16.2cm}
+![Figura 83. Nível mínimo, número de bloqueios e volume entregue ao chuveiro em 24 h.](figs/q2_command_window.png){width=16.2cm}
 
-Na Figura 67, o nível mínimo de 0,15546 m confirma a proteção da entrada da bomba. Os 11 bloqueios limitaram o volume entregue a 5.783,5 L no ensaio diário.
+Na Figura 83, o nível mínimo de 0,15546 m confirma a proteção da entrada da bomba. Os 11 bloqueios limitaram o volume entregue a 5.783,5 L no ensaio diário.
 
 # Apêndice — Command Window do MATLAB (continuação)
 
 ## Questão 3 — Compensador por LGR
 
-![Figura 68. Ganho e polos do compensador, amortecimento e erro estacionário percentual.](figs/q3_command_window.png){width=16.2cm}
+![Figura 84. Ganho e polos do compensador, amortecimento e erro estacionário percentual.](figs/q3_command_window.png){width=16.2cm}
 
-Na Figura 68, a condição de módulo fornece o ganho no ponto escolhido do LGR. A leitura conjunta do amortecimento e do erro estacionário permite verificar as duas exigências da Q3a.
+Na Figura 84, a condição de módulo fornece o ganho no ponto escolhido do LGR. A leitura conjunta do amortecimento e do erro estacionário permite verificar as duas exigências da Q3a.
 
 ## Questão 4 — Controle de velocidade do portão
 
-![Figura 69. Velocidade final na coroa em rpm, tempo de acomodação em segundos e tensão máxima em volts.](figs/q4_command_window.png){width=16.2cm}
+![Figura 85. Velocidade final na coroa em rpm, tempo de acomodação em segundos e tensão máxima em volts.](figs/q4_command_window.png){width=16.2cm}
 
-A rotação final na coroa verifica o rastreamento de 25 rpm (Figura 69). O tempo de acomodação permite confrontar o ensaio com o limite de 4 s.
+A rotação final na coroa verifica o rastreamento de 25 rpm (Figura 85). O tempo de acomodação permite confrontar o ensaio com o limite de 4 s.

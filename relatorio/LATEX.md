@@ -1,6 +1,6 @@
 # Relatório em LaTeX
 
-O arquivo relatorio-latex.tex contém o relatório completo, incluindo as transcrições do MATLAB. As imagens são lidas da pasta figs na raiz do repositório. As tabelas usam longtable com títulos numerados, cabeçalhos repetidos e larguras próprias para cada conjunto de dados.
+O arquivo relatorio-latex.tex contém o relatório completo, incluindo as transcrições do MATLAB. As imagens são lidas da pasta figs na raiz do repositório. O anexo incorpora as nove páginas de enunciado.pdf. Durante o desenvolvimento, as capturas do Command Window são lidas da mesma pasta de figuras. As tabelas usam longtable com títulos numerados, cabeçalhos repetidos e larguras próprias para cada conjunto de dados.
 
 Na raiz do repositório, compile duas vezes com pdfLaTeX para estabilizar os marcadores.
 
