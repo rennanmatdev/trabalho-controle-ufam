@@ -7,6 +7,6 @@
 >> plot([-5 0 -5],sqrt(3)*[5 0 -5],'k:')
 >> title('Q3a - LGR da planta e amortecimento 0,5')
 >> xlabel('Parte real (s^{-1})')
->> ylabel('Parte imaginaria (s^{-1})')
+>> ylabel('Parte imaginária (s^{-1})')
 >> xlim([-11 2])
 >> ylim([-9 9])

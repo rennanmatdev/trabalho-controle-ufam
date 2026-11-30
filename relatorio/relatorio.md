@@ -703,7 +703,7 @@ Na Figura 2, os ganhos proporcional e integral são 0,15179 e 1,5142. O erro ana
 ~~~
 
 ~~~text
->> ylabel('Parte imaginaria (s^{-1})')
+>> ylabel('Parte imaginária (s^{-1})')
 ~~~
 
 ~~~text
@@ -2010,7 +2010,7 @@ Para o par de pressão, adotam-se $\zeta_P=\text{0,85}$ e $\omega_{n,P}=\text{0,
 ~~~
 
 ~~~text
->> legend([hw(1) hp(1)],{'Velocidade','Pressao'},'Location','southwest','AutoUpdate','off')
+>> legend([hw(1) hp(1)],{'Velocidade','Pressão'},'Location','southwest','AutoUpdate','off')
 ~~~
 
 ~~~text
@@ -2030,7 +2030,7 @@ Para o par de pressão, adotam-se $\zeta_P=\text{0,85}$ e $\omega_{n,P}=\text{0,
 ~~~
 
 ~~~text
->> ylabel('Parte imaginaria (s^{-1})')
+>> ylabel('Parte imaginária (s^{-1})')
 ~~~
 
 ~~~text
@@ -2078,7 +2078,7 @@ Para o par de pressão, adotam-se $\zeta_P=\text{0,85}$ e $\omega_{n,P}=\text{0,
 ~~~
 
 ~~~text
->> title('Detalhe do polo de pressao')
+>> title('Detalhe do polo de pressão')
 ~~~
 
 ~~~text
@@ -2086,7 +2086,7 @@ Para o par de pressão, adotam-se $\zeta_P=\text{0,85}$ e $\omega_{n,P}=\text{0,
 ~~~
 
 ~~~text
->> ylabel('Parte imaginaria (s^{-1})')
+>> ylabel('Parte imaginária (s^{-1})')
 ~~~
 
 ~~~text
@@ -2103,11 +2103,13 @@ Na Figura 34, o polo da malha de velocidade foi escolhido em −15 s⁻¹. A amp
 
 ### Realização não linear
 
-Na cascata, a velocidade de referência e a corrente incluem as polarizações do ponto de operação. O modelo limita esses dois comandos a valores não negativos. Em cada PI, realimenta-se a diferença entre a saída limitada e a saída calculada para evitar o acúmulo do integrador durante a saturação. A malha externa usa a carga da caixa 2 dividida por $1+R_{2h}/R_c$. Essa grandeza coincide com a pressão efetiva quando só o chuveiro está aberto. Fora desse período, ela indica a pressão disponível para a próxima abertura. A pressão real do nó e as vazões usam a configuração instantânea das válvulas.
+Na cascata, a velocidade de referência e a corrente incluem as polarizações do ponto de operação. O modelo limita a referência de rotação a $0\le\omega_r\le\text{58,096}\ \mathrm{rad/s}$ e a corrente a $0\le i\le\text{961,7}\ \mathrm A$, equivalentes a 120% dos valores do ponto de operação. Em cada PI, realimenta-se a diferença entre a saída limitada e a saída calculada para evitar o acúmulo do integrador durante a saturação. A malha externa usa a carga da caixa 2 dividida por $1+R_{2h}/R_c$. Essa grandeza coincide com a pressão efetiva quando só o chuveiro está aberto. Fora desse período, ela indica a pressão disponível para a próxima abertura. A pressão real do nó e as vazões usam a configuração instantânea das válvulas.
 
 A proteção monitora o nível da caixa 1. Abaixo de 10% da altura útil (0,15546 m), o relé zera a referência de rotação, a corrente e as derivadas dos dois integradores. Os estados integrais ficam retidos até o nível ultrapassar 25% (0,38865 m). A separação entre os limiares permite que a bomba de poço reponha o volume antes da partida seguinte.
 
 Primeiro aplica-se um degrau de $\text{11,5}$ para $12\ \mathrm{mca}$ com o chuveiro aberto. Depois aplicam-se os mesmos trens de pulsos da Q2a por 24 h com a caixa pressurizada no início.
+
+O log a seguir conserva a linha de base sem os limites superiores para comparação. O ensaio local de 11,5 a 12 mca foi mantido; a revisão F1 altera o ciclo de 24 h e aparece no log posterior.
 
 ~~~text
 >> format short g
@@ -2617,9 +2619,9 @@ omega_ref_max_bloqueada =
      0
 ~~~
 
-![Figura 35. Command Window do MATLAB. Atuação da proteção da bomba e volume de água entregue.](figs/cw_etapa_q2c.png){width=88%}
+![Figura 35. Command Window do MATLAB. Linha de base anterior aos limites superiores.](figs/cw_etapa_q2c.png){width=88%}
 
-Na Figura 35, observa-se o resultado do ensaio. Em 24 h, houve 11 bloqueios, nível mínimo de 0,15546 m e volume entregue de 5.783,5 L.
+Na Figura 35, o registro anterior aos limites superiores mostra 11 bloqueios e 5.783,5 L. O ciclo limitado foi reexecutado e seus resultados atualizados aparecem na Figura 50 e na Tabela 8.
 
 ![Figura 36. Dois controladores PI em cascata e a planta hidropneumática no Simulink.](figs/q2c_simulink.png){width=100%}
 
@@ -2633,15 +2635,15 @@ Na Figura 37, os integradores preservam a continuidade dos níveis, da vazão no
 
 Na Figura 38, o erro entre pressão disponível e referência altera a rotação solicitada. Durante o bloqueio por nível, o comando é zerado e o estado integral permanece retido.
 
-![Figura 39. Ação proporcional, limite inferior e realimentação de saturação do PI de pressão (Q2C).](figs/q2c_pi_de_pressao_ganho_e_limitacao.png){width=98%}
+![Figura 39. Ação proporcional, limites de rotação e realimentação de saturação do PI de pressão (Q2C).](figs/q2c_pi_de_pressao_ganho_e_limitacao.png){width=98%}
 
-A saturação limita a referência de rotação a valores não negativos (Figura 39). O resíduo da saturação realimenta a ação integral para reduzir seu acúmulo quando o comando alcança o limite.
+A saturação limita a referência de rotação entre zero e 58,096 rad/s (Figura 39). O resíduo da saturação realimenta a ação integral para reduzir seu acúmulo quando o comando alcança o limite.
 
 ![Figura 40. Realimentação de velocidade e estado integral do controlador (Q2C).](figs/q2c_pi_de_velocidade.png){width=98%}
 
 Na Figura 40, o controlador de velocidade compara a referência do PI externo com a rotação da bomba. Durante os 11 bloqueios, a proteção impôs corrente nula.
 
-![Figura 41. Ação proporcional, limite inferior e realimentação de saturação do PI de velocidade (Q2C).](figs/q2c_pi_de_velocidade_ganho_e_limitacao.png){width=98%}
+![Figura 41. Ação proporcional, limites de corrente e realimentação de saturação do PI de velocidade (Q2C).](figs/q2c_pi_de_velocidade_ganho_e_limitacao.png){width=98%}
 
 Na Figura 41, o ganho proporcional reage de imediato ao erro de rotação. A ação integral compensa o torque resistente em regime e a realimentação de saturação limita o acúmulo durante a atuação da restrição.
 
@@ -2677,9 +2679,145 @@ No degrau de 11,5 para 12 mca, o sobressinal corresponde a 5,81% da variação d
 
 Na Figura 49, o esforço alcança 843,86 A no degrau local. A corrente elevada em regime decorre da carga hidráulica de 640,54 mca exigida pela rede.
 
-![Figura 50. Níveis, pressão, vazões, corrente e intervalos de bloqueio da bomba pressurizadora ao longo de 24 h.](figs/q2c_pulsos.png){width=93%}
+~~~text
+>> format short g
+~~~
 
-Na Figura 50, os 11 pulsos de bloqueio coincidem com níveis baixos na caixa 1. Durante esses intervalos a corrente comandada é zero, e o pico ao longo das 24 horas chega a 2.408,2 A.
+~~~text
+>> lim_omega = 1.2*ws
+
+lim_omega =
+
+       58.096
+~~~
+
+~~~text
+>> lim_i = 1.2*is
+
+lim_i =
+
+        961.7
+~~~
+
+~~~text
+>> omega_ref_max = max(out.omega_ref.Data)
+
+omega_ref_max =
+
+       58.096
+~~~
+
+~~~text
+>> corrente_max = max(out.u.Data)
+
+corrente_max =
+
+        961.7
+~~~
+
+~~~text
+>> omega_max = max(out.omega.Data)
+
+omega_max =
+
+        58.09
+~~~
+
+~~~text
+>> nivel_min_1 = min(out.x1.Data)
+
+nivel_min_1 =
+
+      0.15546
+~~~
+
+~~~text
+>> nivel_max_2 = max(out.x2.Data)
+
+nivel_max_2 =
+
+       3.6384
+~~~
+
+~~~text
+>> pressao_max_central = max(out.y.Data(trecho_central))
+
+pressao_max_central =
+
+       12.862
+~~~
+
+~~~text
+>> pressao_faixa_estavel = [min(out.y.Data(trecho_estavel)) max(out.y.Data(trecho_estavel))]
+
+pressao_faixa_estavel =
+
+          3.5           12
+~~~
+
+~~~text
+>> vazao_ch_max_Lmin = 60000*max(out.qc.Data)
+
+vazao_ch_max_Lmin =
+
+       82.695
+~~~
+
+~~~text
+>> vazao_t_max_Lmin = 60000*max(out.qt.Data)
+
+vazao_t_max_Lmin =
+
+       83.564
+~~~
+
+~~~text
+>> volume_ch_L = 1000*out.volume.Data(end)
+
+volume_ch_L =
+
+       5771.5
+~~~
+
+~~~text
+>> bloqueios = find(diff(libera)<0)+1;
+~~~
+
+~~~text
+>> quantidade_bloqueios = numel(bloqueios)
+
+quantidade_bloqueios =
+
+    11
+~~~
+
+~~~text
+>> tempo_bloqueado_s = sum(diff(tempo).*(libera(1:end-1)==0))
+
+tempo_bloqueado_s =
+
+       2302.5
+~~~
+
+~~~text
+>> corrente_bloqueada_max = max(abs(out.u.Data(libera==0)))
+
+corrente_bloqueada_max =
+
+     0
+~~~
+
+~~~text
+>> omega_ref_bloqueada_max = max(abs(out.omega_ref.Data(libera==0)))
+
+omega_ref_bloqueada_max =
+
+     0
+~~~
+
+![Figura 50. Níveis, pressão, vazões, corrente e bloqueios da bomba com limites superiores ao longo de 24 h.](figs/q2c_pulsos.png){width=93%}
+
+Na Figura 50, os 11 pulsos de bloqueio coincidem com níveis baixos na caixa 1. Durante os bloqueios, corrente e referência de rotação são zero. No ciclo limitado, os máximos foram 961,7 A e 58,096 rad/s, exatamente os limites configurados.
 
 A Tabela 6 identifica os ganhos de cada PI para que a malha interna possa ser reproduzida antes de fechar a externa.
 
@@ -2707,9 +2845,9 @@ Tabela 7. Rastreamento do degrau local de pressão.
 | Sobressinal na variação de 0,5 mca | — | $\text{5,23}\%$ | $\text{5,81}\%$ |
 | Pico de corrente (A) | — | — | $\text{843,86}$ |
 
-Com as saídas fechadas, a bomba reduz a vazão e a pressão fica retida no reservatório. Sem consumo, o sistema modelado não tem um caminho de descarga para reduzir a carga até a referência. Na abertura seguinte, há um transitório de pressão e vazão. Em 24 h, a proteção bloqueou a bomba 11 vezes, por um total de 2.302,5 s. O nível mínimo foi de 0,15546 m. Durante os bloqueios, a corrente e a referência de rotação ficaram em zero. O pico de corrente no ciclo com proteção chegou a 2.408,2 A.
+Com as saídas fechadas, a bomba reduz a vazão e a pressão fica retida no reservatório. Sem consumo, o sistema modelado não tem um caminho de descarga para reduzir a carga até a referência. Na abertura seguinte, há um transitório de pressão e vazão. Em 24 h, a proteção bloqueou a bomba 11 vezes, por um total de 2.302,5 s. O nível mínimo foi de 0,15546 m. Durante os bloqueios, a corrente e a referência de rotação ficaram em zero. O pico de corrente no ciclo limitado foi de 961,7 A.
 
-Esse pico, assim como a rotação máxima de 128,78 rad/s (cerca de 2,7 vezes a do ponto de operação) e o nível máximo de 3,7022 m na caixa 2 (carga de cerca de 191 mca, ou 19,6 mca equivalentes no chuveiro), está associado à retomada da bomba após os bloqueios. Nesse momento a pressão está baixa e o erro é grande, e os dois PIs possuem apenas limite inferior. Sem um limite superior, a referência de rotação e a corrente crescem até a pressão ultrapassar a referência; com as válvulas fechadas, a sobrepressão fica retida na caixa 2. Isso explica a pressão próxima de 20 mca entre os pulsos na Figura 50 e a vazão de 103,21 L/min na torneira (Tabela 8). Em uma implementação real, os comandos seriam limitados pelas capacidades do inversor e da bomba (por exemplo, $\omega_r\le 1{,}2\,\omega^*$ e $i\le 1{,}2\,i^*$), com o mesmo esquema de anti-windup, e a partida após cada bloqueio seria feita em rampa. Esse comportamento é registrado aqui como uma limitação do projeto ideal.
+Os dois PIs agora saturam também em 120% do ponto de operação, preservando a realimentação de anti-windup. A referência de rotação chegou a 58,096 rad/s, a corrente a 961,7 A e a rotação efetiva a 58,09 rad/s. O nível máximo da caixa 2 foi 3,6384 m. A limitação reduziu o pico de corrente da linha de base de 2.408,2 A para 961,7 A e a vazão máxima da torneira de 103,21 para 83,56 L/min. Como o modelo não possui caminho de descarga quando as válvulas fecham, ainda há pressão acima da referência entre os pulsos. Nos 11 bloqueios, os comandos foram zero; o fornecimento ao chuveiro caiu a zero quando a pressão atingiu o limiar funcional de 3,5 mca. A limitação reduziu o esforço exigido, mas não elimina a insuficiência de reposição de água nem garante pressão constante durante todo o consumo. Uma partida em rampa após o bloqueio seria uma melhoria adicional a avaliar.
 
 ## d) Comparação de pressão, vazão e volume entregue
 
@@ -2723,12 +2861,12 @@ Tabela 8. Comparação das três redes durante 24 h.
 |---|---:|---:|---:|
 | Pressão máxima de teste no trecho central dos pulsos do chuveiro (mca) | $\text{0,372}$ | $\text{0,118}$ | $\text{12,862}$ |
 | Vazão máxima do chuveiro (L/min) | $0$ | $0$ | $\text{82,70}$ |
-| Vazão máxima da torneira (L/min) | $\text{2,186}$ | $\text{0,723}$ | $\text{103,21}$ |
-| Volume entregue ao chuveiro (L) | $0$ | $0$ | $\text{5783,5}$ |
+| Vazão máxima da torneira (L/min) | $\text{2,186}$ | $\text{0,723}$ | $\text{83,56}$ |
+| Volume entregue ao chuveiro (L) | $0$ | $0$ | $\text{5771,5}$ |
 | Nível mínimo da caixa 1 com proteção (m) | — | — | $\text{0,15546}$ |
 | Acionamentos da proteção | — | — | $11$ |
 | Tempo total bloqueado (s) | — | — | $\text{2302,5}$ |
-| Corrente máxima do pressurizador (A) | — | — | $\text{2408,2}$ |
+| Corrente máxima do pressurizador (A) | — | — | $\text{961,7}$ |
 
 A faixa central exclui o primeiro e o último segundo de cada pulso. Com a bomba protegida, a pressão disponível no chuveiro chegou ao limiar de 3,5 mca. Nos últimos cinco minutos dos pulsos, houve tanto interrupção do fornecimento (0 L/min) quanto atendimento à referência (66,67 L/min a 12 mca). No instante em que o chuveiro fecha, a pressão estática do nó pode subir. Por isso se distingue a pressão no nó da pressão disponível sob vazão. Nos dois casos por gravidade, a pressão disponível permaneceu abaixo do limiar funcional.
 
@@ -2737,35 +2875,11 @@ A faixa central exclui o primeiro e o último segundo de cada pulso. Com a bomba
 ~~~
 
 ~~~text
->> a = saida_aberta; b = saida_fechada; c = saida_pressurizada;
-~~~
-
-~~~text
->> tA = a.y.Time; tB = b.y.Time; tC = c.y.Time;
-~~~
-
-~~~text
->> teste_a = mod(tA,7200)>3601 & mod(tA,7200)<4199;
-~~~
-
-~~~text
->> teste_b = mod(tB,7200)>3601 & mod(tB,7200)<4199;
-~~~
-
-~~~text
->> teste_c = mod(tC,7200)>3601 & mod(tC,7200)<4199;
-~~~
-
-~~~text
->> estavel_c = mod(tC,7200)>3900 & mod(tC,7200)<4199;
-~~~
-
-~~~text
 >> p_ch_max = [max(a.p_ch_teste.Data(teste_a)) max(b.p_ch_teste.Data(teste_b)) max(c.y.Data(teste_c))]
 
 p_ch_max =
 
-      0.37185      0.11801       12.862
+      0.37185       0.1181       12.862
 ~~~
 
 ~~~text
@@ -2797,7 +2911,7 @@ q_ch_pico =
 
 q_t_pico =
 
-       2.1861      0.72294       103.21
+       2.1861      0.72294       83.564
 ~~~
 
 ~~~text
@@ -2805,7 +2919,7 @@ q_t_pico =
 
 vol_ch_L =
 
-            0            0       5783.5
+            0            0       5771.5
 ~~~
 
 ~~~text
@@ -2915,7 +3029,7 @@ desvios =
 
 A boia cumpriu a função de manter uma reserva de água na caixa 1. A religação demorou 7,442 dias com caixas abertas e 25,969 dias com a segunda caixa hermética. Cobrir esse intervalo foi necessário para demonstrar as duas transições da boia. A vedação também limitou a entrada de água na segunda caixa. A pressão de teste do chuveiro permaneceu abaixo de 3,5 mca nas duas configurações por gravidade, com volume entregue igual a zero.
 
-A pressurização resolveu o problema de carga no ensaio local, que atingiu 12 mca em regime. No ciclo diário, porém, a demanda de 66,67 L/min em regime excedeu os 43 L/min do poço. Para preservar a entrada da bomba, o controle interrompeu seu funcionamento 11 vezes. O nível mínimo ficou em 0,15546 m e o chuveiro recebeu 5.783,5 L no dia. As 78 conexões em 25,55 m ajudam a explicar por que a referência exige 640,54 mca na bomba. Antes de dimensionar um acionamento para esse esforço, caberia comparar o efeito de aumentar a bitola, reduzir o número de conexões e aproximar a pressurização do ponto de consumo.
+A pressurização resolveu o problema de carga no ensaio local, que atingiu 12 mca em regime. No ciclo diário, porém, a demanda de 66,67 L/min em regime excedeu os 43 L/min do poço. Para preservar a entrada da bomba, o controle interrompeu seu funcionamento 11 vezes. O nível mínimo ficou em 0,15546 m e o chuveiro recebeu 5.771,5 L no dia. As 78 conexões em 25,55 m ajudam a explicar por que a referência exige 640,54 mca na bomba. Antes de dimensionar um acionamento para esse esforço, caberia comparar o efeito de aumentar a bitola, reduzir o número de conexões e aproximar a pressurização do ponto de consumo.
 
 # Questão 3 — Rastreamento por compensação de fase e realimentação de estados
 
@@ -3151,7 +3265,7 @@ A única solução com $\sigma>0$ exige $K=-\text{0,033432}$ e deixa o terceiro 
 ~~~
 
 ~~~text
->> ylabel('Parte imaginaria (s^{-1})')
+>> ylabel('Parte imaginária (s^{-1})')
 ~~~
 
 ~~~text
@@ -3472,7 +3586,7 @@ Na Figura 54, o compensador posiciona o par em −5 ± j8,6603 e mantém o erro 
 ~~~
 
 ~~~text
->> title('Q3a - LGR com dois estagios de avanco')
+>> title('Q3a - LGR com dois estágios de avanço')
 ~~~
 
 ~~~text
@@ -3480,7 +3594,7 @@ Na Figura 54, o compensador posiciona o par em −5 ± j8,6603 e mantém o erro 
 ~~~
 
 ~~~text
->> ylabel('Parte imaginaria (s^{-1})')
+>> ylabel('Parte imaginária (s^{-1})')
 ~~~
 
 ~~~text
@@ -3892,6 +4006,12 @@ Com estados medidos, o sobressinal é de 2,42% (Figura 63). A acomodação em to
 ![Figura 64. Esforço de controle com estados medidos.](figs/q3b_estados_reais_scope_u.png){width=80%}
 
 Na Figura 64, a ação de controle responde de imediato à condição inicial conhecida. O maior módulo do comando nesse ramo é de 0,19012 unidade.
+
+As Figuras 63a e 64a são capturas diretas dos Scopes do ramo com estados medidos. Elas complementam os gráficos de reserva das Figuras 63 e 64.
+
+![Figura 63a. Scope real da referência e saída do ramo com estados medidos.](figs/q3b_medido_scope_real_ry.png){width=85%}
+
+![Figura 64a. Scope real do esforço de controle do ramo com estados medidos.](figs/q3b_medido_scope_real_u.png){width=85%}
 
 ![Figura 65. Scope do ramo estimado. A referência está em amarelo e a saída em azul. Tempo em segundos.](figs/q3b_scope_real_ry.png){width=85%}
 
@@ -4437,7 +4557,7 @@ Na Figura 70, os 25 rpm são atingidos com acomodação em 0,8572 s, dentro do l
 ~~~
 
 ~~~text
->> ylabel('Parte imaginaria (s^{-1})')
+>> ylabel('Parte imaginária (s^{-1})')
 ~~~
 
 ~~~text
@@ -4751,7 +4871,7 @@ Tabela 13. Atendimento das especificações nas quatro questões.
 | Q2a/b · Comutar a boia a 90% e 25%, com o mesmo consumo nas duas redes | Desligamento próximo de 978 s e religação após 7,442 e 25,969 dias | ✔ Atendido |
 | Q2a/b · Aplicar o limiar de funcionamento do chuveiro de 3,5 mca | Chuveiro fechado nas duas redes por gravidade | ✔ Regra atendida |
 | Q2c · Regular a pressão a 12 mca e proteger a entrada da bomba | 12 mca no ensaio local e nível mínimo de 0,15546 m no ensaio diário | ✔ Regulação local e proteção atendidas; sobrepressão na retomada após os bloqueios (ver Q2c) |
-| Q2d · Avaliar o atendimento durante o consumo | Gravidade forneceu 0 L ao chuveiro. Com pressão, foram 5.783,5 L e houve interrupções | ✔ Comparação realizada. O fornecimento a 12 mca foi interrompido nos bloqueios |
+| Q2d · Avaliar o atendimento durante o consumo | Gravidade forneceu 0 L ao chuveiro. Com pressão, foram 5.771,5 L e houve interrupções | ✔ Comparação realizada. O fornecimento a 12 mca foi interrompido nos bloqueios |
 | Q3a · ζ = 0,5 e erro de até 4% | ζ = 0,5 e erro de 0,868% | ✔ Atendido |
 | Q3b · ζ = 0,707, erro estacionário nulo e observador 2 a 5 vezes mais rápido | ζ = 0,707, erro analítico zero e taxas de convergência 3,06 a 4,01 vezes maiores | ✔ Atendido |
 | Q4b · Coroa a 25 rpm, erro estacionário nulo e acomodação em até 4 s | 25 rpm, erro analítico zero e acomodação em 0,8572 s | ✔ Atendido |
@@ -5164,9 +5284,9 @@ O ganho proporcional e o ganho integral determinam a resposta da malha de veloci
 
 ## Questão 2 — Proteção da bomba pressurizadora
 
-![Figura 83. Nível mínimo, número de bloqueios e volume entregue ao chuveiro em 24 h.](figs/q2_command_window.png){width=16.2cm}
+![Figura 83. Ensaio final com limites superiores: nível mínimo, bloqueios e volume em 24 h.](figs/q2_command_window.png){width=16.2cm}
 
-Na Figura 83, o nível mínimo de 0,15546 m confirma a proteção da entrada da bomba. Os 11 bloqueios limitaram o volume entregue a 5.783,5 L no ensaio diário.
+Na Figura 83, a captura final confirma 11 bloqueios, nível mínimo de 0,15546 m e 5.771,5 L entregues ao chuveiro no ciclo limitado, conforme o log F1 e a Tabela 8.
 
 # Apêndice — Command Window do MATLAB (continuação)
 

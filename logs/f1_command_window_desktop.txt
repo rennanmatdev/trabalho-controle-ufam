@@ -1,0 +1,19 @@
+>> p_ch_max = [max(a.p_ch_teste.Data(teste_a)) max(b.p_ch_teste.Data(teste_b)) max(c.y.Data(teste_c))]
+p_ch_max =
+      0.37185       0.1181       12.862
+>> q_t_pico = 60000*[max(a.qt.Data) max(b.qt.Data) max(c.qt.Data)]
+q_t_pico =
+       2.1861      0.72294       83.564
+>> vol_ch_L = 1000*[trapz(tA,a.qc.Data) trapz(tB,b.qc.Data) c.volume.Data(end)]
+vol_ch_L =
+            0            0       5771.5
+>> nivel_minimo = min(out.x1.Data)
+nivel_minimo =
+      0.15546
+>> bloqueios = nnz(diff(out.habilitada.Data)<0)
+bloqueios =
+    11
+>> volume_L = 1000*out.volume.Data(end)
+volume_L =
+       5771.5
+F1: Command Windows Q2d e Q2 atualizados.

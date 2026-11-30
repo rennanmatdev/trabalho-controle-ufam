@@ -31,7 +31,7 @@ tracar_lgr(P,sort([0 logspace(-6,3.5,1900) K]),[0 0.32 0.62]);
 plot([-9 0 -9],sqrt(3)*[9 0 -9],'k:');
 plot(real(pd),[imag(pd) -imag(pd)],'rx','MarkerSize',14,'LineWidth',2);
 text(real(pd)+0.4,imag(pd)+0.7,sprintf('K = %.4f',K));
-title('Q3a - LGR com dois estagios de avanco'); xlim([-13 3]); ylim([-13 13]);
+title('Q3a - LGR com dois estágios de avanço'); xlim([-13 3]); ylim([-13 13]);
 salvar_fig('figs/q3a_lgr.png',fig); close(fig);
 mdl = 'q3a';
 if bdIsLoaded(mdl), close_system(mdl,0); end

@@ -10,9 +10,9 @@ O ganho proporcional e o ganho integral determinam a resposta da malha de veloci
 
 ## Questão 2 — Proteção da bomba pressurizadora
 
-![Figura 83. Nível mínimo, número de bloqueios e volume entregue ao chuveiro em 24 h.](figs/q2_command_window.png){width=16.2cm}
+![Figura 83. Ensaio final com limites superiores: nível mínimo, bloqueios e volume em 24 h.](figs/q2_command_window.png){width=16.2cm}
 
-Na Figura 83, o nível mínimo de 0,15546 m confirma a proteção da entrada da bomba. Os 11 bloqueios limitaram o volume entregue a 5.783,5 L no ensaio diário.
+Na Figura 83, a captura final confirma 11 bloqueios, nível mínimo de 0,15546 m e 5.771,5 L entregues ao chuveiro no ciclo limitado, conforme o log F1 e a Tabela 8.
 
 # Apêndice — Command Window do MATLAB (continuação)
 

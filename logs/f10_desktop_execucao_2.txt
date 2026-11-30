@@ -1,0 +1,12 @@
+[Warning: Automated layout might not improve upon original layout.] 
+[> In Simulink.BlockDiagram.arrangeSystem
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('corrigir_f10', 'C:\Users\rondy\Downloads\trabalho_controle\trabalho_controle\rascunho\corrigir_f10.m', 19)" style="font-weight:bold">corrigir_f10</a> (<a href="matlab: opentoline('C:\Users\rondy\Downloads\trabalho_controle\trabalho_controle\rascunho\corrigir_f10.m',19,0)">line 19</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'C:\Program Files\MATLAB\R2024a\toolbox\matlab\lang\run.m', 112)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2024a\toolbox\matlab\lang\run.m',112,0)">line 112</a>)] 
+[Warning: In a future release, UI components will not be included in the output. To include UI components, use the exportapp
+function.] 
+[> In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('print', 'C:\Program Files\MATLAB\R2024a\toolbox\matlab\graphics\printing\print.m', 86)" style="font-weight:bold">print</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2024a\toolbox\matlab\graphics\printing\print.m',86,0)">line 86</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('scope_print', 'C:\Users\rondy\Downloads\trabalho_controle\trabalho_controle\ferramentas\scope_print.m', 16)" style="font-weight:bold">scope_print</a> (<a href="matlab: opentoline('C:\Users\rondy\Downloads\trabalho_controle\trabalho_controle\ferramentas\scope_print.m',16,0)">line 16</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('corrigir_f10', 'C:\Users\rondy\Downloads\trabalho_controle\trabalho_controle\rascunho\corrigir_f10.m', 27)" style="font-weight:bold">corrigir_f10</a> (<a href="matlab: opentoline('C:\Users\rondy\Downloads\trabalho_controle\trabalho_controle\rascunho\corrigir_f10.m',27,0)">line 27</a>)
+In <a href="matlab:matlab.lang.internal.introspective.errorDocCallback('run', 'C:\Program Files\MATLAB\R2024a\toolbox\matlab\lang\run.m', 112)" style="font-weight:bold">run</a> (<a href="matlab: opentoline('C:\Program Files\MATLAB\R2024a\toolbox\matlab\lang\run.m',112,0)">line 112</a>)] 
+OK Scope: figs/q3b_medido_scope_real_u.png (17867 bytes)
+F10: Scopes reais do ramo medido capturados.

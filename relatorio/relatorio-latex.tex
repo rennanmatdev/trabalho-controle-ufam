@@ -94,6 +94,12 @@
 \lstnewenvironment{ComandosMATLAB}{
   \lstset{basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,
     breaklines=true,breakatwhitespace=false,showstringspaces=false,
+    literate={á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
+             {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1
+             {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1
+             {ú}{{\'u}}1 {ç}{{\c c}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1
+             {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ç}{{\c C}}1,
     aboveskip=3pt,belowskip=3pt}}
 {}
 \graphicspath{{./}{../}}
@@ -974,7 +980,7 @@ erro analítico ao degrau é zero.
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
->> ylabel('Parte imaginaria (s^{-1})')
+>> ylabel('Parte imaginária (s^{-1})')
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
@@ -2857,7 +2863,7 @@ malha externa garante ganho DC unitário no modelo local estável.
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
->> legend([hw(1) hp(1)],{'Velocidade','Pressao'},'Location','southwest','AutoUpdate','off')
+>> legend([hw(1) hp(1)],{'Velocidade','Pressão'},'Location','southwest','AutoUpdate','off')
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
@@ -2877,7 +2883,7 @@ malha externa garante ganho DC unitário no modelo local estável.
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
->> ylabel('Parte imaginaria (s^{-1})')
+>> ylabel('Parte imaginária (s^{-1})')
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
@@ -2925,7 +2931,7 @@ malha externa garante ganho DC unitário no modelo local estável.
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
->> title('Detalhe do polo de pressao')
+>> title('Detalhe do polo de pressão')
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
@@ -2933,7 +2939,7 @@ malha externa garante ganho DC unitário no modelo local estável.
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
->> ylabel('Parte imaginaria (s^{-1})')
+>> ylabel('Parte imaginária (s^{-1})')
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
@@ -2961,8 +2967,10 @@ j0,11589 s⁻¹ e verificar a separação entre as escalas de tempo.
 linear}\label{realizauxe7uxe3o-nuxe3o-linear}
 
 Na cascata, a velocidade de referência e a corrente incluem as
-polarizações do ponto de operação. O modelo limita esses dois comandos a
-valores não negativos. Em cada PI, realimenta-se a diferença entre a
+polarizações do ponto de operação. O modelo limita a referência de
+rotação a \(0\le\omega_r\le\text{58,096}\ \mathrm{rad/s}\) e a corrente
+a \(0\le i\le\text{961,7}\ \mathrm A\), equivalentes a 120\% dos valores
+do ponto de operação. Em cada PI, realimenta-se a diferença entre a
 saída limitada e a saída calculada para evitar o acúmulo do integrador
 durante a saturação. A malha externa usa a carga da caixa 2 dividida por
 \(1+R_{2h}/R_c\). Essa grandeza coincide com a pressão efetiva quando só
@@ -2979,6 +2987,10 @@ permite que a bomba de poço reponha o volume antes da partida seguinte.
 Primeiro aplica-se um degrau de \(\text{11,5}\) para
 \(12\ \mathrm{mca}\) com o chuveiro aberto. Depois aplicam-se os mesmos
 trens de pulsos da Q2a por 24 h com a caixa pressurizada no início.
+
+O log a seguir conserva a linha de base sem os limites superiores para
+comparação. O ensaio local de 11,5 a 12 mca foi mantido; a revisão F1
+altera o ciclo de 24 h e aparece no log posterior.
 
 \begin{ComandosMATLAB}
 >> format short g
@@ -3491,14 +3503,15 @@ omega_ref_max_bloqueada =
 \begin{figure}
 \centering
 \includegraphics[width=0.88\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
-35. Command Window do MATLAB. Atuação da proteção da bomba e volume de
-água entregue.}]{figs/cw_etapa_q2c.png}
-\caption{Figura 35. Command Window do MATLAB. Atuação da proteção da
-bomba e volume de água entregue.}
+35. Command Window do MATLAB. Linha de base anterior aos limites
+superiores.}]{figs/cw_etapa_q2c.png}
+\caption{Figura 35. Command Window do MATLAB. Linha de base anterior aos
+limites superiores.}
 \end{figure}
 
-Na Figura 35, observa-se o resultado do ensaio. Em 24 h, houve 11
-bloqueios, nível mínimo de 0,15546 m e volume entregue de 5.783,5 L.
+Na Figura 35, o registro anterior aos limites superiores mostra 11
+bloqueios e 5.783,5 L. O ciclo limitado foi reexecutado e seus
+resultados atualizados aparecem na Figura 50 e na Tabela 8.
 
 \begin{figure}
 \centering
@@ -3542,13 +3555,13 @@ estado integral permanece retido.
 \begin{figure}
 \centering
 \includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
-39. Ação proporcional, limite inferior e realimentação de saturação do
-PI de pressão (Q2C).}]{figs/q2c_pi_de_pressao_ganho_e_limitacao.png}
-\caption{Figura 39. Ação proporcional, limite inferior e realimentação
-de saturação do PI de pressão (Q2C).}
+39. Ação proporcional, limites de rotação e realimentação de saturação
+do PI de pressão (Q2C).}]{figs/q2c_pi_de_pressao_ganho_e_limitacao.png}
+\caption{Figura 39. Ação proporcional, limites de rotação e
+realimentação de saturação do PI de pressão (Q2C).}
 \end{figure}
 
-A saturação limita a referência de rotação a valores não negativos
+A saturação limita a referência de rotação entre zero e 58,096 rad/s
 (Figura 39). O resíduo da saturação realimenta a ação integral para
 reduzir seu acúmulo quando o comando alcança o limite.
 
@@ -3568,11 +3581,11 @@ impôs corrente nula.
 \begin{figure}
 \centering
 \includegraphics[width=0.98\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
-41. Ação proporcional, limite inferior e realimentação de saturação do
-PI de velocidade
+41. Ação proporcional, limites de corrente e realimentação de saturação
+do PI de velocidade
 (Q2C).}]{figs/q2c_pi_de_velocidade_ganho_e_limitacao.png}
-\caption{Figura 41. Ação proporcional, limite inferior e realimentação
-de saturação do PI de velocidade (Q2C).}
+\caption{Figura 41. Ação proporcional, limites de corrente e
+realimentação de saturação do PI de velocidade (Q2C).}
 \end{figure}
 
 Na Figura 41, o ganho proporcional reage de imediato ao erro de rotação.
@@ -3685,18 +3698,155 @@ Na Figura 49, o esforço alcança 843,86 A no degrau local. A corrente
 elevada em regime decorre da carga hidráulica de 640,54 mca exigida pela
 rede.
 
+\begin{ComandosMATLAB}
+>> format short g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> lim_omega = 1.2*ws
+
+lim_omega =
+
+       58.096
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> lim_i = 1.2*is
+
+lim_i =
+
+        961.7
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> omega_ref_max = max(out.omega_ref.Data)
+
+omega_ref_max =
+
+       58.096
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> corrente_max = max(out.u.Data)
+
+corrente_max =
+
+        961.7
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> omega_max = max(out.omega.Data)
+
+omega_max =
+
+        58.09
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> nivel_min_1 = min(out.x1.Data)
+
+nivel_min_1 =
+
+      0.15546
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> nivel_max_2 = max(out.x2.Data)
+
+nivel_max_2 =
+
+       3.6384
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pressao_max_central = max(out.y.Data(trecho_central))
+
+pressao_max_central =
+
+       12.862
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> pressao_faixa_estavel = [min(out.y.Data(trecho_estavel)) max(out.y.Data(trecho_estavel))]
+
+pressao_faixa_estavel =
+
+          3.5           12
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> vazao_ch_max_Lmin = 60000*max(out.qc.Data)
+
+vazao_ch_max_Lmin =
+
+       82.695
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> vazao_t_max_Lmin = 60000*max(out.qt.Data)
+
+vazao_t_max_Lmin =
+
+       83.564
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> volume_ch_L = 1000*out.volume.Data(end)
+
+volume_ch_L =
+
+       5771.5
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> bloqueios = find(diff(libera)<0)+1;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> quantidade_bloqueios = numel(bloqueios)
+
+quantidade_bloqueios =
+
+    11
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> tempo_bloqueado_s = sum(diff(tempo).*(libera(1:end-1)==0))
+
+tempo_bloqueado_s =
+
+       2302.5
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> corrente_bloqueada_max = max(abs(out.u.Data(libera==0)))
+
+corrente_bloqueada_max =
+
+     0
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> omega_ref_bloqueada_max = max(abs(out.omega_ref.Data(libera==0)))
+
+omega_ref_bloqueada_max =
+
+     0
+\end{ComandosMATLAB}
+
 \begin{figure}
 \centering
 \includegraphics[width=0.93\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
-50. Níveis, pressão, vazões, corrente e intervalos de bloqueio da bomba
-pressurizadora ao longo de 24 h.}]{figs/q2c_pulsos.png}
-\caption{Figura 50. Níveis, pressão, vazões, corrente e intervalos de
-bloqueio da bomba pressurizadora ao longo de 24 h.}
+50. Níveis, pressão, vazões, corrente e bloqueios da bomba com limites
+superiores ao longo de 24 h.}]{figs/q2c_pulsos.png}
+\caption{Figura 50. Níveis, pressão, vazões, corrente e bloqueios da
+bomba com limites superiores ao longo de 24 h.}
 \end{figure}
 
 Na Figura 50, os 11 pulsos de bloqueio coincidem com níveis baixos na
-caixa 1. Durante esses intervalos a corrente comandada é zero, e o pico
-ao longo das 24 horas chega a 2.408,2 A.
+caixa 1. Durante os bloqueios, corrente e referência de rotação são
+zero. No ciclo limitado, os máximos foram 961,7 A e 58,096 rad/s,
+exatamente os limites configurados.
 
 A Tabela 6 identifica os ganhos de cada PI para que a malha interna
 possa ser reproduzida antes de fechar a externa.
@@ -3800,23 +3950,21 @@ descarga para reduzir a carga até a referência. Na abertura seguinte, há
 um transitório de pressão e vazão. Em 24 h, a proteção bloqueou a bomba
 11 vezes, por um total de 2.302,5 s. O nível mínimo foi de 0,15546 m.
 Durante os bloqueios, a corrente e a referência de rotação ficaram em
-zero. O pico de corrente no ciclo com proteção chegou a 2.408,2 A.
+zero. O pico de corrente no ciclo limitado foi de 961,7 A.
 
-Esse pico, assim como a rotação máxima de 128,78 rad/s (cerca de 2,7
-vezes a do ponto de operação) e o nível máximo de 3,7022 m na caixa 2
-(carga de cerca de 191 mca, ou 19,6 mca equivalentes no chuveiro), está
-associado à retomada da bomba após os bloqueios. Nesse momento a pressão
-está baixa e o erro é grande, e os dois PIs possuem apenas limite
-inferior. Sem um limite superior, a referência de rotação e a corrente
-crescem até a pressão ultrapassar a referência; com as válvulas
-fechadas, a sobrepressão fica retida na caixa 2. Isso explica a pressão
-próxima de 20 mca entre os pulsos na Figura 50 e a vazão de 103,21 L/min
-na torneira (Tabela 8). Em uma implementação real, os comandos seriam
-limitados pelas capacidades do inversor e da bomba (por exemplo,
-\(\omega_r\le 1{,}2\,\omega^*\) e \(i\le 1{,}2\,i^*\)), com o mesmo
-esquema de anti-windup, e a partida após cada bloqueio seria feita em
-rampa. Esse comportamento é registrado aqui como uma limitação do
-projeto ideal.
+Os dois PIs agora saturam também em 120\% do ponto de operação,
+preservando a realimentação de anti-windup. A referência de rotação
+chegou a 58,096 rad/s, a corrente a 961,7 A e a rotação efetiva a 58,09
+rad/s. O nível máximo da caixa 2 foi 3,6384 m. A limitação reduziu o
+pico de corrente da linha de base de 2.408,2 A para 961,7 A e a vazão
+máxima da torneira de 103,21 para 83,56 L/min. Como o modelo não possui
+caminho de descarga quando as válvulas fecham, ainda há pressão acima da
+referência entre os pulsos. Nos 11 bloqueios, os comandos foram zero; o
+fornecimento ao chuveiro caiu a zero quando a pressão atingiu o limiar
+funcional de 3,5 mca. A limitação reduziu o esforço exigido, mas não
+elimina a insuficiência de reposição de água nem garante pressão
+constante durante todo o consumo. Uma partida em rampa após o bloqueio
+seria uma melhoria adicional a avaliar.
 
 \subsection{d) Comparação de pressão, vazão e volume
 entregue}\label{d-comparauxe7uxe3o-de-pressuxe3o-vazuxe3o-e-volume-entregue}
@@ -3865,13 +4013,13 @@ Pressão máxima de teste no trecho central dos pulsos do chuveiro (mca) &
 \(\text{0,372}\) & \(\text{0,118}\) & \(\text{12,862}\) \\
 Vazão máxima do chuveiro (L/min) & \(0\) & \(0\) & \(\text{82,70}\) \\
 Vazão máxima da torneira (L/min) & \(\text{2,186}\) & \(\text{0,723}\) &
-\(\text{103,21}\) \\
-Volume entregue ao chuveiro (L) & \(0\) & \(0\) & \(\text{5783,5}\) \\
+\(\text{83,56}\) \\
+Volume entregue ao chuveiro (L) & \(0\) & \(0\) & \(\text{5771,5}\) \\
 Nível mínimo da caixa 1 com proteção (m) & --- & --- &
 \(\text{0,15546}\) \\
 Acionamentos da proteção & --- & --- & \(11\) \\
 Tempo total bloqueado (s) & --- & --- & \(\text{2302,5}\) \\
-Corrente máxima do pressurizador (A) & --- & --- & \(\text{2408,2}\) \\
+Corrente máxima do pressurizador (A) & --- & --- & \(\text{961,7}\) \\
 \end{longtable}
 
 A faixa central exclui o primeiro e o último segundo de cada pulso. Com
@@ -3888,35 +4036,11 @@ abaixo do limiar funcional.
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
->> a = saida_aberta; b = saida_fechada; c = saida_pressurizada;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> tA = a.y.Time; tB = b.y.Time; tC = c.y.Time;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> teste_a = mod(tA,7200)>3601 & mod(tA,7200)<4199;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> teste_b = mod(tB,7200)>3601 & mod(tB,7200)<4199;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> teste_c = mod(tC,7200)>3601 & mod(tC,7200)<4199;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> estavel_c = mod(tC,7200)>3900 & mod(tC,7200)<4199;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
 >> p_ch_max = [max(a.p_ch_teste.Data(teste_a)) max(b.p_ch_teste.Data(teste_b)) max(c.y.Data(teste_c))]
 
 p_ch_max =
 
-      0.37185      0.11801       12.862
+      0.37185       0.1181       12.862
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
@@ -3948,7 +4072,7 @@ q_ch_pico =
 
 q_t_pico =
 
-       2.1861      0.72294       103.21
+       2.1861      0.72294       83.564
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
@@ -3956,7 +4080,7 @@ q_t_pico =
 
 vol_ch_L =
 
-            0            0       5783.5
+            0            0       5771.5
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
@@ -4112,7 +4236,7 @@ A pressurização resolveu o problema de carga no ensaio local, que
 atingiu 12 mca em regime. No ciclo diário, porém, a demanda de 66,67
 L/min em regime excedeu os 43 L/min do poço. Para preservar a entrada da
 bomba, o controle interrompeu seu funcionamento 11 vezes. O nível mínimo
-ficou em 0,15546 m e o chuveiro recebeu 5.783,5 L no dia. As 78 conexões
+ficou em 0,15546 m e o chuveiro recebeu 5.771,5 L no dia. As 78 conexões
 em 25,55 m ajudam a explicar por que a referência exige 640,54 mca na
 bomba. Antes de dimensionar um acionamento para esse esforço, caberia
 comparar o efeito de aumentar a bitola, reduzir o número de conexões e
@@ -4384,7 +4508,7 @@ fornece o par desejado.
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
->> ylabel('Parte imaginaria (s^{-1})')
+>> ylabel('Parte imaginária (s^{-1})')
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
@@ -4739,7 +4863,7 @@ erro abaixo de 4\%.
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
->> title('Q3a - LGR com dois estagios de avanco')
+>> title('Q3a - LGR com dois estágios de avanço')
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
@@ -4747,7 +4871,7 @@ erro abaixo de 4\%.
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
->> ylabel('Parte imaginaria (s^{-1})')
+>> ylabel('Parte imaginária (s^{-1})')
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
@@ -5277,6 +5401,27 @@ medidos.}]{figs/q3b_estados_reais_scope_u.png}
 
 Na Figura 64, a ação de controle responde de imediato à condição inicial
 conhecida. O maior módulo do comando nesse ramo é de 0,19012 unidade.
+
+As Figuras 63a e 64a são capturas diretas dos Scopes do ramo com estados
+medidos. Elas complementam os gráficos de reserva das Figuras 63 e 64.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+63a. Scope real da referência e saída do ramo com estados
+medidos.}]{figs/q3b_medido_scope_real_ry.png}
+\caption{Figura 63a. Scope real da referência e saída do ramo com
+estados medidos.}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=.77\textheight,keepaspectratio,alt={Figura
+64a. Scope real do esforço de controle do ramo com estados
+medidos.}]{figs/q3b_medido_scope_real_u.png}
+\caption{Figura 64a. Scope real do esforço de controle do ramo com
+estados medidos.}
+\end{figure}
 
 \begin{figure}
 \centering
@@ -5984,7 +6129,7 @@ do limite de 4 s.
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
->> ylabel('Parte imaginaria (s^{-1})')
+>> ylabel('Parte imaginária (s^{-1})')
 \end{ComandosMATLAB}
 
 \begin{ComandosMATLAB}
@@ -6546,7 +6691,7 @@ no ensaio local e nível mínimo de 0,15546 m no ensaio diário & \MarcaAtendido
 Regulação local e proteção atendidas; sobrepressão na retomada após os
 bloqueios (ver Q2c) \\
 Q2d · Avaliar o atendimento durante o consumo & Gravidade forneceu 0 L
-ao chuveiro. Com pressão, foram 5.783,5 L e houve interrupções & \MarcaAtendido{}
+ao chuveiro. Com pressão, foram 5.771,5 L e houve interrupções & \MarcaAtendido{}
 Comparação realizada. O fornecimento a 12 mca foi interrompido nos
 bloqueios \\
 Q3a · ζ = 0,5 e erro de até 4\% & ζ = 0,5 e erro de 0,868\% & \MarcaAtendido{}
@@ -6998,15 +7143,15 @@ pressurizadora}\label{questuxe3o-2-proteuxe7uxe3o-da-bomba-pressurizadora}
 \begin{figure}
 \centering
 \includegraphics[width=16.2cm,height=.77\textheight,keepaspectratio,alt={Figura
-83. Nível mínimo, número de bloqueios e volume entregue ao chuveiro em
-24 h.}]{figs/q2_command_window.png}
-\caption{Figura 83. Nível mínimo, número de bloqueios e volume entregue
-ao chuveiro em 24 h.}
+83. Ensaio final com limites superiores: nível mínimo, bloqueios e
+volume em 24 h.}]{figs/q2_command_window.png}
+\caption{Figura 83. Ensaio final com limites superiores: nível mínimo,
+bloqueios e volume em 24 h.}
 \end{figure}
 
-Na Figura 83, o nível mínimo de 0,15546 m confirma a proteção da entrada
-da bomba. Os 11 bloqueios limitaram o volume entregue a 5.783,5 L no
-ensaio diário.
+Na Figura 83, a captura final confirma 11 bloqueios, nível mínimo de
+0,15546 m e 5.771,5 L entregues ao chuveiro no ciclo limitado, conforme
+o log F1 e a Tabela 8.
 
 \clearpage
 

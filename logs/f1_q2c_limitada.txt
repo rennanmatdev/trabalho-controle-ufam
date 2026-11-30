@@ -1,0 +1,98 @@
+>> format short g
+>> lim_omega = 1.2*ws
+
+lim_omega =
+
+       58.096
+
+>> lim_i = 1.2*is
+
+lim_i =
+
+        961.7
+
+>> omega_ref_max = max(out.omega_ref.Data)
+
+omega_ref_max =
+
+       58.096
+
+>> corrente_max = max(out.u.Data)
+
+corrente_max =
+
+        961.7
+
+>> omega_max = max(out.omega.Data)
+
+omega_max =
+
+        58.09
+
+>> nivel_min_1 = min(out.x1.Data)
+
+nivel_min_1 =
+
+      0.15546
+
+>> nivel_max_2 = max(out.x2.Data)
+
+nivel_max_2 =
+
+       3.6384
+
+>> pressao_max_central = max(out.y.Data(trecho_central))
+
+pressao_max_central =
+
+       12.862
+
+>> pressao_faixa_estavel = [min(out.y.Data(trecho_estavel)) max(out.y.Data(trecho_estavel))]
+
+pressao_faixa_estavel =
+
+          3.5           12
+
+>> vazao_ch_max_Lmin = 60000*max(out.qc.Data)
+
+vazao_ch_max_Lmin =
+
+       82.695
+
+>> vazao_t_max_Lmin = 60000*max(out.qt.Data)
+
+vazao_t_max_Lmin =
+
+       83.564
+
+>> volume_ch_L = 1000*out.volume.Data(end)
+
+volume_ch_L =
+
+       5771.5
+
+>> bloqueios = find(diff(libera)<0)+1;
+>> quantidade_bloqueios = numel(bloqueios)
+
+quantidade_bloqueios =
+
+    11
+
+>> tempo_bloqueado_s = sum(diff(tempo).*(libera(1:end-1)==0))
+
+tempo_bloqueado_s =
+
+       2302.5
+
+>> corrente_bloqueada_max = max(abs(out.u.Data(libera==0)))
+
+corrente_bloqueada_max =
+
+     0
+
+>> omega_ref_bloqueada_max = max(abs(out.omega_ref.Data(libera==0)))
+
+omega_ref_bloqueada_max =
+
+     0
+

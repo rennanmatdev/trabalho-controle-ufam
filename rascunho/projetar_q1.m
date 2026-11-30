@@ -119,8 +119,8 @@ plot(sem.y.Time,sem.y.Data,'LineWidth',1.7);
 plot(sem_kc.y.Time,sem_kc.y.Data,'LineWidth',1.7);
 yline(100,'k--'); grid on;
 xlabel('Tempo (s)'); ylabel('Velocidade (rad/s)');
-legend('K_c e pre-filtro','K_c sem pre-filtro','Pre-filtro com K_c = 0','Referencia','Location','southeast');
-title('Q1 - Efeito da realimentacao de corrente e do pre-filtro');
+legend('K_c e pré-filtro','K_c sem pré-filtro','Pré-filtro com K_c = 0','Referência','Location','southeast');
+title('Q1 — Efeito da realimentação de corrente e do pré-filtro');
 salvar_fig('figs/q1_comparacao.png',fig); close(fig);
 abrir_log('q1d');
 cw('sim_com = stepinfo(com.y.Data,com.y.Time,100,''SettlingTimeThreshold'',0.02)', ...

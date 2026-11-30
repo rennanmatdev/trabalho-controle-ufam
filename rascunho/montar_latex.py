@@ -42,6 +42,12 @@ PREAMBULO = r"""
 \lstnewenvironment{ComandosMATLAB}{
   \lstset{basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,
     breaklines=true,breakatwhitespace=false,showstringspaces=false,
+    literate={á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
+             {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1
+             {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1
+             {ú}{{\'u}}1 {ç}{{\c c}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1
+             {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ç}{{\c C}}1,
     aboveskip=3pt,belowskip=3pt}}
 {}
 \graphicspath{{./}{../}}

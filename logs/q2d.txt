@@ -1,15 +1,9 @@
 >> format short g
->> a = saida_aberta; b = saida_fechada; c = saida_pressurizada;
->> tA = a.y.Time; tB = b.y.Time; tC = c.y.Time;
->> teste_a = mod(tA,7200)>3601 & mod(tA,7200)<4199;
->> teste_b = mod(tB,7200)>3601 & mod(tB,7200)<4199;
->> teste_c = mod(tC,7200)>3601 & mod(tC,7200)<4199;
->> estavel_c = mod(tC,7200)>3900 & mod(tC,7200)<4199;
 >> p_ch_max = [max(a.p_ch_teste.Data(teste_a)) max(b.p_ch_teste.Data(teste_b)) max(c.y.Data(teste_c))]
 
 p_ch_max =
 
-      0.37185      0.11801       12.862
+      0.37185       0.1181       12.862
 
 >> p_ch_min_c = min(c.y.Data(teste_c))
 
@@ -33,13 +27,13 @@ q_ch_pico =
 
 q_t_pico =
 
-       2.1861      0.72294       103.21
+       2.1861      0.72294       83.564
 
 >> vol_ch_L = 1000*[trapz(tA,a.qc.Data) trapz(tB,b.qc.Data) c.volume.Data(end)]
 
 vol_ch_L =
 
-            0            0       5783.5
+            0            0       5771.5
 
 >> q_ch_faixa_regime = 60000*[min(c.qc.Data(estavel_c)) max(c.qc.Data(estavel_c))]
 

@@ -72,3 +72,4 @@
 - [x] Item 3 — comparações com constantes digitadas removidas do corpo.
 - [x] Item 4 — verificações numéricas reunidas em apêndice.
 - [x] Item 5 — cinco LGRs refeitos com `rlocus`, `hold on` e registros `cw` antes das figuras.
+- [x] Item 6 — F1: PIs da Q2c limitados a 58,096 rad/s e 961,7 A, simulação de 24 h e comparação Q2d atualizadas; F10: dois Scopes reais do ramo medido da Q3b; F13: acentos dos gráficos e unidade de $10^{-3}$ grau na Q4d. PDF LaTeX recompilado e páginas alteradas conferidas.

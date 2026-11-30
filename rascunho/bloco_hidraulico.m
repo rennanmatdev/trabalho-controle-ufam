@@ -73,6 +73,9 @@ case 'pi'
     cte('Equilibrio',ganhos(3));
     ux=soma('Comando livre','+++',{'Equilibrio',gain('Proporcional',ganhos(1),e),'z'});
     u=positivo('Limite de atuacao',ux);
+    if numel(ganhos)>=4
+        set_param([sub '/Limite de atuacao'],'UpperLimit',num2str(ganhos(4),17));
+    end
     rec=gain('Realimentacao antiwindup',ganhos(2)/ganhos(1),soma('Residuo','+-',{u,ux}));
     dz=soma('Acao integral','++',{gain('Integral',ganhos(2),e),rec});
     saidas({'u','dz'},{u,dz});
