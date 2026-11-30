@@ -27,6 +27,7 @@ CAPA = {
 }
 PREAMBULO = r"""
 \usepackage{float}
+\AtBeginDocument{\renewcommand{\tablename}{Tabela}}
 \usepackage{caption}
 \usepackage{listings}
 \usepackage{colortbl}

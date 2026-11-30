@@ -896,6 +896,8 @@ Na Figura 9, as colunas seguem a ordem da Tabela 1. A coluna com realimentação
 
 O efeito do pré-filtro pode ser isolado pelas duas primeiras colunas de resultados da Tabela 1, nas quais o ganho de corrente é o mesmo.
 
+A terceira coluna, sem realimentação de corrente, apresenta sobressinal menor (0,49%) e acomodação mais rápida (0,2367 s). Esse resultado não contradiz o projeto. Com $K_c=0$, a planta interna muda: o polo mecânico passa de $-\text{0,638}$ para $-\text{0,799}$ e o ganho estático de $W/I_{qs,r}$ passa de 194,2 para 207,3. Com o mesmo PI, o par dominante vai para $-\text{16,78}\pm j\text{9,98}$, com amortecimento de 0,86, e não de 0,707 como especificado. Além disso, a realimentação de corrente reduz o pico de corrente no motor de 50,57 A para 45,09 A e mantém a dinâmica elétrica bem amortecida ($\zeta_e=\text{0,9}$).
+
 Tabela 1. Desempenho do PMSM no degrau de 100 rad/s.
 
 | Indicador | Especificação | $K_c$ e pré-filtro | $K_c$ sem pré-filtro | Pré-filtro e $K_c=0$ |
@@ -1327,10 +1329,10 @@ A solução por intervalos da Tabela 3 permite verificar o integrador numérico 
 
 Tabela 3. Conferência dos níveis ao fim do primeiro dia.
 
-| Indicador | Referência aproximada | Simulink | Solução por intervalos |
-|---|---:|---:|---:|
-| Nível final da caixa 1 (m) | $\text{1,115}$ | $\text{1,118247}$ | $\text{1,118247}$ |
-| Nível mínimo da caixa 2 (m) | $\text{2,54}$ | $\text{2,551304}$ | $\text{2,551313}$ |
+| Indicador | Simulink | Solução por intervalos |
+|---|---:|---:|
+| Nível final da caixa 1 (m) | $\text{1,118247}$ | $\text{1,118247}$ |
+| Nível mínimo da caixa 2 (m) | $\text{2,551304}$ | $\text{2,551313}$ |
 
 A diferença entre a simulação e a solução por intervalos é inferior a $10^{-5}\ \mathrm m$ nos dois indicadores. A avaliação utiliza esses níveis, calculados com os parâmetros e as equações da rede original. Mesmo com a caixa 2 cheia, o chuveiro aberto só receberia $\text{0,4148}\ \mathrm{mca}$, abaixo dos $\text{3,5}\ \mathrm{mca}$ necessários.
 
@@ -2761,6 +2763,8 @@ Tabela 7. Rastreamento do degrau local de pressão.
 
 Com as saídas fechadas, a bomba reduz a vazão e a pressão fica retida no reservatório. Sem consumo, o sistema modelado não tem um caminho de descarga para reduzir a carga até a referência. Na abertura seguinte, há um transitório de pressão e vazão. Em 24 h, a proteção bloqueou a bomba 11 vezes, por um total de 2.302,5 s. O nível mínimo foi de 0,15546 m. Durante os bloqueios, a corrente e a referência de rotação ficaram em zero. O pico de corrente no ciclo com proteção chegou a 2.408,2 A.
 
+Esse pico, assim como a rotação máxima de 128,78 rad/s (cerca de 2,7 vezes a do ponto de operação) e o nível máximo de 3,7022 m na caixa 2 (carga de cerca de 191 mca, ou 19,6 mca equivalentes no chuveiro), está associado à retomada da bomba após os bloqueios. Nesse momento a pressão está baixa e o erro é grande, e os dois PIs possuem apenas limite inferior. Sem um limite superior, a referência de rotação e a corrente crescem até a pressão ultrapassar a referência; com as válvulas fechadas, a sobrepressão fica retida na caixa 2. Isso explica a pressão próxima de 20 mca entre os pulsos na Figura 50 e a vazão de 103,21 L/min na torneira (Tabela 8). Em uma implementação real, os comandos seriam limitados pelas capacidades do inversor e da bomba (por exemplo, $\omega_r\le 1{,}2\,\omega^*$ e $i\le 1{,}2\,i^*$), com o mesmo esquema de anti-windup, e a partida após cada bloqueio seria feita em rampa. Esse comportamento é registrado aqui como uma limitação do projeto ideal.
+
 ## d) Comparação de pressão, vazão e volume entregue
 
 Comparam-se pressão, vazão e volume entregue sob o mesmo comando de consumo durante 24 h.
@@ -3383,6 +3387,8 @@ $$
 C(s)=K\left(\frac{s+\text{10,75}}{s+\text{168,91}}\right)^2,\qquad 1+K\left(\frac{s+\text{10,75}}{s+\text{168,91}}\right)^2 G(s)=0.
 $$
 O ganho encontrado com `rlocfind` é 429,08. Os demais polos são $-\text{162,71}\pm j\text{139,17}$ e $-\text{5,0668}$. A proximidade do polo real exige avaliar a resposta completa. Com $C(0)G(0)=\text{114,25}$, o erro estacionário é $100/(1+\text{114,25})=\text{0,868}\%$, inferior aos 4% permitidos.
+
+A escolha de $\omega_n=10$ rad/s considera a fase a compensar. Para $\zeta=\text{0,5}$, a fase que falta é de cerca de 155,1° em $\omega_n=4$, 129,6° em 6, 116,7° em 8 e 106,8° em 10 rad/s. Como um estágio de avanço fornece na prática até cerca de 60°, qualquer escolha exige dois estágios, e $\omega_n=10$ reduz o avanço necessário, mantendo cada estágio abaixo de 55°. O zero em $-\text{10,75}$ fica próximo do zero da planta ($-\text{9,29}$) e à esquerda do par desejado: cada zero contribui com 56,4° no ponto $s_d$, o que permite afastar o polo de cada estágio até $-\text{168,91}$. O custo é o esforço inicial elevado, de 429,08 unidades.
 
 ~~~text
 >> format short g
@@ -4049,7 +4055,7 @@ Na Figura 64, a ação de controle responde de imediato à condição inicial co
 
 ![Figura 65. Scope do ramo estimado. A referência está em amarelo e a saída em azul. Tempo em segundos.](figs/q3b_scope_real_ry.png){width=85%}
 
-Na Figura 65, a saída inicialmente se afasta da referência enquanto o observador reconstrói o estado. A resposta retorna à faixa de 2% em 1,6364 s.
+Na Figura 65, a saída cai inicialmente de 0,46436 para cerca de 0,11 antes de subir em direção à referência. A queda também ocorre no ramo medido, até cerca de 0,25 (Figura 67), e decorre da condição inicial da planta. No ramo estimado ela é mais acentuada, porque o controle usa a estimativa enquanto o observador reconstrói o estado. A resposta retorna à faixa de 2% em 1,6364 s.
 
 ![Figura 66. Scope do esforço de controle no ramo estimado, em unidades arbitrárias. Tempo em segundos.](figs/q3b_scope_real_u.png){width=85%}
 
@@ -4411,7 +4417,7 @@ Na Figura 69, os valores quantificam a dinâmica da planta usada na sintonia do 
 
 Projeta-se o PI para atingir 25 rpm na coroa com erro estacionário nulo e acomodação em até 4 s.
 
-A referência de $25\ \mathrm{rpm}$ na coroa equivale a $1000\ \mathrm{rpm}=\text{104,7198}\ \mathrm{rad/s}$ no motor. Em regime, a ponta percorre $\text{0,19635}\ \mathrm{m/s}$ e a inclinação nominal de $\theta(t)$ é $\text{0,06545}\ \mathrm{rad/s}$. Um quarto de volta corresponde a um arco de $\text{4,7124}\ \mathrm{m}$ e leva cerca de 24 s.
+A referência de $25\ \mathrm{rpm}$ na coroa equivale a $1000\ \mathrm{rpm}=\text{104,7198}\ \mathrm{rad/s}$ no motor. Esse valor está abaixo da velocidade nominal de 1540 rpm (38,5 rpm na coroa), e a tensão de regime de 54,1 V corresponde a cerca de 65% dos 83,3 V necessários na velocidade nominal. Em regime, a ponta percorre $\text{0,19635}\ \mathrm{m/s}$ e a inclinação nominal de $\theta(t)$ é $\text{0,06545}\ \mathrm{rad/s}$. Um quarto de volta corresponde a um arco de $\text{4,7124}\ \mathrm{m}$ e leva cerca de 24 s.
 
 $$
 C(s)=K_p\frac{s+10}{s},\qquad
@@ -4877,7 +4883,7 @@ Tabela 13. Atendimento das especificações nas quatro questões.
 | Q1 · Reduzir o sobressinal com pré-filtro | 23,40% sem filtro e 4,31% com filtro no degrau de 100 rad/s | ✔ Atendido |
 | Q2a/b · Comutar a boia a 90% e 25%, com o mesmo consumo nas duas redes | Desligamento próximo de 978 s e religação após 7,442 e 25,969 dias | ✔ Atendido |
 | Q2a/b · Aplicar o limiar de funcionamento do chuveiro de 3,5 mca | Chuveiro fechado nas duas redes por gravidade | ✔ Regra atendida |
-| Q2c · Regular a pressão a 12 mca e proteger a entrada da bomba | 12 mca no ensaio local e nível mínimo de 0,15546 m no ensaio diário | ✔ Regulação local e proteção atendidas |
+| Q2c · Regular a pressão a 12 mca e proteger a entrada da bomba | 12 mca no ensaio local e nível mínimo de 0,15546 m no ensaio diário | ✔ Regulação local e proteção atendidas; sobrepressão na retomada após os bloqueios (ver Q2c) |
 | Q2d · Avaliar o atendimento durante o consumo | Gravidade forneceu 0 L ao chuveiro. Com pressão, foram 5.783,5 L e houve interrupções | ✔ Comparação realizada. O fornecimento a 12 mca foi interrompido nos bloqueios |
 | Q3a · ζ = 0,5 e erro de até 4% | ζ = 0,5 e erro de 0,868% | ✔ Atendido |
 | Q3b · ζ = 0,707, erro estacionário nulo e observador 2 a 5 vezes mais rápido | ζ = 0,707, erro analítico zero e taxas de convergência 3,06 a 4,01 vezes maiores | ✔ Atendido |
