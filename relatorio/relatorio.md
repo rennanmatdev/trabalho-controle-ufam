@@ -1262,93 +1262,7 @@ Tabela 3. Conferência dos níveis ao fim do primeiro dia.
 
 A diferença entre a simulação e a solução por intervalos é inferior a $10^{-5}\ \mathrm m$ nos dois indicadores. A avaliação utiliza esses níveis, calculados com os parâmetros e as equações da rede original. Mesmo com a caixa 2 cheia, o chuveiro aberto só receberia $\text{0,4148}\ \mathrm{mca}$, abaixo dos $\text{3,5}\ \mathrm{mca}$ necessários.
 
-~~~text
->> format long g
-~~~
-
-~~~text
->> lambda = 1/(A1*R1h)
-
-lambda =
-
-      3.27452255957742e-06
-~~~
-
-~~~text
->> x1i = 0.2*H1;
-~~~
-
-~~~text
->> hzero = H2-h1;
-~~~
-
-~~~text
->> h_eq = hzero+R1h*Qb;
-~~~
-
-~~~text
->> t_desliga = -log((h_eq-0.9*H1)/(h_eq-x1i))/lambda
-
-t_desliga =
-
-          978.490750028026
-~~~
-
-~~~text
->> t_liga_seguinte = t_desliga-log((0.25*H1-hzero)/(0.9*H1-hzero))/lambda
-
-t_liga_seguinte =
-
-          642981.649263412
-~~~
-
-~~~text
->> t0 = 0:7200:79200;
-~~~
-
-~~~text
->> bordas = sort([t0 t0+600 t_desliga 86400]);
-~~~
-
-~~~text
->> estado = [x1i;H2;1];
-~~~
-
-~~~text
->> extremos = estado;
-~~~
-
-~~~text
->> M = @(ub,ut) [-1/(A1*R1h) 0 (Qb*ub+hzero/R1h)/A1; 1/(A2*R1h) -ut/(A2*(R2h+Rt)) -hzero/(A2*R1h); 0 0 0];
-~~~
-
-~~~text
->> for i = 1:numel(bordas)-1, tmid=mean(bordas(i:i+1)); estado=expm(M(tmid<t_desliga,mod(tmid,7200)<600)*diff(bordas(i:i+1)))*estado; extremos(:,end+1)=estado; end
-~~~
-
-~~~text
->> x1_final_exato = estado(1)
-
-x1_final_exato =
-
-          1.11824729156581
-~~~
-
-~~~text
->> x2_min_exato = min(extremos(2,:))
-
-x2_min_exato =
-
-          2.55131331616487
-~~~
-
-~~~text
->> x1_min_exato = min(extremos(1,:))
-
-x1_min_exato =
-
-         0.310915917031876
-~~~
+A solução por intervalos e seus comandos completos estão no Apêndice B, em Verificações numéricas.
 
 ## b) Efeito da compressão do ar na caixa hermética
 
@@ -1658,105 +1572,7 @@ Na Figura 29, o corte na vazão coincide com a chegada da caixa 1 ao limiar supe
 
 Na Figura 30, a inclinação do nível da caixa 1 diminui à medida que cai a carga disponível para drenar o reservatório. A passagem por 25% no dia 7,442 aciona o poço e inicia novo enchimento.
 
-~~~text
->> format long g
-~~~
-
-~~~text
->> limiares = [0.25 0.90]*H1
-
-limiares =
-
-         0.388644896289845          1.39912162664344
-~~~
-
-~~~text
->> mdl = 'q2b_fechada';
-~~~
-
-~~~text
->> zoom = sim(mdl,'StopTime','2000');
-~~~
-
-~~~text
->> t_zoom = zoom.u.Time;
-~~~
-
-~~~text
->> boia_zoom = zoom.u.Data>0;
-~~~
-
-~~~text
->> desliga_zoom_s = t_zoom(find(diff(boia_zoom)<0,1)+1)
-
-desliga_zoom_s =
-
-          978.370124167912
-~~~
-
-~~~text
->> estado = [zoom.y.Data(end);zoom.x2.Data(end)]; t_atual=t_zoom(end);
-~~~
-
-~~~text
->> retencao = @(v) max(0,h1+v(1)-H2-Pg(v(2)))/R1h;
-~~~
-
-~~~text
->> balanco = @(v,ut) [-retencao(v)/A1; (retencao(v)-ut*Pn(v(2)+Pg(v(2)),ut,0)/Rt)/A2];
-~~~
-
-~~~text
->> opcoes = odeset('RelTol',1e-8,'AbsTol',1e-10);
-~~~
-
-~~~text
->> while estado(1)>limiares(1) && t_atual<365*86400, inicio=7200*floor(t_atual/7200); ut=mod(t_atual,7200)<600; fim=inicio+600*ut+7200*(1-ut); sol=ode45(@(t,x) balanco(x,ut),[t_atual fim],estado,opcoes); estado=sol.y(:,end); if estado(1)<=limiares(1), t_atual=fzero(@(t) deval(sol,t,1)-limiares(1),[t_atual fim]); estado=deval(sol,t_atual); else, t_atual=fim; end; end
-~~~
-
-~~~text
->> estimativa_religa_s = t_atual
-
-estimativa_religa_s =
-
-          2243756.21320236
-~~~
-
-~~~text
->> estimativa_religa_dias = t_atual/86400
-
-estimativa_religa_dias =
-
-           25.969400615768
-~~~
-
-~~~text
->> nivel_estimado_religa = estado(1)
-
-nivel_estimado_religa =
-
-         0.388644896289845
-~~~
-
-~~~text
->> segunda = sim(mdl,'StopTime','2288632');
-~~~
-
-~~~text
->> t_segunda = segunda.u.Time;
-~~~
-
-~~~text
->> boia_segunda = segunda.u.Data>0;
-~~~
-
-~~~text
->> t_religa_fechada_s = t_segunda(find(diff(boia_segunda)>0,1)+1)
-
-t_religa_fechada_s =
-
-           2243737.9529958
-~~~
+Os comandos de previsão da religação da caixa hermética estão no Apêndice B. O resultado calculado foi 25,969 dias.
 
 ![Figura 31. Command Window do MATLAB. Previsão e simulação da religação com caixa hermética.](figs/cw_etapa_q2b_boia.png){width=88%}
 
@@ -2810,193 +2626,7 @@ A vazão de $\text{66,67}\ \mathrm{L/min}$ excede os 43 L/min da bomba de poço.
 
 Antes da inclusão da proteção por nível, foram comparados os modelos com as mesmas entradas. Nas configurações por gravidade foram comparados os dois níveis, a vazão entre caixas e a pressão no nó em 86.401 instantes espaçados de 1 s. A maior diferença numérica foi de $\text{2,39}\times10^{-7}$ m na caixa 2 aberta. No degrau pressurizado, o tempo de acomodação foi de 22,365 s nas duas realizações. Os volumes calculados por trapézios nos passos internos do solver dependiam dos instantes registrados nas bordas dos pulsos. A integração contínua da vazão nos dois modelos, com a mesma grade de leitura, produziu 7.964,6432 L e 7.964,6430 L em 24 h. O balanço de volume da simulação usa a saída desse integrador.
 
-~~~text
->> rmpath('simulink');
-~~~
-
-~~~text
->> antigo_dir = fullfile('simulink','comparacao','antes'); novo_dir = fullfile('simulink','comparacao','depois');
-~~~
-
-~~~text
->> format long g
-~~~
-
-~~~text
->> casos = {'q2a_boia','q2b_fechada'};
-~~~
-
-~~~text
->> for k=1:2, mdl=casos{k}; nomes={fullfile(antigo_dir,[mdl '.slx']),fullfile('simulink',[mdl '.slx'])}; resultados=cell(1,2); for i=1:2, if bdIsLoaded(mdl), close_system(mdl,0); end; load_system(nomes{i}); in=Simulink.SimulationInput(mdl); registros=find_system(mdl,'SearchDepth',1,'BlockType','ToWorkspace'); for j=1:numel(registros), in=in.setBlockParameter(registros{j},'SampleTime','1'); end; resultados{i}=sim(in); end; antigo_out=resultados{1}; novo_out=resultados{2}; erros{k}=[max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]; assert(isequal(antigo_out.y.Time,novo_out.y.Time) && all(erros{k}<1e-6)); end
-~~~
-
-~~~text
->> erro_caixas_abertas = erros{1}
-
-erro_caixas_abertas =
-
-      1.66941183099567e-09      2.38843639976949e-07      3.51640264690113e-15      1.93876709797536e-07
-~~~
-
-~~~text
->> erro_caixa_hermetica = erros{2}
-
-erro_caixa_hermetica =
-
-      8.53005222012371e-10       9.8672142123668e-09      7.28512851020708e-14      4.40585202765575e-08
-~~~
-
-~~~text
->> amostras = numel(novo_out.y.Time)
-
-amostras =
-
-       86401
-~~~
-
-~~~text
->> if bdIsLoaded('q2c_bomba'), close_system('q2c_bomba',0); end;
-~~~
-
-~~~text
->> mdl = 'q2c_bomba';
-~~~
-
-~~~text
->> load_system(fullfile(antigo_dir,[mdl '.slx']));
-~~~
-
-~~~text
->> in = Simulink.SimulationInput(mdl);
-~~~
-
-~~~text
->> in = in.setModelParameter('StopTime','150','MaxStep','0.15');
-~~~
-
-~~~text
->> in = in.setBlockParameter([mdl '/Comando torneira'],'Amplitude','0');
-~~~
-
-~~~text
->> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PhaseDelay','0');
-~~~
-
-~~~text
->> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PulseWidth','99');
-~~~
-
-~~~text
->> in = in.setBlockParameter([mdl '/Referencia'],'Before','11.5');
-~~~
-
-~~~text
->> ql = 11.5/Rc;
-~~~
-
-~~~text
->> x2l = fzero(@(x) x+Pg(x)-11.5*(1+R2h/Rc),[0 0.99*H2]);
-~~~
-
-~~~text
->> hl = Pg(x2l)-(h1+x1s-H2)+R1h*ql;
-~~~
-
-~~~text
->> wl = sqrt((hl+a2*ql^2)/a0);
-~~~
-
-~~~text
->> il = (rho*g*hl*ql/(eta*wl)+Bb*wl)/Kt;
-~~~
-
-~~~text
->> sub = [mdl '/Planta hidropneumatica'];
-~~~
-
-~~~text
->> in = in.setBlockParameter([sub '/Nivel caixa 2'],'InitialCondition',num2str(x2l,17));
-~~~
-
-~~~text
->> in = in.setBlockParameter([sub '/Vazao no cano 1'],'InitialCondition',num2str(ql,17));
-~~~
-
-~~~text
->> in = in.setBlockParameter([sub '/Rotacao da bomba'],'InitialCondition',num2str(wl,17));
-~~~
-
-~~~text
->> in = in.setBlockParameter([mdl '/PI de pressao/Integral'],'InitialCondition',num2str(wl-ws,17));
-~~~
-
-~~~text
->> in = in.setBlockParameter([mdl '/PI de velocidade/Integral'],'InitialCondition',num2str(il-is,17));
-~~~
-
-~~~text
->> antigo_local = sim(in);
-~~~
-
-~~~text
->> close_system(mdl,0);
-~~~
-
-~~~text
->> load_system(fullfile(novo_dir,[mdl '.slx']));
-~~~
-
-~~~text
->> novo_local = sim(in);
-~~~
-
-~~~text
->> degrau_antigo = stepinfo(antigo_local.y.Data-11.5,antigo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
-
-degrau_antigo = 
-
-  struct with fields:
-
-         RiseTime: 5.8171714042572
-    TransientTime: 22.3651432430686
-     SettlingTime: 22.3651432430686
-      SettlingMin: 0.452532592483962
-      SettlingMax: 0.529029305805157
-        Overshoot: 5.80586116103134
-       Undershoot: 3.5527136788005e-13
-             Peak: 0.529029305805157
-         PeakTime: 13.2181808434752
-~~~
-
-~~~text
->> degrau_novo = stepinfo(novo_local.y.Data-11.5,novo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
-
-degrau_novo = 
-
-  struct with fields:
-
-         RiseTime: 5.81717140437816
-    TransientTime: 22.3651432428201
-     SettlingTime: 22.3651432428201
-      SettlingMin: 0.452532591974357
-      SettlingMax: 0.529029305804034
-        Overshoot: 5.80586116080681
-       Undershoot: 3.5527136788005e-13
-             Peak: 0.529029305804034
-         PeakTime: 13.2181808189814
-~~~
-
-~~~text
->> dif_picos_A = max(novo_local.u.Data)-max(antigo_local.u.Data)
-
-dif_picos_A =
-
-     -2.02362571144477e-11
-~~~
-
-~~~text
->> close_system(mdl,0);
-~~~
+Os comandos de comparação das realizações em blocos estão no Apêndice B; os resultados numéricos permanecem resumidos acima.
 
 ~~~text
 >> format long g
@@ -4766,6 +4396,401 @@ Tabela 13. Atendimento das especificações nas quatro questões.
 | Q3b · ζ = 0,707, erro estacionário nulo e observador 2 a 5 vezes mais rápido | ζ = 0,707, erro analítico zero e taxas de convergência 3,06 a 4,01 vezes maiores | ✔ Atendido |
 | Q4b · Coroa a 25 rpm, erro estacionário nulo e acomodação em até 4 s | 25 rpm, erro analítico zero e acomodação em 0,8572 s | ✔ Atendido |
 | Q4c/d · Completar o ciclo e ajustar os fins de curso | Posições finais de 90° e 0° na precisão exibida, com antecipação de 0,04065° | ✔ Atendido no modelo nominal |
+
+
+\clearpage
+
+# Apêndice B — Verificações numéricas
+
+As transcrições a seguir documentam verificações independentes e comparações de implementação. Os resultados essenciais foram descritos no corpo da Questão 2.
+
+## Solução por intervalos do balanço das caixas abertas
+
+A propagação entre transições por exponencial de matriz produz $x_1(24\,\mathrm h)=\text{1,118247}\,\mathrm m$ e mínimo de $x_2=\text{2,551313}\,\mathrm m$.
+
+~~~text
+>> format long g
+~~~
+
+~~~text
+>> lambda = 1/(A1*R1h)
+
+lambda =
+
+      3.27452255957742e-06
+~~~
+
+~~~text
+>> x1i = 0.2*H1;
+~~~
+
+~~~text
+>> hzero = H2-h1;
+~~~
+
+~~~text
+>> h_eq = hzero+R1h*Qb;
+~~~
+
+~~~text
+>> t_desliga = -log((h_eq-0.9*H1)/(h_eq-x1i))/lambda
+
+t_desliga =
+
+          978.490750028026
+~~~
+
+~~~text
+>> t_liga_seguinte = t_desliga-log((0.25*H1-hzero)/(0.9*H1-hzero))/lambda
+
+t_liga_seguinte =
+
+          642981.649263412
+~~~
+
+~~~text
+>> t0 = 0:7200:79200;
+~~~
+
+~~~text
+>> bordas = sort([t0 t0+600 t_desliga 86400]);
+~~~
+
+~~~text
+>> estado = [x1i;H2;1];
+~~~
+
+~~~text
+>> extremos = estado;
+~~~
+
+~~~text
+>> M = @(ub,ut) [-1/(A1*R1h) 0 (Qb*ub+hzero/R1h)/A1; 1/(A2*R1h) -ut/(A2*(R2h+Rt)) -hzero/(A2*R1h); 0 0 0];
+~~~
+
+~~~text
+>> for i = 1:numel(bordas)-1, tmid=mean(bordas(i:i+1)); estado=expm(M(tmid<t_desliga,mod(tmid,7200)<600)*diff(bordas(i:i+1)))*estado; extremos(:,end+1)=estado; end
+~~~
+
+~~~text
+>> x1_final_exato = estado(1)
+
+x1_final_exato =
+
+          1.11824729156581
+~~~
+
+~~~text
+>> x2_min_exato = min(extremos(2,:))
+
+x2_min_exato =
+
+          2.55131331616487
+~~~
+
+~~~text
+>> x1_min_exato = min(extremos(1,:))
+
+x1_min_exato =
+
+         0.310915917031876
+~~~
+
+## Previsão da religação da caixa hermética
+
+A previsão numérica após o desligamento da boia dá religação em aproximadamente 25,969 dias.
+
+~~~text
+>> format long g
+~~~
+
+~~~text
+>> limiares = [0.25 0.90]*H1
+
+limiares =
+
+         0.388644896289845          1.39912162664344
+~~~
+
+~~~text
+>> mdl = 'q2b_fechada';
+~~~
+
+~~~text
+>> zoom = sim(mdl,'StopTime','2000');
+~~~
+
+~~~text
+>> t_zoom = zoom.u.Time;
+~~~
+
+~~~text
+>> boia_zoom = zoom.u.Data>0;
+~~~
+
+~~~text
+>> desliga_zoom_s = t_zoom(find(diff(boia_zoom)<0,1)+1)
+
+desliga_zoom_s =
+
+          978.370124167912
+~~~
+
+~~~text
+>> estado = [zoom.y.Data(end);zoom.x2.Data(end)]; t_atual=t_zoom(end);
+~~~
+
+~~~text
+>> retencao = @(v) max(0,h1+v(1)-H2-Pg(v(2)))/R1h;
+~~~
+
+~~~text
+>> balanco = @(v,ut) [-retencao(v)/A1; (retencao(v)-ut*Pn(v(2)+Pg(v(2)),ut,0)/Rt)/A2];
+~~~
+
+~~~text
+>> opcoes = odeset('RelTol',1e-8,'AbsTol',1e-10);
+~~~
+
+~~~text
+>> while estado(1)>limiares(1) && t_atual<365*86400, inicio=7200*floor(t_atual/7200); ut=mod(t_atual,7200)<600; fim=inicio+600*ut+7200*(1-ut); sol=ode45(@(t,x) balanco(x,ut),[t_atual fim],estado,opcoes); estado=sol.y(:,end); if estado(1)<=limiares(1), t_atual=fzero(@(t) deval(sol,t,1)-limiares(1),[t_atual fim]); estado=deval(sol,t_atual); else, t_atual=fim; end; end
+~~~
+
+~~~text
+>> estimativa_religa_s = t_atual
+
+estimativa_religa_s =
+
+          2243756.21320236
+~~~
+
+~~~text
+>> estimativa_religa_dias = t_atual/86400
+
+estimativa_religa_dias =
+
+           25.969400615768
+~~~
+
+~~~text
+>> nivel_estimado_religa = estado(1)
+
+nivel_estimado_religa =
+
+         0.388644896289845
+~~~
+
+~~~text
+>> segunda = sim(mdl,'StopTime','2288632');
+~~~
+
+~~~text
+>> t_segunda = segunda.u.Time;
+~~~
+
+~~~text
+>> boia_segunda = segunda.u.Data>0;
+~~~
+
+~~~text
+>> t_religa_fechada_s = t_segunda(find(diff(boia_segunda)>0,1)+1)
+
+t_religa_fechada_s =
+
+           2243737.9529958
+~~~
+
+## Comparação das realizações em blocos
+
+As diferenças máximas e os volumes integrados estão resumidos no item Q2c do corpo do relatório.
+
+~~~text
+>> rmpath('simulink');
+~~~
+
+~~~text
+>> antigo_dir = fullfile('simulink','comparacao','antes'); novo_dir = fullfile('simulink','comparacao','depois');
+~~~
+
+~~~text
+>> format long g
+~~~
+
+~~~text
+>> casos = {'q2a_boia','q2b_fechada'};
+~~~
+
+~~~text
+>> for k=1:2, mdl=casos{k}; nomes={fullfile(antigo_dir,[mdl '.slx']),fullfile('simulink',[mdl '.slx'])}; resultados=cell(1,2); for i=1:2, if bdIsLoaded(mdl), close_system(mdl,0); end; load_system(nomes{i}); in=Simulink.SimulationInput(mdl); registros=find_system(mdl,'SearchDepth',1,'BlockType','ToWorkspace'); for j=1:numel(registros), in=in.setBlockParameter(registros{j},'SampleTime','1'); end; resultados{i}=sim(in); end; antigo_out=resultados{1}; novo_out=resultados{2}; erros{k}=[max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]; assert(isequal(antigo_out.y.Time,novo_out.y.Time) && all(erros{k}<1e-6)); end
+~~~
+
+~~~text
+>> erro_caixas_abertas = erros{1}
+
+erro_caixas_abertas =
+
+      1.66941183099567e-09      2.38843639976949e-07      3.51640264690113e-15      1.93876709797536e-07
+~~~
+
+~~~text
+>> erro_caixa_hermetica = erros{2}
+
+erro_caixa_hermetica =
+
+      8.53005222012371e-10       9.8672142123668e-09      7.28512851020708e-14      4.40585202765575e-08
+~~~
+
+~~~text
+>> amostras = numel(novo_out.y.Time)
+
+amostras =
+
+       86401
+~~~
+
+~~~text
+>> if bdIsLoaded('q2c_bomba'), close_system('q2c_bomba',0); end;
+~~~
+
+~~~text
+>> mdl = 'q2c_bomba';
+~~~
+
+~~~text
+>> load_system(fullfile(antigo_dir,[mdl '.slx']));
+~~~
+
+~~~text
+>> in = Simulink.SimulationInput(mdl);
+~~~
+
+~~~text
+>> in = in.setModelParameter('StopTime','150','MaxStep','0.15');
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Comando torneira'],'Amplitude','0');
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PhaseDelay','0');
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PulseWidth','99');
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/Referencia'],'Before','11.5');
+~~~
+
+~~~text
+>> ql = 11.5/Rc;
+~~~
+
+~~~text
+>> x2l = fzero(@(x) x+Pg(x)-11.5*(1+R2h/Rc),[0 0.99*H2]);
+~~~
+
+~~~text
+>> hl = Pg(x2l)-(h1+x1s-H2)+R1h*ql;
+~~~
+
+~~~text
+>> wl = sqrt((hl+a2*ql^2)/a0);
+~~~
+
+~~~text
+>> il = (rho*g*hl*ql/(eta*wl)+Bb*wl)/Kt;
+~~~
+
+~~~text
+>> sub = [mdl '/Planta hidropneumatica'];
+~~~
+
+~~~text
+>> in = in.setBlockParameter([sub '/Nivel caixa 2'],'InitialCondition',num2str(x2l,17));
+~~~
+
+~~~text
+>> in = in.setBlockParameter([sub '/Vazao no cano 1'],'InitialCondition',num2str(ql,17));
+~~~
+
+~~~text
+>> in = in.setBlockParameter([sub '/Rotacao da bomba'],'InitialCondition',num2str(wl,17));
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/PI de pressao/Integral'],'InitialCondition',num2str(wl-ws,17));
+~~~
+
+~~~text
+>> in = in.setBlockParameter([mdl '/PI de velocidade/Integral'],'InitialCondition',num2str(il-is,17));
+~~~
+
+~~~text
+>> antigo_local = sim(in);
+~~~
+
+~~~text
+>> close_system(mdl,0);
+~~~
+
+~~~text
+>> load_system(fullfile(novo_dir,[mdl '.slx']));
+~~~
+
+~~~text
+>> novo_local = sim(in);
+~~~
+
+~~~text
+>> degrau_antigo = stepinfo(antigo_local.y.Data-11.5,antigo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
+
+degrau_antigo =
+
+  struct with fields:
+
+         RiseTime: 5.8171714042572
+    TransientTime: 22.3651432430686
+     SettlingTime: 22.3651432430686
+      SettlingMin: 0.452532592483962
+      SettlingMax: 0.529029305805157
+        Overshoot: 5.80586116103134
+       Undershoot: 3.5527136788005e-13
+             Peak: 0.529029305805157
+         PeakTime: 13.2181808434752
+~~~
+
+~~~text
+>> degrau_novo = stepinfo(novo_local.y.Data-11.5,novo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
+
+degrau_novo =
+
+  struct with fields:
+
+         RiseTime: 5.81717140437816
+    TransientTime: 22.3651432428201
+     SettlingTime: 22.3651432428201
+      SettlingMin: 0.452532591974357
+      SettlingMax: 0.529029305804034
+        Overshoot: 5.80586116080681
+       Undershoot: 3.5527136788005e-13
+             Peak: 0.529029305804034
+         PeakTime: 13.2181808189814
+~~~
+
+~~~text
+>> dif_picos_A = max(novo_local.u.Data)-max(antigo_local.u.Data)
+
+dif_picos_A =
+
+     -2.02362571144477e-11
+~~~
+
+~~~text
+>> close_system(mdl,0);
+~~~
 
 # Apêndice — Command Window do MATLAB
 

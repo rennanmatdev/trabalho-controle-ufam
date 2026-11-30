@@ -74,12 +74,12 @@
 \ifLuaTeX
   \usepackage{selnolig} % disable illegal ligatures
 \fi
-\AtBeginDocument{\renewcommand{\tablename}{Tabela}}
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
 \usepackage{float}
+\AtBeginDocument{\renewcommand{\tablename}{Tabela}}
 \usepackage{caption}
 \usepackage{listings}
 \usepackage{colortbl}
@@ -1857,8 +1857,10 @@ Solução por intervalos
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Nível final da caixa 1 (m) & \(\text{1,118247}\) & \(\text{1,118247}\) \\
-Nível mínimo da caixa 2 (m) & \(\text{2,551304}\) & \(\text{2,551313}\) \\
+Nível final da caixa 1 (m) & \(\text{1,118247}\) &
+\(\text{1,118247}\) \\
+Nível mínimo da caixa 2 (m) & \(\text{2,551304}\) &
+\(\text{2,551313}\) \\
 \end{longtable}
 
 A diferença entre a simulação e a solução por intervalos é inferior a
@@ -1868,93 +1870,8 @@ Mesmo com a caixa 2 cheia, o chuveiro aberto só receberia
 \(\text{0,4148}\ \mathrm{mca}\), abaixo dos \(\text{3,5}\ \mathrm{mca}\)
 necessários.
 
-\begin{ComandosMATLAB}
->> format long g
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> lambda = 1/(A1*R1h)
-
-lambda =
-
-      3.27452255957742e-06
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> x1i = 0.2*H1;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> hzero = H2-h1;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> h_eq = hzero+R1h*Qb;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> t_desliga = -log((h_eq-0.9*H1)/(h_eq-x1i))/lambda
-
-t_desliga =
-
-          978.490750028026
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> t_liga_seguinte = t_desliga-log((0.25*H1-hzero)/(0.9*H1-hzero))/lambda
-
-t_liga_seguinte =
-
-          642981.649263412
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> t0 = 0:7200:79200;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> bordas = sort([t0 t0+600 t_desliga 86400]);
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> estado = [x1i;H2;1];
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> extremos = estado;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> M = @(ub,ut) [-1/(A1*R1h) 0 (Qb*ub+hzero/R1h)/A1; 1/(A2*R1h) -ut/(A2*(R2h+Rt)) -hzero/(A2*R1h); 0 0 0];
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> for i = 1:numel(bordas)-1, tmid=mean(bordas(i:i+1)); estado=expm(M(tmid<t_desliga,mod(tmid,7200)<600)*diff(bordas(i:i+1)))*estado; extremos(:,end+1)=estado; end
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> x1_final_exato = estado(1)
-
-x1_final_exato =
-
-          1.11824729156581
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> x2_min_exato = min(extremos(2,:))
-
-x2_min_exato =
-
-          2.55131331616487
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> x1_min_exato = min(extremos(1,:))
-
-x1_min_exato =
-
-         0.310915917031876
-\end{ComandosMATLAB}
+A solução por intervalos e seus comandos completos estão no Apêndice B,
+em Verificações numéricas.
 
 \subsection{b) Efeito da compressão do ar na caixa
 hermética}\label{b-efeito-da-compressuxe3o-do-ar-na-caixa-hermuxe9tica}
@@ -2419,105 +2336,8 @@ Na Figura 30, a inclinação do nível da caixa 1 diminui à medida que cai
 a carga disponível para drenar o reservatório. A passagem por 25\% no
 dia 7,442 aciona o poço e inicia novo enchimento.
 
-\begin{ComandosMATLAB}
->> format long g
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> limiares = [0.25 0.90]*H1
-
-limiares =
-
-         0.388644896289845          1.39912162664344
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> mdl = 'q2b_fechada';
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> zoom = sim(mdl,'StopTime','2000');
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> t_zoom = zoom.u.Time;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> boia_zoom = zoom.u.Data>0;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> desliga_zoom_s = t_zoom(find(diff(boia_zoom)<0,1)+1)
-
-desliga_zoom_s =
-
-          978.370124167912
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> estado = [zoom.y.Data(end);zoom.x2.Data(end)]; t_atual=t_zoom(end);
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> retencao = @(v) max(0,h1+v(1)-H2-Pg(v(2)))/R1h;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> balanco = @(v,ut) [-retencao(v)/A1; (retencao(v)-ut*Pn(v(2)+Pg(v(2)),ut,0)/Rt)/A2];
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> opcoes = odeset('RelTol',1e-8,'AbsTol',1e-10);
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> while estado(1)>limiares(1) && t_atual<365*86400, inicio=7200*floor(t_atual/7200); ut=mod(t_atual,7200)<600; fim=inicio+600*ut+7200*(1-ut); sol=ode45(@(t,x) balanco(x,ut),[t_atual fim],estado,opcoes); estado=sol.y(:,end); if estado(1)<=limiares(1), t_atual=fzero(@(t) deval(sol,t,1)-limiares(1),[t_atual fim]); estado=deval(sol,t_atual); else, t_atual=fim; end; end
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> estimativa_religa_s = t_atual
-
-estimativa_religa_s =
-
-          2243756.21320236
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> estimativa_religa_dias = t_atual/86400
-
-estimativa_religa_dias =
-
-           25.969400615768
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> nivel_estimado_religa = estado(1)
-
-nivel_estimado_religa =
-
-         0.388644896289845
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> segunda = sim(mdl,'StopTime','2288632');
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> t_segunda = segunda.u.Time;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> boia_segunda = segunda.u.Data>0;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> t_religa_fechada_s = t_segunda(find(diff(boia_segunda)>0,1)+1)
-
-t_religa_fechada_s =
-
-           2243737.9529958
-\end{ComandosMATLAB}
+Os comandos de previsão da religação da caixa hermética estão no
+Apêndice B. O resultado calculado foi 25,969 dias.
 
 \begin{figure}
 \centering
@@ -3992,193 +3812,8 @@ integração contínua da vazão nos dois modelos, com a mesma grade de
 leitura, produziu 7.964,6432 L e 7.964,6430 L em 24 h. O balanço de
 volume da simulação usa a saída desse integrador.
 
-\begin{ComandosMATLAB}
->> rmpath('simulink');
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> antigo_dir = fullfile('simulink','comparacao','antes'); novo_dir = fullfile('simulink','comparacao','depois');
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> format long g
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> casos = {'q2a_boia','q2b_fechada'};
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> for k=1:2, mdl=casos{k}; nomes={fullfile(antigo_dir,[mdl '.slx']),fullfile('simulink',[mdl '.slx'])}; resultados=cell(1,2); for i=1:2, if bdIsLoaded(mdl), close_system(mdl,0); end; load_system(nomes{i}); in=Simulink.SimulationInput(mdl); registros=find_system(mdl,'SearchDepth',1,'BlockType','ToWorkspace'); for j=1:numel(registros), in=in.setBlockParameter(registros{j},'SampleTime','1'); end; resultados{i}=sim(in); end; antigo_out=resultados{1}; novo_out=resultados{2}; erros{k}=[max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]; assert(isequal(antigo_out.y.Time,novo_out.y.Time) && all(erros{k}<1e-6)); end
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> erro_caixas_abertas = erros{1}
-
-erro_caixas_abertas =
-
-      1.66941183099567e-09      2.38843639976949e-07      3.51640264690113e-15      1.93876709797536e-07
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> erro_caixa_hermetica = erros{2}
-
-erro_caixa_hermetica =
-
-      8.53005222012371e-10       9.8672142123668e-09      7.28512851020708e-14      4.40585202765575e-08
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> amostras = numel(novo_out.y.Time)
-
-amostras =
-
-       86401
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> if bdIsLoaded('q2c_bomba'), close_system('q2c_bomba',0); end;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> mdl = 'q2c_bomba';
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> load_system(fullfile(antigo_dir,[mdl '.slx']));
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> in = Simulink.SimulationInput(mdl);
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> in = in.setModelParameter('StopTime','150','MaxStep','0.15');
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> in = in.setBlockParameter([mdl '/Comando torneira'],'Amplitude','0');
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PhaseDelay','0');
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PulseWidth','99');
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> in = in.setBlockParameter([mdl '/Referencia'],'Before','11.5');
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> ql = 11.5/Rc;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> x2l = fzero(@(x) x+Pg(x)-11.5*(1+R2h/Rc),[0 0.99*H2]);
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> hl = Pg(x2l)-(h1+x1s-H2)+R1h*ql;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> wl = sqrt((hl+a2*ql^2)/a0);
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> il = (rho*g*hl*ql/(eta*wl)+Bb*wl)/Kt;
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> sub = [mdl '/Planta hidropneumatica'];
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> in = in.setBlockParameter([sub '/Nivel caixa 2'],'InitialCondition',num2str(x2l,17));
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> in = in.setBlockParameter([sub '/Vazao no cano 1'],'InitialCondition',num2str(ql,17));
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> in = in.setBlockParameter([sub '/Rotacao da bomba'],'InitialCondition',num2str(wl,17));
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> in = in.setBlockParameter([mdl '/PI de pressao/Integral'],'InitialCondition',num2str(wl-ws,17));
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> in = in.setBlockParameter([mdl '/PI de velocidade/Integral'],'InitialCondition',num2str(il-is,17));
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> antigo_local = sim(in);
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> close_system(mdl,0);
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> load_system(fullfile(novo_dir,[mdl '.slx']));
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> novo_local = sim(in);
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> degrau_antigo = stepinfo(antigo_local.y.Data-11.5,antigo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
-
-degrau_antigo = 
-
-  struct with fields:
-
-         RiseTime: 5.8171714042572
-    TransientTime: 22.3651432430686
-     SettlingTime: 22.3651432430686
-      SettlingMin: 0.452532592483962
-      SettlingMax: 0.529029305805157
-        Overshoot: 5.80586116103134
-       Undershoot: 3.5527136788005e-13
-             Peak: 0.529029305805157
-         PeakTime: 13.2181808434752
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> degrau_novo = stepinfo(novo_local.y.Data-11.5,novo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
-
-degrau_novo = 
-
-  struct with fields:
-
-         RiseTime: 5.81717140437816
-    TransientTime: 22.3651432428201
-     SettlingTime: 22.3651432428201
-      SettlingMin: 0.452532591974357
-      SettlingMax: 0.529029305804034
-        Overshoot: 5.80586116080681
-       Undershoot: 3.5527136788005e-13
-             Peak: 0.529029305804034
-         PeakTime: 13.2181808189814
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> dif_picos_A = max(novo_local.u.Data)-max(antigo_local.u.Data)
-
-dif_picos_A =
-
-     -2.02362571144477e-11
-\end{ComandosMATLAB}
-
-\begin{ComandosMATLAB}
->> close_system(mdl,0);
-\end{ComandosMATLAB}
+Os comandos de comparação das realizações em blocos estão no Apêndice B;
+os resultados numéricos permanecem resumidos acima.
 
 \begin{ComandosMATLAB}
 >> format long g
@@ -5822,11 +5457,10 @@ A referência de \(25\ \mathrm{rpm}\) na coroa equivale a
 \(1000\ \mathrm{rpm}=\text{104,7198}\ \mathrm{rad/s}\) no motor. Esse
 valor está abaixo da velocidade nominal de 1540 rpm (38,5 rpm na coroa),
 e a tensão de regime de 54,1 V corresponde a cerca de 65\% dos 83,3 V
-necessários na velocidade nominal. Em
-regime, a ponta percorre \(\text{0,19635}\ \mathrm{m/s}\) e a inclinação
-nominal de \(\theta(t)\) é \(\text{0,06545}\ \mathrm{rad/s}\). Um quarto
-de volta corresponde a um arco de \(\text{4,7124}\ \mathrm{m}\) e leva
-cerca de 24 s.
+necessários na velocidade nominal. Em regime, a ponta percorre
+\(\text{0,19635}\ \mathrm{m/s}\) e a inclinação nominal de \(\theta(t)\)
+é \(\text{0,06545}\ \mathrm{rad/s}\). Um quarto de volta corresponde a
+um arco de \(\text{4,7124}\ \mathrm{m}\) e leva cerca de 24 s.
 
 \[C(s)=K_p\frac{s+10}{s},\qquad
 1+K_p\left[\frac{s+10}{s}G_m(s)\right]=0 .\]
@@ -6566,6 +6200,412 @@ Q4c/d · Completar o ciclo e ajustar os fins de curso & Posições finais
 de 90° e 0° na precisão exibida, com antecipação de 0,04065° & \MarcaAtendido{}
 Atendido no modelo nominal \\
 \end{longtable}
+
+\clearpage
+
+\clearpage
+
+\section{Apêndice B --- Verificações
+numéricas}\label{apuxeandice-b-verificauxe7uxf5es-numuxe9ricas}
+
+As transcrições a seguir documentam verificações independentes e
+comparações de implementação. Os resultados essenciais foram descritos
+no corpo da Questão 2.
+
+\subsection{Solução por intervalos do balanço das caixas
+abertas}\label{soluuxe7uxe3o-por-intervalos-do-balanuxe7o-das-caixas-abertas}
+
+A propagação entre transições por exponencial de matriz produz
+\(x_1(24\,\mathrm h)=\text{1,118247}\,\mathrm m\) e mínimo de
+\(x_2=\text{2,551313}\,\mathrm m\).
+
+\begin{ComandosMATLAB}
+>> format long g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> lambda = 1/(A1*R1h)
+
+lambda =
+
+      3.27452255957742e-06
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x1i = 0.2*H1;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hzero = H2-h1;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> h_eq = hzero+R1h*Qb;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_desliga = -log((h_eq-0.9*H1)/(h_eq-x1i))/lambda
+
+t_desliga =
+
+          978.490750028026
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_liga_seguinte = t_desliga-log((0.25*H1-hzero)/(0.9*H1-hzero))/lambda
+
+t_liga_seguinte =
+
+          642981.649263412
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t0 = 0:7200:79200;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> bordas = sort([t0 t0+600 t_desliga 86400]);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> estado = [x1i;H2;1];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> extremos = estado;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> M = @(ub,ut) [-1/(A1*R1h) 0 (Qb*ub+hzero/R1h)/A1; 1/(A2*R1h) -ut/(A2*(R2h+Rt)) -hzero/(A2*R1h); 0 0 0];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> for i = 1:numel(bordas)-1, tmid=mean(bordas(i:i+1)); estado=expm(M(tmid<t_desliga,mod(tmid,7200)<600)*diff(bordas(i:i+1)))*estado; extremos(:,end+1)=estado; end
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x1_final_exato = estado(1)
+
+x1_final_exato =
+
+          1.11824729156581
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x2_min_exato = min(extremos(2,:))
+
+x2_min_exato =
+
+          2.55131331616487
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x1_min_exato = min(extremos(1,:))
+
+x1_min_exato =
+
+         0.310915917031876
+\end{ComandosMATLAB}
+
+\subsection{Previsão da religação da caixa
+hermética}\label{previsuxe3o-da-religauxe7uxe3o-da-caixa-hermuxe9tica}
+
+A previsão numérica após o desligamento da boia dá religação em
+aproximadamente 25,969 dias.
+
+\begin{ComandosMATLAB}
+>> format long g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> limiares = [0.25 0.90]*H1
+
+limiares =
+
+         0.388644896289845          1.39912162664344
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> mdl = 'q2b_fechada';
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> zoom = sim(mdl,'StopTime','2000');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_zoom = zoom.u.Time;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> boia_zoom = zoom.u.Data>0;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> desliga_zoom_s = t_zoom(find(diff(boia_zoom)<0,1)+1)
+
+desliga_zoom_s =
+
+          978.370124167912
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> estado = [zoom.y.Data(end);zoom.x2.Data(end)]; t_atual=t_zoom(end);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> retencao = @(v) max(0,h1+v(1)-H2-Pg(v(2)))/R1h;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> balanco = @(v,ut) [-retencao(v)/A1; (retencao(v)-ut*Pn(v(2)+Pg(v(2)),ut,0)/Rt)/A2];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> opcoes = odeset('RelTol',1e-8,'AbsTol',1e-10);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> while estado(1)>limiares(1) && t_atual<365*86400, inicio=7200*floor(t_atual/7200); ut=mod(t_atual,7200)<600; fim=inicio+600*ut+7200*(1-ut); sol=ode45(@(t,x) balanco(x,ut),[t_atual fim],estado,opcoes); estado=sol.y(:,end); if estado(1)<=limiares(1), t_atual=fzero(@(t) deval(sol,t,1)-limiares(1),[t_atual fim]); estado=deval(sol,t_atual); else, t_atual=fim; end; end
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> estimativa_religa_s = t_atual
+
+estimativa_religa_s =
+
+          2243756.21320236
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> estimativa_religa_dias = t_atual/86400
+
+estimativa_religa_dias =
+
+           25.969400615768
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> nivel_estimado_religa = estado(1)
+
+nivel_estimado_religa =
+
+         0.388644896289845
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> segunda = sim(mdl,'StopTime','2288632');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_segunda = segunda.u.Time;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> boia_segunda = segunda.u.Data>0;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> t_religa_fechada_s = t_segunda(find(diff(boia_segunda)>0,1)+1)
+
+t_religa_fechada_s =
+
+           2243737.9529958
+\end{ComandosMATLAB}
+
+\subsection{Comparação das realizações em
+blocos}\label{comparauxe7uxe3o-das-realizauxe7uxf5es-em-blocos}
+
+As diferenças máximas e os volumes integrados estão resumidos no item
+Q2c do corpo do relatório.
+
+\begin{ComandosMATLAB}
+>> rmpath('simulink');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> antigo_dir = fullfile('simulink','comparacao','antes'); novo_dir = fullfile('simulink','comparacao','depois');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> format long g
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> casos = {'q2a_boia','q2b_fechada'};
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> for k=1:2, mdl=casos{k}; nomes={fullfile(antigo_dir,[mdl '.slx']),fullfile('simulink',[mdl '.slx'])}; resultados=cell(1,2); for i=1:2, if bdIsLoaded(mdl), close_system(mdl,0); end; load_system(nomes{i}); in=Simulink.SimulationInput(mdl); registros=find_system(mdl,'SearchDepth',1,'BlockType','ToWorkspace'); for j=1:numel(registros), in=in.setBlockParameter(registros{j},'SampleTime','1'); end; resultados{i}=sim(in); end; antigo_out=resultados{1}; novo_out=resultados{2}; erros{k}=[max(abs(antigo_out.y.Data-novo_out.y.Data)) max(abs(antigo_out.x2.Data-novo_out.x2.Data)) max(abs(antigo_out.q12.Data-novo_out.q12.Data)) max(abs(antigo_out.p_no.Data-novo_out.p_no.Data))]; assert(isequal(antigo_out.y.Time,novo_out.y.Time) && all(erros{k}<1e-6)); end
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> erro_caixas_abertas = erros{1}
+
+erro_caixas_abertas =
+
+      1.66941183099567e-09      2.38843639976949e-07      3.51640264690113e-15      1.93876709797536e-07
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> erro_caixa_hermetica = erros{2}
+
+erro_caixa_hermetica =
+
+      8.53005222012371e-10       9.8672142123668e-09      7.28512851020708e-14      4.40585202765575e-08
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> amostras = numel(novo_out.y.Time)
+
+amostras =
+
+       86401
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> if bdIsLoaded('q2c_bomba'), close_system('q2c_bomba',0); end;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> mdl = 'q2c_bomba';
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> load_system(fullfile(antigo_dir,[mdl '.slx']));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = Simulink.SimulationInput(mdl);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setModelParameter('StopTime','150','MaxStep','0.15');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Comando torneira'],'Amplitude','0');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PhaseDelay','0');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Comando chuveiro'],'PulseWidth','99');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/Referencia'],'Before','11.5');
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> ql = 11.5/Rc;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> x2l = fzero(@(x) x+Pg(x)-11.5*(1+R2h/Rc),[0 0.99*H2]);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> hl = Pg(x2l)-(h1+x1s-H2)+R1h*ql;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> wl = sqrt((hl+a2*ql^2)/a0);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> il = (rho*g*hl*ql/(eta*wl)+Bb*wl)/Kt;
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> sub = [mdl '/Planta hidropneumatica'];
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([sub '/Nivel caixa 2'],'InitialCondition',num2str(x2l,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([sub '/Vazao no cano 1'],'InitialCondition',num2str(ql,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([sub '/Rotacao da bomba'],'InitialCondition',num2str(wl,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/PI de pressao/Integral'],'InitialCondition',num2str(wl-ws,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> in = in.setBlockParameter([mdl '/PI de velocidade/Integral'],'InitialCondition',num2str(il-is,17));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> antigo_local = sim(in);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> close_system(mdl,0);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> load_system(fullfile(novo_dir,[mdl '.slx']));
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> novo_local = sim(in);
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> degrau_antigo = stepinfo(antigo_local.y.Data-11.5,antigo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
+
+degrau_antigo =
+
+  struct with fields:
+
+         RiseTime: 5.8171714042572
+    TransientTime: 22.3651432430686
+     SettlingTime: 22.3651432430686
+      SettlingMin: 0.452532592483962
+      SettlingMax: 0.529029305805157
+        Overshoot: 5.80586116103134
+       Undershoot: 3.5527136788005e-13
+             Peak: 0.529029305805157
+         PeakTime: 13.2181808434752
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> degrau_novo = stepinfo(novo_local.y.Data-11.5,novo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
+
+degrau_novo =
+
+  struct with fields:
+
+         RiseTime: 5.81717140437816
+    TransientTime: 22.3651432428201
+     SettlingTime: 22.3651432428201
+      SettlingMin: 0.452532591974357
+      SettlingMax: 0.529029305804034
+        Overshoot: 5.80586116080681
+       Undershoot: 3.5527136788005e-13
+             Peak: 0.529029305804034
+         PeakTime: 13.2181808189814
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> dif_picos_A = max(novo_local.u.Data)-max(antigo_local.u.Data)
+
+dif_picos_A =
+
+     -2.02362571144477e-11
+\end{ComandosMATLAB}
+
+\begin{ComandosMATLAB}
+>> close_system(mdl,0);
+\end{ComandosMATLAB}
 
 \clearpage
 

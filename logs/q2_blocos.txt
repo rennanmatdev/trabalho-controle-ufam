@@ -47,7 +47,7 @@ amostras =
 >> novo_local = sim(in);
 >> degrau_antigo = stepinfo(antigo_local.y.Data-11.5,antigo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
 
-degrau_antigo = 
+degrau_antigo =
 
   struct with fields:
 
@@ -63,7 +63,7 @@ degrau_antigo =
 
 >> degrau_novo = stepinfo(novo_local.y.Data-11.5,novo_local.y.Time,0.5,'SettlingTimeThreshold',0.02)
 
-degrau_novo = 
+degrau_novo =
 
   struct with fields:
 
