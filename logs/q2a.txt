@@ -122,17 +122,7 @@ dif_24h =
 
     0.0032473     0.011304
 
->> exato_24h = [1.11824729156581 2.55131331616487]
 
-exato_24h =
-
-       1.1182       2.5513
-
->> dif_com_cheque = [x1_final_ref x2_min_ref]-exato_24h
-
-dif_com_cheque =
-
-     5.36e-11  -9.4713e-06
 
 >> saida_aberta = sim(mdl); out = saida_aberta;
 >> x1_faixa = [min(out.y.Data) max(out.y.Data)]

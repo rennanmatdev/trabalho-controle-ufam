@@ -1234,22 +1234,6 @@ dif_24h =
 ~~~
 
 ~~~text
->> exato_24h = [1.11824729156581 2.55131331616487]
-
-exato_24h =
-
-       1.1182       2.5513
-~~~
-
-~~~text
->> dif_com_cheque = [x1_final_ref x2_min_ref]-exato_24h
-
-dif_com_cheque =
-
-     5.36e-11  -9.4713e-06
-~~~
-
-~~~text
 >> saida_aberta = sim(mdl); out = saida_aberta;
 ~~~
 
