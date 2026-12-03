@@ -1,0 +1,1839 @@
+Iniciando q0 (validar).
+  q0_parametros
+
+D =
+
+    62    36    24    59
+
+
+C =
+
+   362   336   624   359
+
+
+p =
+
+          9.28729281767956          11.0840336134454          11.8433734939759          6.08474576271186
+
+
+JL =
+
+         0.116091160220994
+
+
+J =
+
+         0.124091160220994
+
+
+obtido =
+
+          9.28729281767956          11.0840336134454          11.8433734939759          6.08474576271186         0.116091160220994         0.124091160220994
+
+
+referencia =
+
+              9.2872928177             11.0840336134              11.843373494              6.0847457627              0.1160911602              0.1240911602
+
+
+diferenca =
+
+     -2.04405381509787e-11      4.53770354624794e-11     -2.40962805264644e-11      1.18642873303543e-11      2.09944700513276e-11      2.09944839291154e-11
+
+PASSOU q0 (validar)
+Iniciando q1 (validar).
+  q1_modelo
+
+den0 =
+
+      4.16946298342541e-06       0.00163867531491713         0.149551392265193                    0.1185
+
+
+polos_abertos =
+
+                      -250
+           -142.2189577934
+        -0.799356898742294
+
+
+z_kc =
+
+        -0.161171834999221
+
+
+ref_den =
+
+           4.169462983e-06            0.001638675315              0.1495513923                    0.1185
+
+
+dif_den =
+
+      4.25414674461947e-16       -8.287294461784e-14     -3.48066298005989e-11                         0
+
+
+dif_polos =
+
+       5.6843418860808e-14
+      4.22066002272459e-05
+      3.10125770575098e-06
+
+
+dif_zero =
+
+      1.65000779150937e-07
+
+
+err_freq =
+
+      5.54951617168815e-14
+
+
+erro_rel_lgr =
+
+     0
+
+  q1a
+
+zeta_e =
+
+          0.9
+
+
+d =
+
+   4.1695e-06    0.0016387      0.14955       0.1185
+
+
+A2 =
+
+       393.02
+
+
+B0 =
+
+        35868
+
+
+C0 =
+
+        28421
+
+
+Bc =
+
+    3.869e+05
+
+
+Cc =
+
+        62358
+
+
+sig_e =
+
+       196.19
+
+
+pd_e =
+
+      -196.19 +     95.019i
+
+
+fase_e =
+
+   180
+
+
+Kc =
+
+      0.03076
+
+
+polos_e =
+
+      -196.19 +     95.019i
+      -196.19 -     95.019i
+     -0.63846 +          0i
+
+
+ans =
+
+   8.6441e-14
+
+
+num_int =
+
+            0            0            0        24.57
+
+
+den_int =
+
+   4.1695e-06    0.0016387      0.19917       0.1265
+
+  q1b
+
+zeta =
+
+        0.707
+
+
+wn =
+
+    15
+
+
+pd =
+
+      -10.605 +     10.608i
+
+
+q =
+
+    -0.095496 +     1.6102i
+
+
+Kp_alvo =
+
+      0.15179
+
+
+Ki_alvo =
+
+       1.5142
+
+
+z =
+
+       9.9759
+
+
+fase_pi =
+
+  -180
+
+
+Kp =
+
+      0.15179
+
+
+polos_PI =
+
+       -185.9 +     71.402i
+       -185.9 -     71.402i
+      -10.605 +     10.608i
+      -10.605 -     10.608i
+
+
+ans =
+
+   7.5364e-15
+
+
+Ki =
+
+       1.5142
+
+
+erro_analitico =
+
+     0
+
+  q1c
+
+ans =
+
+      -9.9759
+
+
+ans =
+
+  0x1 empty double column vector
+
+
+med_sem = 
+
+  struct with fields:
+
+         RiseTime: 0.054005
+    TransientTime: 0.334
+     SettlingTime: 0.334
+      SettlingMin: 0.90181
+      SettlingMax: 1.234
+        Overshoot: 23.403
+       Undershoot: 0
+             Peak: 1.234
+         PeakTime: 0.1521
+
+
+med_com = 
+
+  struct with fields:
+
+         RiseTime: 0.14384
+    TransientTime: 0.40699
+     SettlingTime: 0.40699
+      SettlingMin: 0.90065
+      SettlingMax: 1.043
+        Overshoot: 4.3046
+       Undershoot: 0
+             Peak: 1.043
+         PeakTime: 0.30397
+
+  q1d
+
+sim_com = 
+
+  struct with fields:
+
+         RiseTime: 0.14381
+    TransientTime: 0.40699
+     SettlingTime: 0.40699
+      SettlingMin: 90.086
+      SettlingMax: 104.31
+        Overshoot: 4.3065
+       Undershoot: 3.543e-67
+             Peak: 104.31
+         PeakTime: 0.30579
+
+
+sim_sem = 
+
+  struct with fields:
+
+         RiseTime: 0.054005
+    TransientTime: 0.334
+     SettlingTime: 0.334
+      SettlingMin: 90.081
+      SettlingMax: 123.4
+        Overshoot: 23.403
+       Undershoot: 0
+             Peak: 123.4
+         PeakTime: 0.15228
+
+
+sim_sem_kc = 
+
+  struct with fields:
+
+         RiseTime: 0.14208
+    TransientTime: 0.23674
+     SettlingTime: 0.23674
+      SettlingMin: 90.104
+      SettlingMax: 100.49
+        Overshoot: 0.48899
+       Undershoot: 3.5432e-67
+             Peak: 100.49
+         PeakTime: 0.33346
+
+
+pico_u =
+
+       5.6961       15.823       4.8349
+
+
+pico_iq =
+
+       45.091          121        50.57
+
+
+pico_vq =
+
+        56.04       166.83       62.672
+
+
+erro_ao_fim =
+
+   1.4933e-05   1.2022e-05   1.1581e-09
+
+PASSOU q1 (validar)
+Iniciando q2 (validar).
+  q2a
+
+A1 =
+
+      0.64326
+
+
+A2 =
+
+      0.02573
+
+
+H1 =
+
+       1.5546
+
+
+H2 =
+
+        4.048
+
+
+R1h =
+
+      474750
+
+
+R2h =
+
+       94600
+
+
+Qb =
+
+   0.00071667
+
+
+p_torneira =
+
+      0.60119
+
+
+p_chuveiro =
+
+      0.41479
+
+
+p_ambos =
+
+      0.26129
+
+
+qt_max =
+
+       2.1861
+
+
+q12_lim =
+
+     0.017775      0.14548
+
+
+tempo_reposicao_min =
+
+       15.116
+
+
+x1_final_ref =
+
+       1.1182
+
+
+x2_min_ref =
+
+       2.5513
+
+
+dif_24h =
+
+    0.0032473     0.011304
+
+
+x1_faixa =
+
+      0.31092       1.3991
+
+
+x2_faixa =
+
+       2.5513        4.048
+
+
+pressao_ch_max =
+
+      0.40037
+
+
+vazoes_max_Lmin =
+
+      0.14548       2.1861            0           43
+
+  q2a_verificacao_24h
+
+lambda =
+
+      3.27452255957742e-06
+
+
+t_desliga =
+
+          978.490750028026
+
+
+t_liga_seguinte =
+
+          642981.649263412
+
+
+x1_final_exato =
+
+          1.11824729156581
+
+
+x2_min_exato =
+
+          2.55131331616487
+
+
+x1_min_exato =
+
+         0.310915917031876
+
+  q2b
+
+pa =
+
+       10.329
+
+
+npol =
+
+          1.2
+
+
+x1eq =
+
+      0.38864       1.3991
+
+
+pg_eq =
+
+      0.14064       1.1511
+
+
+x2eq =
+
+     0.045368       0.3412
+
+
+xe_explicito =
+
+     0.045368       0.3412
+
+
+delta =
+
+  -1.5959e-16   5.5511e-17
+
+
+volumes_L =
+
+       1.1673       8.7792
+
+
+p_este =
+
+      0.01906      0.15291
+
+
+x1_faixa =
+
+      0.31092       1.3991
+
+
+x2_faixa =
+
+            0      0.30836
+
+
+pressao_ch_max =
+
+      0.13709
+
+
+pg_max =
+
+       1.0303
+
+
+vazoes_max_Lmin =
+
+      0.12959      0.72294            0           43
+
+  q2a_boia
+
+limiares =
+
+         0.388644896289845          1.39912162664344
+
+
+desliga_zoom_s =
+
+          978.490752388456
+
+
+t_desliga_s =
+
+          978.490752388456
+
+
+t_religa_s =
+
+          642981.650057312
+
+
+t_liga_seguinte =
+
+          642981.649263412
+
+
+diferenca_percentual =
+
+      1.23471658775075e-07
+
+
+nivel_nas_comutacoes =
+
+          1.39912162664344
+         0.388644896289844
+
+  q2b_boia
+
+limiares =
+
+         0.388644896289845          1.39912162664344
+
+
+desliga_zoom_s =
+
+          978.370124167912
+
+
+estimativa_religa_s =
+
+          2243756.21320236
+
+
+estimativa_religa_dias =
+
+           25.969400615768
+
+
+nivel_estimado_religa =
+
+         0.388644896289845
+
+
+t_religa_fechada_s =
+
+           2243737.9529958
+
+  q2c_modelo
+
+x1s =
+
+         0.777289792579691
+
+
+pref =
+
+    12
+
+
+Mq =
+
+          9.75925925925926
+
+
+qs =
+
+       0.00111111111111111
+
+
+Hts =
+
+          117.111111111111
+
+
+x2s =
+
+          3.53743972073745
+
+
+pgs =
+
+          113.573671390374
+
+
+Hbs =
+
+          640.544381597794
+
+
+ws =
+
+          48.4137413710245
+
+
+Ts =
+
+          200.297063329519
+
+
+is =
+
+          801.420639276657
+
+
+Lh =
+
+          5208.97043832824
+
+
+q_poco_relativo =
+
+          1.55038759689922
+
+
+pgp =
+
+          291.215175015276
+
+
+Tq =
+
+         -514617.490898634
+
+
+Tw =
+
+          20.0850277469075
+
+
+A =
+
+        -0.107749465263882          38.8644896289846                         0
+       -0.0559064748904083         -517.755332681018        0.0148708822810098
+                         0          64327186.3623292         -2510.77846836344
+
+
+B =
+
+                         0
+                         0
+                     31.25
+
+
+Cw =
+
+     0     0     1
+
+
+Cp =
+
+          29.9423518990985                         0                         0
+
+
+polos_planta =
+
+         -0.12365387381594
+         -117.956964668444
+         -2910.56093196746
+
+
+residuo_operacao =
+
+      8.42739281765708e-18
+     -4.36504061858729e-17
+       1.4210854715202e-11
+
+
+erro_lin =
+
+      1.49050799107529e-10      2.51020537689328e-10
+
+  q2c
+
+zw =
+
+   100
+
+
+sdw =
+
+   -15
+
+
+fase_w =
+
+   180
+
+
+Kpw =
+
+       3.3459
+
+
+polos_w =
+
+      -2997.6
+      -120.49
+          -15
+     -0.11186
+
+
+Kiw =
+
+       334.59
+
+
+dominantes_w =
+
+      -2997.6
+      -120.49
+          -15
+     -0.11186
+
+
+erro_FT =
+
+   6.5033e-16
+
+
+zeta_p =
+
+         0.85
+
+
+wnp =
+
+         0.22
+
+
+sdp =
+
+       -0.187 +    0.11589i
+
+
+alvo =
+
+    -0.025211 +    0.89835i
+
+
+kpalvo =
+
+       7.7516
+
+
+kialvo =
+
+       1.4243
+
+
+zp =
+
+      0.18375
+
+
+fase_p =
+
+   180
+
+
+Kpp =
+
+       7.7516
+
+
+polos_p =
+
+      -2997.6 +          0i
+      -120.48 +          0i
+      -14.744 +          0i
+       -0.187 +    0.11589i
+       -0.187 -    0.11589i
+
+
+Kip =
+
+       1.4243
+
+
+ess_linear =
+
+   1.1102e-16
+
+
+info_linear = 
+
+  struct with fields:
+
+         RiseTime: 5.8078
+    TransientTime: 21.951
+     SettlingTime: 21.951
+      SettlingMin: 0.90808
+      SettlingMax: 1.0523
+        Overshoot: 5.2335
+       Undershoot: 0
+             Peak: 1.0523
+         PeakTime: 13.298
+
+
+p_inicial_local =
+
+         11.5
+
+
+info_local = 
+
+  struct with fields:
+
+         RiseTime: 5.8172
+    TransientTime: 22.365
+     SettlingTime: 22.365
+      SettlingMin: 0.45253
+      SettlingMax: 0.52903
+        Overshoot: 5.8059
+       Undershoot: 3.5527e-13
+             Peak: 0.52903
+         PeakTime: 13.218
+
+
+p_fim_local =
+
+           12
+
+
+erro_fim_local =
+
+   1.5654e-05
+
+
+corrente_pico_local =
+
+       843.86
+
+
+q_final_local_Lmin =
+
+       66.667
+
+
+nivel_min_local =
+
+      0.51767
+
+
+p_min_pulso =
+
+          3.5
+
+
+p_estavel_faixa =
+
+          3.5       34.157
+
+
+lim_x1_pulsos =
+
+      0.15546       1.3991
+
+
+lim_x2_pulsos =
+
+       2.7829       3.6384
+
+
+corrente_pico_pulsos =
+
+        961.7
+
+
+pico_omega =
+
+        58.09
+
+
+quantidade_bloqueios =
+
+    11
+
+
+tempo_bloqueado_s =
+
+       2302.5
+
+
+menor_nivel_m =
+
+      0.15546
+
+
+pressao_min_chuveiro_mca =
+
+          3.5
+
+
+volume_chuveiro_L =
+
+       5771.5
+
+
+i_max_bloqueada =
+
+     0
+
+
+omega_ref_max_bloqueada =
+
+     0
+
+  q2d
+
+p_ch_max =
+
+      0.37185      0.11801       12.862
+
+
+p_ch_min_c =
+
+          3.5
+
+
+p_ch_faixa_regime =
+
+          3.5           12
+
+
+q_ch_pico =
+
+            0            0       82.695
+
+
+q_t_pico =
+
+       2.1861      0.72294       83.564
+
+
+vol_ch_L =
+
+            0            0       5771.5
+
+
+q_ch_faixa_regime =
+
+            0       66.667
+
+  q2_blocos
+
+erro_caixas_abertas =
+
+      1.66941183099567e-09      2.38843639976949e-07      3.51640264690113e-15      1.93876709797536e-07
+
+
+erro_caixa_hermetica =
+
+      8.53005222012371e-10       9.8672142123668e-09      7.28512851020708e-14      4.40585202765575e-08
+
+
+amostras =
+
+       86401
+
+
+degrau_antigo = 
+
+  struct with fields:
+
+         RiseTime: 5.8171714042572
+    TransientTime: 22.3651432430686
+     SettlingTime: 22.3651432430686
+      SettlingMin: 0.452532592483962
+      SettlingMax: 0.529029305805157
+        Overshoot: 5.80586116103134
+       Undershoot: 3.5527136788005e-13
+             Peak: 0.529029305805157
+         PeakTime: 13.2181808434752
+
+
+degrau_novo = 
+
+  struct with fields:
+
+         RiseTime: 5.81717140437816
+    TransientTime: 22.3651432428201
+     SettlingTime: 22.3651432428201
+      SettlingMin: 0.452532591974357
+      SettlingMax: 0.529029305804034
+        Overshoot: 5.80586116080681
+       Undershoot: 3.5527136788005e-13
+             Peak: 0.529029305804034
+         PeakTime: 13.2181808189814
+
+
+dif_picos_A =
+
+     -2.02362571144477e-11
+
+  q2_volume
+
+grade_igual =
+
+  logical
+
+   1
+
+
+amostras =
+
+       86401
+
+
+max_dif_qc_m3s =
+
+      1.91591430025694e-09
+
+
+volume_integrado_L =
+
+          7964.64319551818          7964.64302882401
+
+
+volume_trapezios_L =
+
+          7966.45433431324           7966.4543271922
+
+
+met_24h =
+
+         0.034117062262649          9.15915789957796          889.769653903274          7964.64319551818
+        0.0341170573308224          9.15916104376797          889.769258081434          7964.64302882401
+
+
+desvios =
+
+     -4.93182655131319e-09      3.14419000879695e-06     -0.000395821839788368     -0.000166694168910908
+
+PASSOU q2 (validar)
+Iniciando q3 (validar).
+  q3_modelo
+
+G =
+ 
+            50 s + 464.4
+  ---------------------------------
+  s^3 + 2.667 s^2 + 10.74 s + 7.064
+ 
+Continuous-time transfer function.
+
+num =
+
+                         0                         0                        50          464.364640883978
+
+
+den =
+
+                         1          2.66699905133747          10.7372921679517             7.06385195243
+
+
+pG =
+
+         -0.953202915499241 -      2.89459790291559i
+         -0.953202915499241 +      2.89459790291559i
+         -0.760593220338983 +                     0i
+
+
+zG =
+
+         -9.28729281767956
+
+
+g0 =
+
+          65.7381615598886
+
+
+refs =
+
+                  -0.953203 -              2.894598i
+                  -0.953203 +              2.894598i
+                  -0.760593 +                     0i
+                  -9.287293 +                     0i
+                    65.7382 +                     0i
+
+
+delta =
+
+        8.4500758612549e-08 +  9.70844133973969e-08i
+        8.4500758612549e-08 -  9.70844133973969e-08i
+      -2.20338983059065e-07 +                     0i
+       1.82320441410866e-07 +                     0i
+      -3.84401114246202e-05 +                     0i
+
+
+A =
+
+         -2.66699905133747         -10.7372921679517            -7.06385195243
+                         1                         0                         0
+                         0                         1                         0
+
+
+B =
+
+     1
+     0
+     0
+
+
+Cm =
+
+                         0                        50          464.364640883978
+
+
+Dm =
+
+     0
+
+
+num2 =
+
+                         0                         0                        50          464.364640883978
+
+
+den2 =
+
+                         1          2.66699905133747          10.7372921679517          7.06385195243001
+
+
+ans =
+
+      1.13686837721616e-13
+
+
+ans =
+
+      5.32907051820075e-15
+
+  q3a
+
+polo =
+
+      -0.9532 +     2.8946i
+      -0.9532 -     2.8946i
+     -0.76059 +          0i
+
+
+sigma_todos =
+
+     -0.18306 +      2.604i
+     -0.18306 -      2.604i
+       1.6996 +          0i
+
+
+sigma =
+
+       1.6996
+
+
+ganho_puro =
+
+    -0.033432
+
+
+terceiro_polo =
+
+      0.73222
+
+
+ganhos_admissiveis =
+
+     []
+
+
+zeta =
+
+          0.5
+
+
+wn =
+
+    10
+
+
+pd =
+
+           -5 +     8.6603i
+
+
+fase_falta =
+
+       106.79
+
+
+z =
+
+        10.75
+
+
+ang_p =
+
+       3.0244
+
+
+h =
+
+       168.91
+
+
+fase =
+
+   180
+
+
+K =
+
+       429.08
+
+
+polos =
+
+      -162.71 +     139.17i
+      -162.71 -     139.17i
+           -5 +     8.6603i
+           -5 -     8.6603i
+      -5.0668 +          0i
+
+
+ans =
+
+   9.2729e-15
+
+
+zeta_obtido =
+
+          0.5
+
+
+polos_sem_cancelar =
+
+      -162.71 +     139.17i
+      -162.71 -     139.17i
+           -5 +     8.6603i
+           -5 -     8.6603i
+      -5.0668 +          0i
+
+
+Kp =
+
+       114.25
+
+
+ess_percentual =
+
+      0.86767
+
+
+ans = 
+
+  struct with fields:
+
+         RiseTime: 0.074605
+    TransientTime: 0.70292
+     SettlingTime: 0.70292
+      SettlingMin: 0.89392
+      SettlingMax: 1.1497
+        Overshoot: 15.973
+       Undershoot: 0
+             Peak: 1.1497
+         PeakTime: 0.20944
+
+
+ans = 
+
+  struct with fields:
+
+         RiseTime: 0.07461
+    TransientTime: 0.70295
+     SettlingTime: 0.70295
+      SettlingMin: 0.90838
+      SettlingMax: 1.1495
+        Overshoot: 15.958
+       Undershoot: 0
+             Peak: 1.1495
+         PeakTime: 0.21347
+
+
+ans =
+
+       429.08
+
+
+erro_sim_percentual =
+
+      0.86767
+
+  q3b
+
+A =
+
+       -2.667      -10.737      -7.0639
+            1            0            0
+            0            1            0
+
+
+B =
+
+     1
+     0
+     0
+
+
+Cm =
+
+            0           50       464.36
+
+
+Dm =
+
+     0
+
+
+nctr =
+
+     3
+
+
+nobs =
+
+     3
+
+
+Aa =
+
+       -2.667      -10.737      -7.0639            0
+            1            0            0            0
+            0            1            0            0
+            0          -50      -464.36            0
+
+
+Ba =
+
+     1
+     0
+     0
+     0
+
+
+nctr_a =
+
+     4
+
+
+zeta =
+
+        0.707
+
+
+wn =
+
+     3
+
+
+pd =
+
+       -2.121 +     2.1216i
+
+
+p_desejados =
+
+       -2.121 +     2.1216i       -2.121 -     2.1216i           -5 +          0i           -6 +          0i
+
+
+K =
+
+       12.575       74.925       190.12     -0.58144
+
+
+Kx =
+
+       12.575       74.925       190.12
+
+
+Ki =
+
+      0.58144
+
+
+polos_controlador =
+
+           -6 +          0i
+           -5 +          0i
+       -2.121 +     2.1216i
+       -2.121 -     2.1216i
+
+
+ess =
+
+     0
+
+
+p_obs =
+
+         -6.5         -7.5         -8.5
+
+
+L =
+
+      0.11335
+      0.21201
+     0.019882
+
+
+polos_observador =
+
+         -6.5
+         -7.5
+         -8.5
+
+
+x0_planta =
+
+            0
+            0
+        0.001
+
+
+x0_real =
+
+            0
+            0
+        0.001
+
+
+y_inicial =
+
+      0.46436
+
+
+x0_observador =
+
+     0
+     0
+     0
+
+
+medidas_real = 
+
+  struct with fields:
+
+         RiseTime: 1.4275
+    TransientTime: 2.5133
+     SettlingTime: 2.3611
+      SettlingMin: 0.90151
+      SettlingMax: 1.0242
+        Overshoot: 2.4227
+       Undershoot: 0
+             Peak: 1.0242
+         PeakTime: 2.1257
+
+
+medidas_obs = 
+
+  struct with fields:
+
+         RiseTime: 1.2918
+    TransientTime: 1.6572
+     SettlingTime: 1.6364
+      SettlingMin: 0.90156
+      SettlingMax: 1.0013
+        Overshoot: 0.13053
+       Undershoot: 0
+             Peak: 1.0013
+         PeakTime: 2.2807
+
+
+pico_u =
+
+      0.19012      0.19589
+
+
+erro_final =
+
+   6.9857e-12   9.2593e-13
+
+
+norma_inicio_e_fim =
+
+        0.001
+   1.9728e-18
+
+
+diferenca_max_saidas =
+
+      0.14135
+
+PASSOU q3 (validar)
+Iniciando q4 (validar).
+  q4a
+
+opcao =
+
+     2
+
+
+Mp =
+
+          45.0532136980432
+
+
+k =
+
+                  0.000625
+
+
+Jporta =
+
+           135.15964109413
+
+
+Jref =
+
+      5.27967348023944e-05
+
+
+Jeq =
+
+        0.0250527967348024
+
+
+pp =
+
+         -7954.56475163814
+          -93.334092259513
+
+
+g0 =
+
+          1.93548387096774
+
+
+dif_inercias =
+
+      4.80239437626595e-12     -3.26519760535104e-09
+
+
+dif_polos =
+
+      0.000248361856392876
+     -9.22595129821957e-05
+
+
+dif_ganho =
+
+     -1.29032258211481e-07
+
+
+num_g =
+
+     0     0     9
+
+
+den_g =
+
+       6.2631991837006e-06        0.0504055934696048                      4.65
+
+
+delta_f =
+
+      4.44092827597413e-16
+
+
+wref =
+
+           104.71975511966
+
+
+Vreg =
+
+          54.1052068118242
+
+
+v_ponta =
+
+         0.196349540849362
+
+
+tempo_90 =
+
+    24
+
+
+arco =
+
+          4.71238898038469
+
+  q4b
+
+rpm_coroa =
+
+    25
+
+
+wref =
+
+       104.72
+
+
+z =
+
+    10
+
+
+pd =
+
+    -4
+
+
+fase =
+
+   180
+
+
+Kp =
+
+      0.32952
+
+
+polos =
+
+      -7893.9
+      -149.96
+           -4
+
+
+ans =
+
+   4.4409e-16
+
+
+Ki =
+
+       3.2952
+
+
+ess =
+
+     0
+
+
+ans = 
+
+  struct with fields:
+
+         RiseTime: 0.45279
+    TransientTime: 0.85719
+     SettlingTime: 0.85719
+      SettlingMin: 94.26
+      SettlingMax: 104.63
+        Overshoot: 0
+       Undershoot: 0
+             Peak: 104.63
+         PeakTime: 1.6331
+
+
+info_b = 
+
+  struct with fields:
+
+         RiseTime: 0.4528
+    TransientTime: 0.8572
+     SettlingTime: 0.8572
+      SettlingMin: 94.28
+      SettlingMax: 104.72
+        Overshoot: 0
+       Undershoot: 0
+             Peak: 104.72
+         PeakTime: 4
+
+
+rpm_coroa_final =
+
+           25
+
+
+Va_max =
+
+       54.105
+
+  q4c
+
+extremos_nominais_graus =
+
+     -0.04065       90.041
+
+
+arco_nominal =
+
+   -0.0021284       4.7145
+
+
+instantes_comutacao_nominal =
+
+       24.011
+           30
+       54.022
+
+  q4d
+
+x_reg =
+
+       13.963
+       104.72
+
+
+delta_theta =
+
+   0.00070947
+
+
+delta_sim =
+
+   0.00070947
+
+
+delta_m =
+
+    0.0021284
+
+
+theta_abre =
+
+       1.5701
+
+
+theta_fecha =
+
+   0.00070947
+
+
+sensores_graus =
+
+       89.959      0.04065
+
+
+theta_pos_abertura =
+
+       1.5708
+
+
+theta_pos_fechamento =
+
+   1.0538e-12
+
+
+erros_terminais_graus =
+
+   3.3968e-12   6.0376e-11
+
+
+arco_ajustado =
+
+  -6.9947e-12       4.7124
+
+
+pico_tensao =
+
+       54.105
+
+PASSOU q4 (validar)
