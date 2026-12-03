@@ -1,13 +1,13 @@
 Resumo da Tarefa 3 — reexecutar_logs('validar','logs')
 
-Q0: PASSOU (q0_parametros).
-Q1: PASSOU (q1_modelo, q1a, q1b, q1c, q1d).
-Q2: q2a, q2a_verificacao_24h, q2b, q2a_boia, q2b_boia, q2c_modelo e q2c executados sem erro.
-Total até a interrupção: 326 comandos executados sem erro (325 nos itens completos e o comando 1 de q2d).
-Interrupção: q2d, comando 2:
-p_ch_max = [max(a.p_ch_teste.Data(teste_a)) max(b.p_ch_teste.Data(teste_b)) max(c.y.Data(teste_c))]
-Unable to resolve the name 'a.p_ch_teste.Data'.
-Error in reexecutar_logs (line 36): evalin('base',comandos{k}{1});
+Após corrigir a preparação das variáveis de Q2d, a execução completa terminou sem erro:
+Q0: PASSOU — 11 comandos, 1 item.
+Q1: PASSOU — 87 comandos, 5 itens.
+Q2: PASSOU — 283 comandos, 10 itens.
+Q3: PASSOU — 89 comandos, 3 itens.
+Q4: PASSOU — 96 comandos, 4 itens.
+Total: 566 comandos executados sem erro em 23 itens.
 
-O modo validar reexecuta os comandos, mas não compara numericamente as respostas com os logs. Assim, os 326 comandos acima foram executados sem erro; não há contagem de igualdade numérica. Não foi observada divergência numérica antes da interrupção. Os demais comandos de Q2, Q3 e Q4 não foram alcançados.
-Nenhum log original foi alterado; o modo gerar não foi usado.
+Causa do erro anterior: as variáveis a, b, c e as máscaras de tempo usadas em q2d foram preparadas fora do diary e não apareciam no log. O modo validar reproduzia apenas os comandos impressos. O validador agora reconstrói esse contexto antes de q2d.
+
+Limite da verificação: o modo validar executa os comandos, mas não compara automaticamente as respostas numéricas com os logs. Na saída observada de q2d, o segundo valor de p_ch_max foi 0,11801, enquanto o log antigo mostra 0,1181. Os demais valores mostrados de q2d coincidiram na precisão impressa. Nenhum log original, modelo ou figura foi regenerado; o modo gerar não foi usado.

@@ -31,6 +31,15 @@ for i=1:numel(argumentos)
                 documento=fileread(arquivo);
                 comandos=regexp(documento,'(?m)^>> ([^\r\n]*)','tokens');
                 assert(~isempty(comandos),'Log vazio: %s',nome);
+                % Q2d usa resultados e mascaras preparados fora do diary.
+                if strcmp(nome,'q2d')
+                    evalin('base','a = saida_aberta; b = saida_fechada; c = saida_pressurizada;');
+                    evalin('base','tA = a.y.Time; tB = b.y.Time; tC = c.y.Time;');
+                    evalin('base','teste_a = mod(tA,7200)>3601 & mod(tA,7200)<4199;');
+                    evalin('base','teste_b = mod(tB,7200)>3601 & mod(tB,7200)<4199;');
+                    evalin('base','teste_c = mod(tC,7200)>3601 & mod(tC,7200)<4199;');
+                    evalin('base','estavel_c = mod(tC,7200)>3900 & mod(tC,7200)<4199;');
+                end
                 for k=1:numel(comandos)
                     try
                         evalin('base',comandos{k}{1});
